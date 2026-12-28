@@ -1,0 +1,28 @@
+# Atlas IDE for Mac
+
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.33.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip.sha256)
+
+**Developer preview 0.33.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+
+Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
+
+![Atlas editing seven matches in the bundled Summit example](Summit.png)
+
+## Install
+
+1. Download `Atlas.zip`. In the download folder, run `shasum -a 256 Atlas.zip` and compare it with the digest below.
+2. Quit any earlier copy of Atlas and unzip the download. Move `Atlas.app` into Applications. If you’re updating, replace your existing copy in the same folder.
+3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
+
+```text
+0b83a84a3ea664f46b86e422d854e32b01fcb438012cddc0f24636b97f15c984  Atlas.zip
+```
+
+## Try IDE Core 2.0
+
+- Open `Sources/main.swift` in Summit. Select `elevation` and press **⌃⌥D**. Type `height` to edit all seven matches, then **⌘Z** to undo once.
+- Option-click to add or remove cursors. **⌃⌘G** adds the next match. Escape returns to one cursor.
+- [Fold a block](Fold.png) with the gutter chevron or **⌃⌥F**. The same file can stay expanded in another pane.
+- Open [IDE Core tools → Customize](Cursors.png) for matching, folding, semantic colors, undo depth and analysis limits. Start a compatible language server under **Develop → Language Servers** for semantic colors.
+
+This repository hosts the download page and public Mac preview. The release includes bundled sample code, support tools and third-party notices in the app’s Resources folder. The optional Linux desktop image is separate.

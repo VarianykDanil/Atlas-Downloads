@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Atlas IDE for Mac · Developer preview</title>
+<meta name="description" content="Download Atlas IDE for Apple silicon. Edit across multiple cursors, fold code per pane and customize your native Mac workspace.">
+<meta property="og:image" content="https://varianykdanil.github.io/Atlas-Downloads/Summit.png">
+<link rel="icon" href="./atlas.png">
+<link rel="stylesheet" href="./atlas.css">
+</head>
+<body>
+<header>
+<a class="brand" href="./"><img src="./atlas.png" alt="" width="48" height="48">Atlas IDE</a>
+<nav><a href="#installation">Install</a><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.33.0">Release notes&nbsp; ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="pitch">
+<p class="eyebrow">Developer preview <span>0.33.0</span></p>
+<h1>Atlas for Mac</h1>
+<p class="summary">A native editor with a terminal, Git and a live browser in one workspace. Arrange the panes, remap the keys and tune how your code looks and feels.</p>
+<a class="download" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip">
+<svg width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>
+Download Atlas.zip</a>
+<p class="requirements">Apple silicon &nbsp;·&nbsp; macOS 26 or later</p>
+<p class="notice">Apple hasn’t notarized this build. macOS may block it. <a href="#installation">Read before installing</a></p>
+</div>
+<figure>
+<a class="preview" id="enlarge" href="./Summit.png" aria-label="Open the full-size editor preview"><img id="example" width="2620" height="1640" src="./Summit.png" alt="Seven occurrences of elevation selected in the Summit Swift example"></a>
+<figcaption>
+<div class="switch" role="group" aria-label="Editor previews" hidden>
+<button type="button" aria-pressed="true" data-view="Summit">Select</button><button type="button" aria-pressed="false" data-view="Cursors">Edit</button><button type="button" aria-pressed="false" data-view="Fold">Fold</button>
+</div>
+<span id="description" aria-live="polite">Select seven matches with ⌃⌥D.</span>
+</figcaption>
+</figure>
+</section>
+<section class="lower" id="installation">
+<div><p class="eyebrow">Getting started</p><h2>Install the preview</h2></div>
+<div class="guide">
+<p>This is an ad hoc signed build for developers. It has no Apple Developer ID signature or notarization. Gatekeeper may block it. Review <a href="https://support.apple.com/en-us/102445">Apple’s guidance ↗</a> and open the app only if you trust the source.</p>
+<ol>
+<li>Download the ZIP. Compare its SHA-256 with the <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip.sha256">published checksum</a> before unpacking.</li>
+<li>Quit Atlas, unzip the file and move <strong>Atlas.app</strong> to Applications. If you’re updating, replace your existing copy in the same folder.</li>
+<li>Open the Summit example and select <code>elevation</code> in <code>Sources/main.swift</code>. Press <kbd>⌃⌥D</kbd> and type <code>height</code> to edit all seven matches. Undo once with <kbd>⌘Z</kbd>.</li>
+</ol>
+<details><summary>Verify the download in Terminal</summary>
+<p>From the folder containing the ZIP, run this command and compare the result with the digest shown below.</p>
+<pre>shasum -a 256 Atlas.zip</pre>
+<code class="hash">0b83a84a3ea664f46b86e422d854e32b01fcb438012cddc0f24636b97f15c984</code></details>
+<details><summary>What’s included?</summary>
+<p>The Apple silicon app includes its sample projects and bundled tools. For semantic colors, install a compatible language server and start it in Develop → Language Servers. Language toolchains and the optional Linux desktop image are separate.</p></details>
+</div>
+</section>
+</main>
+<footer><span>Atlas IDE &nbsp;·&nbsp; IDE Core 2.0</span><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases">All downloads ↗</a></footer>
+<script src="./preview.js"></script>
+</body>
+</html>
