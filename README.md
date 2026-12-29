@@ -41,4 +41,6 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v0.33.1` accompanies the existing Mac preview `v0.33.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. The glass emblem uses WebGL with a pre-rendered fallback. The pause button and system motion preference control the decorative animations.
+Website tag `web-v0.33.1.1` accompanies the existing Mac preview `v0.33.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+
+The glass emblem uses a pre-rendered reflection texture on three WebGL meshes. Its render loop stops at rest and when the emblem leaves the viewport. Browsers without WebGL use three clipped layers with the same pointer targets.

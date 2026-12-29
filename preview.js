@@ -2,7 +2,7 @@ import editor from './demos/editor.js'
 import workspace from './demos/workspace.js'
 import observe from './demos/observe.js'
 import database from './demos/data.js'
-import {crystal} from './crystal.js'
+import {crystal} from './crystal.js?v=33.1.1'
 
 const one = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -21,32 +21,43 @@ function toast(message) {
 
 // The entire site respects system motion preferences, including the canvas.
 const sky=one('#alpine'),hero=one('.hero'),mast=one('.top'),motionKey=one('#motion')
-const galaxy=document.createDocumentFragment()
-for(let n=0;n<125;n++){
-  const star=document.createElement('b')
-  const r=Math.random()*1.6+.6
-  star.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*54+'%;width:'+r+'px;height:'+r+'px;--time:'+(2+Math.random()*6)+'s;--offset:-'+Math.random()*8+'s'
-  galaxy.append(star)
+// Each group of stars is painted once. Only two group opacities animate.
+const galaxy=one('.stars')
+for(let group=0;group<3;group++){
+  const layer=document.createElement('i')
+  const stars=[]
+  for(let n=0;n<38;n++){
+    stars.push((Math.random()*100).toFixed(2)+'vw '+(Math.random()*100).toFixed(2)+'cqh 1px '+(Math.random()>.82?'.45':'0')+'px #e1f1ff')
+  }
+  layer.style.boxShadow=stars.join(',')
+  galaxy.append(layer)
 }
-one('.stars').append(galaxy)
 const sections=all('#navigation a').map(a=>[a,one(a.hash)])
 const frame=one('.screen')
-let ticking=false
+let ticking=false,activeSection,lastFade,lastMotion
 function onScroll(){
   ticking=false
+  // Read layout before changing anything that could invalidate it.
   const scroll=window.scrollY
-  mast.classList.toggle('solid',scroll>30)
-  const current=sections.filter(([,section])=>section.getBoundingClientRect().top<=Math.max(128,innerHeight*.27)).pop()||sections[0]
-  for(const [link] of sections){
-    if(link===current[0])link.setAttribute('aria-current','location')
-    else link.removeAttribute('aria-current')
-  }
-  const fade=Math.min(1,Math.max(scroll/Math.max(320,hero.offsetHeight*.76),0))
+  const height=hero.offsetHeight
+  const boundary=Math.max(128,innerHeight*.27)
+  const current=sections.filter(([,section])=>section.getBoundingClientRect().top<=boundary).pop()||sections[0]
   const moving=!motion.paused && innerWidth>710
-  const p=moving?(1-fade):0
-  sky.style.transform='translateY('+(moving?fade*63:0)+'px) scale(1.025)'
-  frame.style.transform='rotateX('+p*6+'deg) scale('+(1-p*.042)+')'
-  root.classList.toggle('inactive',scroll>hero.offsetHeight+220)
+  const fade=moving?Math.min(1,Math.max(scroll/Math.max(320,height*.76),0)):1
+  mast.classList.toggle('solid',scroll>30)
+  if(current!==activeSection){
+    if(activeSection)activeSection[0].removeAttribute('aria-current')
+    current[0].setAttribute('aria-current','location')
+    activeSection=current
+  }
+  if(fade!==lastFade||moving!==lastMotion){
+    const p=1-fade
+    sky.style.transform='translate3d(0,'+(moving?fade*63:0)+'px,0) scale(1.025)'
+    frame.style.transform='rotateX('+p*6+'deg) scale('+(1-p*.042)+')'
+    lastFade=fade
+    lastMotion=moving
+  }
+  root.classList.toggle('inactive',scroll>height+220)
 }
 function tick(){
   if(!ticking)requestAnimationFrame(onScroll)
@@ -71,7 +82,15 @@ setMotion(motion.paused)
 reduce.addEventListener('change',()=>setMotion(reduce.matches))
 window.addEventListener('scroll',tick,{passive:true})
 window.addEventListener('resize',tick)
-sky.decode().then(()=>crystal(one('#crystal'),sky,motion)).catch(()=>{ /* The static render stays in place. */ })
+const poster=one('.sculpture img')
+// Let the poster paint first. A link into the playground never needs to
+// allocate a graphics context until the visitor comes back to the logo.
+const watchLogo=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)return
+  watchLogo.disconnect()
+  poster.decode().then(()=>crystal(one('#crystal'),poster,motion)).catch(()=>{ /* Keep the poster. */ })
+})
+watchLogo.observe(poster)
 
 const menu=one('#nav-toggle')
 function navigation(open){
