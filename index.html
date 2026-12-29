@@ -14,13 +14,11 @@
 <meta property="og:url" content="https://varianykdanil.github.io/Atlas-Downloads/">
 <meta property="og:image" content="https://varianykdanil.github.io/Atlas-Downloads/media/Summit.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="./atlas.png">
-<link rel="preload" href="./media/range.jpg" as="image">
-<link rel="stylesheet" href="./atlas.css?v=33.1.1">
-<link rel="stylesheet" href="./demos/editor.css">
-<link rel="stylesheet" href="./demos/workspace.css">
-<link rel="stylesheet" href="./demos/observe.css">
-<link rel="stylesheet" href="./demos/data.css">
+<link rel="icon" href="./media/icon.webp">
+<link rel="preload" href="./media/dawn.webp" as="image">
+<link rel="stylesheet" href="./atlas.css?v=33.1.2">
+<link rel="modulepreload" href="./crystal.js?v=33.1.2">
+<link rel="modulepreload" href="./playground.js?v=33.1.2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Atlas IDE","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 26 or later on Apple silicon","softwareVersion":"0.33.0","url":"https://varianykdanil.github.io/Atlas-Downloads/","image":"https://varianykdanil.github.io/Atlas-Downloads/atlas.png","screenshot":"https://varianykdanil.github.io/Atlas-Downloads/media/Summit.jpg","downloadUrl":"https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip","releaseNotes":"https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.33.0","description":"Native macOS development workspace with an editor, terminals, Git, SQLite diagrams and an integrated browser. Developer preview."}
 </script>
@@ -54,6 +52,7 @@
 <symbol viewBox="0 0 24 24" id="check"><path d="m4 12 5 5 11-11"/></symbol>
 </defs></svg>
 <a href="#content" class="skip">Skip to content</a>
+<span class="top-marker" aria-hidden="true"></span>
 <header class="top">
 <div class="wrap mast">
 <a href="#overview" class="brand" aria-label="Atlas home"><svg aria-hidden="true" class="icon "><use href="#logo"/></svg>Atlas</a>
@@ -69,8 +68,8 @@
 <main id="content">
 <section class="hero" aria-labelledby="hero-title">
 <div class="horizon" aria-hidden="true">
-<img id="alpine" src="media/range.jpg" width="1860" height="846" alt="" fetchpriority="high">
-<div class="stars"></div><div class="mist"></div>
+<img id="alpine" src="media/dawn.webp" width="1860" height="846" alt="" fetchpriority="high">
+<div class="stars"></div>
 </div>
 <div class="wrap hero-layout">
 <div class="intro">
@@ -84,10 +83,12 @@
 <div class="compat">Apple silicon <span></span> macOS 26+ <span></span> Preview 0.33.0</div>
 </div>
 <div class="sculpture" aria-hidden="true">
-<canvas width="1" height="1" id="crystal"></canvas>
-<img src="media/crystal.png" width="816" height="816" alt="" draggable="false" fetchpriority="high">
+<img class="piece left" src="media/left.webp" width="569" height="792" alt="" draggable="false" fetchpriority="high">
+<img class="piece center" src="media/center.webp" width="262" height="248" alt="" draggable="false" fetchpriority="high">
+<img class="piece right" src="media/right.webp" width="427" height="560" alt="" draggable="false" fetchpriority="high">
+<span class="glint"><i></i></span>
 </div>
-<button class="frost round" id="motion" aria-label="Pause background motion" title="Pause background motion"><svg aria-hidden="true" class="icon "><use href="#pause"/></svg></button>
+<button class="frost round" id="motion" aria-label="Pause motion" title="Pause motion"><svg aria-hidden="true" class="icon "><use href="#pause"/></svg></button>
 </div>
 </section>
 
@@ -95,7 +96,7 @@
 <div class="gallery">
 <div class="screen" id="screen">
 <button class="inspect" id="expand" aria-label="Open full-size screenshot">
-<img src="media/Summit.jpg" width="2200" height="1377" id="capture" alt="Seven selections in Summit with IDE Core tools open">
+<img src="./media/tour.webp" srcset="./media/tour-small.webp 990w, ./media/tour.webp 2200w" sizes="(max-width:710px) 94vw, (max-width:1370px) 86vw, 1180px" decoding="async" fetchpriority="low" width="2200" height="1377" id="capture" alt="Seven selections in Summit with IDE Core tools open">
 <span class="lamps" aria-hidden="true"><b></b><b></b><b></b></span>
 <span class="round frost magnify"><svg aria-hidden="true" class="icon "><use href="#zoom"/></svg></span>
 </button>
@@ -159,7 +160,7 @@
 
 <section class="final" id="installation">
 <div class="wrap">
-<img loading="lazy" width="88" height="88" src="./atlas.png" alt="">
+<img loading="lazy" width="88" height="88" src="./media/icon.webp" alt="">
 <h2>Atlas for Mac</h2>
 <p>Developer preview 0.33.0 · Apple silicon · macOS 26+</p>
 <a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip"><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download Atlas.zip</a>
@@ -178,7 +179,7 @@
 </dialog>
 <dialog id="get" aria-labelledby="get-title">
 <button class="round frost dismiss" data-close aria-label="Close download"><svg aria-hidden="true" class="icon "><use href="#close"/></svg></button>
-<img src="./atlas.png" alt="" width="76" height="76">
+<img src="./media/icon.webp" alt="" width="76" height="76">
 <h2 id="get-title">Atlas IDE for Mac</h2>
 <p>Preview 0.33.0 · 57.0 MB ZIP</p>
 <ul><li>Apple silicon Mac with macOS 26 or later</li><li>Quit Atlas and replace your existing copy when updating.</li></ul>
@@ -187,6 +188,6 @@
 <a href="#verify" id="check-link">Checksum and installation steps <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
 </dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="./preview.js?v=33.1.1"></script>
+<script type="module" src="./preview.js?v=33.1.2"></script>
 </body>
 </html>

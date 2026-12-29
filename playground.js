@@ -1,0 +1,226 @@
+// The landing page can scroll and react to the pointer without loading the
+// example code, styles or assets. A failed request can be retried in place.
+const groups=[
+  ['Editor','code',['33','03','05','09.5','06','04','07']],
+  ['Workspace','network',['01','02','08','09','10','11','12','18']],
+  ['Data & agents','fork',['db','14','15','16','17']],
+  ['Delivery','trace',['24','25','26','27']],
+  ['Monitoring','pulse',['28','29','30','31','32']],
+  ['Linux & remote','speed',['13','19','20','21','22','23']]
+]
+const ids=groups.flatMap(([, ,ids])=>ids)
+const styles=new Map()
+
+async function fetchExamples(name,attempt){
+  const suffix=attempt ? '?retry='+attempt : ''
+  if(!styles.has(name)){
+    styles.set(name,new Promise((resolve,reject)=>{
+      const sheet=document.createElement('link')
+      sheet.rel='stylesheet'
+      sheet.href=new URL('./demos/'+name+'.css'+suffix,import.meta.url).href
+      sheet.onload=()=>resolve()
+      sheet.onerror=()=>{
+        sheet.remove()
+        styles.delete(name)
+        reject(new Error('Missing demo styles for '+name))
+      }
+      document.head.append(sheet)
+    }))
+  }
+  const [module]=await Promise.all([import('./demos/'+name+'.js'+suffix),styles.get(name)])
+  return module.default
+}
+
+export function startPlayground({one,all,icon,toast}){
+  const studio=one('#studio'),host=one('#demo'),index=one('#choices')
+  const library=one('.library'),find=one('#find'),picker=one('#list-toggle')
+  const prev=one('#prev-demo'),next=one('#next-demo')
+  const reset=one('#reset'),share=one('#share')
+  let catalogue,observer,unmount,current
+  let shown=[],loading=false,attempt=0
+
+  // Change only the pending selection while files load. Completing an earlier
+  // request must never reset a newer hash, search query or click.
+  let group='All',preferred='',updateHash=false,skip=0,focusFirst=false
+  function listOpen(on){
+    picker.setAttribute('aria-expanded',String(on))
+    library.classList.toggle('open',on)
+  }
+  function highlight(){
+    const n=shown.indexOf(current)
+    one('#position').textContent=n>=0?(n+1)+' / '+shown.length:''
+    prev.disabled=next.disabled=shown.length<2
+    for(const b of index.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.id===current?.id))
+    const active=index.querySelector('[aria-pressed=true]')
+    if(active){
+      const p=active.getBoundingClientRect(),r=index.getBoundingClientRect()
+      if(p.bottom>r.bottom)index.scrollTop+=p.bottom-r.bottom+6
+      if(p.top<r.top)index.scrollTop+=p.top-r.top-6
+    }
+  }
+  function paint(feature){
+    if(typeof unmount==='function')unmount()
+    unmount=null
+    host.replaceChildren()
+    current=feature
+    one('#demo-name').textContent=current?.name||'No matching demos'
+    one('#demo-note').textContent=current?.description||'Try another search or choose All to see every feature.'
+    one('#demo-group').textContent=current?.group||'Playground'
+    reset.disabled=share.disabled=!current
+    if(current)unmount=current.mount(host)
+    else{
+      const b=document.createElement('button')
+      b.textContent='Show all demos'
+      b.onclick=()=>filter('All')
+      host.append(b)
+    }
+    highlight()
+  }
+  function url(){
+    const hash=current?'#demo-'+current.id:'#playground'
+    if(location.hash!==hash)history.replaceState(null,'',hash)
+  }
+  function selectDemo(f,focus=false){
+    paint(f);url()
+    if(innerWidth<=850){
+      listOpen(false)
+      if(focus){
+        one('#demo-name').focus({preventScroll:true})
+        one('.stage').scrollIntoView({block:'start'})
+      }
+    }
+  }
+  function renderList(){
+    const q=find.value.trim().toLowerCase().split(/\s+/)
+    shown=catalogue.filter(f=>(group==='All'||f.group===group)&&q.every(term=>
+      (f.name+' '+f.group+' '+f.description+' '+f.id).toLowerCase().includes(term)))
+    one('#total').textContent=shown.length+(shown.length===1?' demo':' demos')
+    index.replaceChildren(...shown.map(f=>{
+      const b=document.createElement('button')
+      b.dataset.id=f.id
+      b.innerHTML=icon(f.symbol)
+      b.append(document.createTextNode(f.name))
+      b.onclick=()=>selectDemo(f,true)
+      return b
+    }))
+    const base=Math.max(0,shown.findIndex(f=>f.id===preferred))
+    const selected=shown.length?shown[(base+skip%shown.length+shown.length)%shown.length]:null
+    if(selected&&(skip||focusFirst))selectDemo(selected,true)
+    else{
+      if(current!==selected)paint(selected)
+      else highlight()
+      if(updateHash){url();listOpen(shown.length>1)}
+    }
+    skip=0;focusFirst=false
+  }
+  function filter(category,clear=true,id='',update=true){
+    group=category
+    preferred=id
+    skip=0;focusFirst=false
+    updateHash=update
+    if(clear)find.value=''
+    for(const b of all('#categories button'))b.setAttribute('aria-pressed',String(b.textContent===group))
+    if(catalogue)renderList()
+    else load()
+  }
+
+  async function load(){
+    if(catalogue||loading)return
+    observer?.disconnect()
+    loading=true
+    const status=document.createElement('p')
+    status.setAttribute('role','status')
+    status.textContent='Loading interactive demos…'
+    host.replaceChildren(status)
+    const request=attempt++
+    try{
+      const modules=await Promise.all(['editor','workspace','observe','data'].map(name=>fetchExamples(name,request)))
+      const features=new Map(modules.flat().map(f=>[f.id,f]))
+      catalogue=groups.flatMap(([group,symbol,ids])=>ids.map(id=>({
+        ...features.get(id),group,symbol:id==='db'?'db':symbol
+      })))
+    }catch{
+      status.textContent='The demos couldn’t load. Check your connection and try again.'
+      const retry=document.createElement('button')
+      retry.className='primary'
+      retry.textContent='Retry demos'
+      retry.onclick=load
+      host.append(retry)
+      return
+    }finally{
+      loading=false
+    }
+    // Preserve the reading position if the visitor has passed the playground.
+    const bottom=studio.getBoundingClientRect().bottom
+    renderList()
+    if(bottom<0){
+      const delta=studio.getBoundingClientRect().bottom-bottom
+      if(delta)window.scrollBy({top:delta,behavior:'instant'})
+    }
+  }
+
+  for(const label of ['All',...groups.map(g=>g[0])]){
+    const b=document.createElement('button')
+    b.textContent=label
+    b.setAttribute('aria-pressed',String(label===group))
+    b.onclick=()=>filter(label)
+    one('#categories').append(b)
+  }
+  one('#total').textContent=ids.length+' demos'
+  one('#demo-name').tabIndex=-1
+  reset.disabled=share.disabled=true
+  picker.onclick=()=>{
+    listOpen(!library.classList.contains('open'))
+    if(catalogue)highlight()
+    else load()
+  }
+  find.addEventListener('input',()=>filter('All',false))
+  find.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){
+      if(!catalogue){focusFirst=true;load()}
+      else if(shown.length)selectDemo(shown[0],true)
+    }
+    if(e.key==='Escape')filter('All')
+  })
+  reset.onclick=()=>{paint(current);toast('Demo reset')}
+  share.onclick=async()=>{
+    url()
+    try{await navigator.clipboard.writeText(location.href);toast('Demo link copied')}
+    catch{toast('Copy the demo link from your address bar')}
+  }
+  function step(by){
+    if(!catalogue){skip+=by;load();return}
+    const at=shown.indexOf(current)
+    if(shown.length)selectDemo(shown[(at+by+shown.length)%shown.length],true)
+  }
+  prev.onclick=()=>step(-1)
+  next.onclick=()=>step(1)
+  function deepLink(initial=false){
+    const id=location.hash.slice(6)
+    if(location.hash.startsWith('#demo-')&&ids.includes(id)){
+      filter('All',true,id,false)
+      listOpen(false)
+      studio.scrollIntoView({block:'start',behavior:initial?'instant':'auto'})
+    }else{
+      if(!catalogue){
+        updateHash=false
+        skip=0;focusFirst=false
+      }
+      if(location.hash==='#playground')load()
+    }
+  }
+  window.addEventListener('hashchange',()=>deepLink())
+  for(const link of all('a[href^="#demo-"],a[href="#playground"]'))link.addEventListener('click',event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+    if(link.hash===location.hash)deepLink()
+    else load()
+  })
+  studio.addEventListener('focusin',()=>{if(!attempt)load()},{once:true})
+  if('IntersectionObserver' in window){
+    observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting))load()
+    },{rootMargin:'0px 0px 180px 0px'})
+    observer.observe(studio)
+  }else load()
+  deepLink(true)
+}

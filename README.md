@@ -41,6 +41,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v0.33.1.1` accompanies the existing Mac preview `v0.33.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v0.33.1.2` accompanies the existing Mac preview `v0.33.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
-The glass emblem uses a pre-rendered reflection texture on three WebGL meshes. Its render loop stops at rest and when the emblem leaves the viewport. Browsers without WebGL use three clipped layers with the same pointer targets.
+The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
+
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the database demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-db) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
