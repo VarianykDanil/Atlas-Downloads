@@ -70,6 +70,135 @@ function demo(id, name, description, initial, view, act) {
   }}
 }
 
+const interfaceDemo = {
+  id:'34', name:'Interface 2.0',
+  description:'Switch between Coding and Debugging. Change tabs and drag the split, then save and restore your layout on a different simulated display.',
+  mount(host) {
+    const el=document.createElement('div')
+    el.className='ws-play ws-interface'
+    host.replaceChildren(el)
+    const displays=['Laptop · 1440 × 900','Studio · 2560 × 1440']
+    const layouts=[
+      {name:'Coding',display:0,frame:0,split:62,file:0,tool:0},
+      {name:'Debugging',display:1,frame:1,split:45,file:1,tool:1}
+    ]
+    const files=[
+      ['Peak','<span><b>let</b> peak = </span><em>"Eiger"</em>\n<span><b>let</b> height = </span>3967'],
+      ['Trail','<span><b>let</b> </span>i = 42\n<span><b>return</b> route</span>[i]']
+    ]
+    const tools=[
+      ['Preview','<div class="ws-terrain"></div>'],
+      ['Debug','<b>Paused</b>\n<span>Line </span>12<span> · i = 42</span>']
+    ]
+    const pane=key=>`<div><button type="button" data-tab="${key}"></button><div class="ws-code"></div></div>`
+    el.innerHTML=`
+      <div class="ws-row ws-profiles">
+        <button type="button">Coding</button>
+        <button type="button">Debugging</button>
+        <button type="button" disabled>My split</button>
+      </div>
+      ${row(field('display','Current display',0,['Laptop','Studio','Laptop · Studio offline']),
+            field('mode','On restore',1,['Keep window in place','Fit current display','Prefer original display']))}
+      <div class="ws-display">
+        <div class="ws-monitor">${icon('screen')}<span></span></div>
+        <div class="ws-frame">${pane('file')}${pane('tool')}<i aria-hidden="true" class="ws-handle"></i></div>
+      </div>
+      <div class="ws-row">
+        <label class="ws-ratio">Split <input type="range" min="35" max="65" step="1" value="62"><span></span></label>
+        ${action('save','Save as My split')}
+      </div>
+      <span role="status" class="ws-note"></span>`
+    const q=sel=>el.querySelector(sel)
+    const display=q('[data-opt=display]'), mode=q('[data-opt=mode]'), slider=q('input')
+    const profiles=[...el.querySelectorAll('.ws-profiles button')]
+    const frame=q('.ws-frame'),save=q('[data-act=save]')
+    let live,selected
+    function drawTab(key,options) {
+      const tab=q('[data-tab='+key+']')
+      const [name,content]=options[live[key]]
+      tab.textContent=name
+      tab.setAttribute('aria-label',name+' tab. Switch to '+options[1-live[key]][0])
+      tab.nextElementSibling.innerHTML=`<div>${content}</div>`
+    }
+    function drawRatio() {
+      frame.style.setProperty('--split',live.split+'%')
+      const text=live.split+' / '+(100-live.split)
+      q('.ws-ratio span').textContent=text
+      slider.setAttribute('aria-valuetext',text)
+    }
+    function status(text){
+      profiles.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)))
+      const message=q('[role=status]')
+      if(message.textContent!==text)message.textContent=text
+    }
+    function show(text) {
+      q('.ws-monitor span').textContent=displays[live.display]
+      q('.ws-display').classList.toggle('ws-studio',live.display===1)
+      frame.classList.toggle('ws-offset',live.frame===1)
+      slider.value=live.split
+      drawRatio()
+      drawTab('file',files)
+      drawTab('tool',tools)
+      status(text)
+    }
+    function restore(i) {
+      const saved=layouts[i]
+      const offline=display.value==='2' && saved.display===1
+      const original=mode.value==='2'
+      live={...saved,display:original&&!offline?saved.display:Number(display.value==='1'),
+        frame:mode.value==='0'&&live?live.frame:saved.frame}
+      if(display.value!=='2')display.value=live.display
+      selected=i
+      show(original&&offline?'Studio disconnected. Restored '+saved.name+' on the laptop.':
+        saved.name+' restored on '+(live.display?'Studio.':'the laptop.'))
+    }
+    profiles.forEach((b,i)=>b.onclick=()=>restore(i))
+    display.onchange=()=>{
+      live.display=Number(display.value==='1')
+      selected=-1
+      show('Choose a layout to try this display setup.')
+    }
+    mode.onchange=()=>status('Choose a saved layout to try this restore setting.')
+    function edited(){
+      selected=-1
+      status('Changed · Save to keep this split in the demo.')
+    }
+    for(const key of ['file','tool'])q('[data-tab='+key+']').onclick=()=>{
+      live[key]=1-live[key]
+      drawTab(key,key==='file'?files:tools)
+      edited()
+    }
+    slider.oninput=()=>{live.split=slider.valueAsNumber;drawRatio();edited()}
+    // The range input remains keyboard accessible. The grip shares its value
+    // and reads the pane bounds once per drag, never during pointer movement.
+    const grip=q('.ws-handle')
+    let startX,startSplit,span
+    grip.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return
+      startX=e.clientX
+      startSplit=live.split
+      span=Math.max(1,frame.clientWidth-8)
+      grip.setPointerCapture(e.pointerId)
+    }
+    grip.onpointermove=e=>{
+      if(!grip.hasPointerCapture(e.pointerId))return
+      const split=Math.max(35,Math.min(65,Math.round(startSplit+100*(e.clientX-startX)/span)))
+      if(split===live.split)return
+      slider.value=String(split)
+      slider.oninput()
+    }
+    save.onclick=()=>{
+      layouts[2]={...live,name:'My split'}
+      profiles[2].disabled=false
+      save.textContent='Update My split'
+      selected=2
+      status('Saved your tabs, split and window position for this demo.')
+    }
+    restore(0)
+    return ()=>el.remove()
+  }
+}
+
 const reactive = demo('10','Reactive rules',
   'Give a project event its own layout. Pick a trigger, try the rule and restore your original panes.',
   {event:0,layout:0,active:false}, s=>{
@@ -292,6 +421,6 @@ const bridge = demo('23','Project Bridge',
   })
 
 export default [
-  reactive, components, share, container, fork, replay, agents, experiments,
+  interfaceDemo, reactive, components, share, container, fork, replay, agents, experiments,
   catalog, remote, linux, desktop, lab, bridge
 ]

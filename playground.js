@@ -2,7 +2,7 @@
 // example code, styles or assets. A failed request can be retried in place.
 const groups=[
   ['Editor','code',['33','03','05','09.5','06','04','07']],
-  ['Workspace','network',['01','02','08','09','10','11','12','18']],
+  ['Workspace','network',['34','01','02','08','09','10','11','12','18']],
   ['Data & agents','fork',['db','14','15','16','17']],
   ['Delivery','trace',['24','25','26','27']],
   ['Monitoring','pulse',['28','29','30','31','32']],
@@ -12,7 +12,10 @@ const ids=groups.flatMap(([, ,ids])=>ids)
 const styles=new Map()
 
 async function fetchExamples(name,attempt){
-  const suffix=attempt ? '?retry='+attempt : ''
+  const query=new URLSearchParams()
+  if(name==='workspace')query.set('v','34')
+  if(attempt)query.set('retry',attempt)
+  const suffix=query.size ? '?'+query : ''
   if(!styles.has(name)){
     styles.set(name,new Promise((resolve,reject)=>{
       const sheet=document.createElement('link')
