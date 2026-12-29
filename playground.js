@@ -4,16 +4,17 @@ const groups=[
   ['Editor','code',['33','03','35','36','05','09.5','06','04','07']],
   ['Workspace','network',['45','43','42','34','01','02','08','09','10','11','12','18']],
   ['Data & agents','fork',['41','38','37','db','14','15','16','17']],
-  ['Delivery','trace',['44','40','39','24','25','26','27']],
+  ['Delivery','trace',['46','44','40','39','24','25','26','27']],
   ['Monitoring','pulse',['28','29','30','31','32']],
   ['Linux & remote','speed',['13','19','20','21','22','23']]
 ]
 const ids=groups.flatMap(([, ,ids])=>ids)
-const icons={db:'db','37':'db','35':'fork','36':'zoom','38':'network','40':'reset-icon','41':'intelligence','42':'engine','43':'multiplayer','44':'infra','45':'home-tools'}
+const icons={db:'db','37':'db','35':'fork','36':'zoom','38':'network','40':'reset-icon','41':'intelligence','42':'engine','43':'multiplayer','44':'infra','45':'home-tools','46':'pipeline'}
 const styles=new Map()
 
 async function fetchExamples(name,attempt){
   const query=new URLSearchParams()
+  if(name==='pipeline')query.set('v','46')
   if(name==='home')query.set('v','45')
   if(name==='infrastructure')query.set('v','44')
   if(name==='multiplayer')query.set('v','43')
@@ -149,7 +150,7 @@ export function startPlayground({one,all,icon,toast}){
     host.replaceChildren(status)
     const request=attempt++
     try{
-      const modules=await Promise.all(['editor','workspace','observe','data','explorer','inspector','studio','api','runtime','travel','intelligence','engine','multiplayer','infrastructure','home'].map(name=>fetchExamples(name,request)))
+      const modules=await Promise.all(['editor','workspace','observe','data','explorer','inspector','studio','api','runtime','travel','intelligence','engine','multiplayer','infrastructure','home','pipeline'].map(name=>fetchExamples(name,request)))
       const features=new Map(modules.flat().map(f=>[f.id,f]))
       catalogue=groups.flatMap(([group,symbol,ids])=>ids.map(id=>({
         ...features.get(id),group,symbol:icons[id]||symbol

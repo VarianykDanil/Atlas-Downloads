@@ -2,9 +2,9 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.1/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.1) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.1/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.2/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.2) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.2/Atlas.zip.sha256)
 
-**Developer preview 2.0 RC 1** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 2** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -12,8 +12,9 @@ Atlas combines a native code editor, terminals, Git, project tasks and a live br
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 47 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 48 interactive examples. Start with one of these projects.
 
+- [Pipeline Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-46) shows how one failed test can block a build while independent work continues.
 - [Atlas Home](https://varianykdanil.github.io/Atlas-Downloads/#demo-45) lets you choose a profile, pin and reorder tools, restore a saved setup and undo a change.
 - [Infrastructure Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-44) lets you scale a simulated Docker service, compare resource limits and roll back a deployment.
 - [Multiplayer Workspace](https://varianykdanil.github.io/Atlas-Downloads/#demo-43) lets you approve a simulated guest, change a Swift file while disconnected and reconcile edits on reconnect.
@@ -39,8 +40,16 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-da1af7d800d124e724253ea6c0f20cc387cc54c0df286631f201977741693381  Atlas.zip
+726056f930418f7c5a2978c3e93f1e1f3f5a8a7d3a4f99fc7559c1a0a8004ba8  Atlas.zip
 ```
+
+## Pipeline Studio
+
+Open **Develop → Pipeline Studio** (⌃⇧⌘P) on Mac. In the Aurora example, **Prepare** creates a page. **Test** checks the title and **Audit** checks the viewport tag. **Bundle** needs both checks to pass. Turn on **Break a test** and choose **Run**. Inspect the failure, turn the fault off and choose **Retry failed**. Prepare and Audit keep their results.
+
+For your own project, link stages to local tasks, set dependencies and choose how many stages can run at once. Review each command before running it with your Mac account’s permissions. Export a plan as JSON to share its structure. The recipient connects stages to their own tasks.
+
+[See Pipeline Studio on Mac](Pipeline.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-46). The browser example uses sample results and never runs shell commands.
 
 ## Atlas Home
 
@@ -173,8 +182,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.1` accompanies the Mac preview `v2.0.0-rc.1`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.2` accompanies the Mac preview `v2.0.0-rc.2`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Atlas Home demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-45) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Pipeline Studio demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-46) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
