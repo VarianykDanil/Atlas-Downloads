@@ -2,9 +2,9 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.2/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.2) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.2/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.3/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.3) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.3/Atlas.zip.sha256)
 
-**Developer preview 2.0 RC 2** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 3** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -12,8 +12,9 @@ Atlas combines a native code editor, terminals, Git, project tasks and a live br
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 48 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 49 interactive examples. Start with one of these projects.
 
+- [Fix & Verify](https://varianykdanil.github.io/Atlas-Downloads/#demo-47) lets you fix a weekend opening hours bug, check the new schedule against three tests and undo your edit.
 - [Pipeline Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-46) shows how one failed test can block a build while independent work continues.
 - [Atlas Home](https://varianykdanil.github.io/Atlas-Downloads/#demo-45) lets you choose a profile, pin and reorder tools, restore a saved setup and undo a change.
 - [Infrastructure Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-44) lets you scale a simulated Docker service, compare resource limits and roll back a deployment.
@@ -40,8 +41,18 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-726056f930418f7c5a2978c3e93f1e1f3f5a8a7d3a4f99fc7559c1a0a8004ba8  Atlas.zip
+f84bb8e9f7a55602e3ca6b68633914c21207cad81fdd21941f94d9d09838d278  Atlas.zip
 ```
+
+## Fix & Verify
+
+Open **Fix & Verify** from Atlas Home or **Develop → Fix & Verify** (⌃⇧⌘F). With no current test failure, Atlas opens Beacon in a temporary copy and runs three tests with Python 3 on your Mac. If the latest project failure opens instead, choose **Try Beacon**. The service should open on weekdays only, but the Saturday test finds it online. Monday is day zero, so changing `weekday < 6` to `weekday < 5` excludes Saturday. Compare both versions of `beacon.py`, apply the edit and run all three tests. Undo the change to return to the original file.
+
+In your own project, select a failed test in **Test Lab** or a failed stage in **Pipeline Studio**, then choose **Fix & Verify**. Atlas can suggest a correction for supported Python assertions. For other languages or ambiguous failures, select the implementation file and edit it directly. Review the changes before applying them to disk. Run the entire suite or focus on the failed test and any others you select. For a pipeline, rerun the affected branches or the full pipeline. Review the commands before verifying because they run with your Mac account’s permissions.
+
+Arrange the original and draft in columns or rows, or focus on the draft. Adjust the tint, text size, line wrapping and sidebar. If the file changes during verification, Atlas flags the result as stale. Undo checks that the file still matches the applied edit to protect later changes.
+
+[See Fix & Verify on Mac](Fix.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-47). The simulation uses sample data in your tab. It never opens local files or runs Python.
 
 ## Pipeline Studio
 
@@ -182,8 +193,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.2` accompanies the Mac preview `v2.0.0-rc.2`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.3` accompanies the Mac preview `v2.0.0-rc.3`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Pipeline Studio demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-46) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Fix & Verify demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-47) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
