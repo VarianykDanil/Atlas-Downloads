@@ -1,0 +1,139 @@
+.market {
+  container:market / inline-size;
+  background:linear-gradient(118deg,#222e48,#111a2c 54%,#161b32);
+  border:1px solid #c6d4ff40;
+  box-shadow:inset 0 1px #ffffff12;
+  border-radius:18px;
+  --mint:#70e9d6;
+  --lavender:#bfafff;
+  font-size:13px;
+}
+.market strong {font-weight:580}
+.market :is(.mk-head,.mk-foot,.mk-head strong,.mk-map strong,.mk-map span,.mk-child button,.mk-toggle,.mk-actions label,.mk-sql-head) {
+  display:flex;align-items:center;gap:8px;min-width:0
+}
+.market :is(.mk-head,.mk-foot,.mk-sql-head) {justify-content:space-between;padding:12px 16px;flex-wrap:wrap}
+.market .mk-head strong .icon {color:var(--mint)}
+.market .mk-badge {
+  font-size:12px;font-weight:550;color:#bdd9ff;
+  border:1px solid color-mix(in srgb,currentColor 25%,transparent);
+  background:color-mix(in srgb,currentColor 8%,transparent);
+  padding:3px 10px;border-radius:18px;
+}
+.market:is([data-state=Tested],[data-state=Restored]) :is(.mk-message,.mk-badge) {color:var(--mint)}
+.market[data-state=Blocked] :is(.mk-message,.mk-badge) {color:#ffbe96}
+.market .mk-main {
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,36cqw,270px);
+  border-block:var(--stroke);
+}
+.market .mk-map {
+  display:grid;align-items:center;align-content:center;position:relative;
+  grid-template-columns:minmax(0,1.14fr) minmax(32px,18%) minmax(0,1fr);
+  grid-template-rows:86px 34px 86px;padding:23px clamp(12px,3cqw,30px);
+  background:
+    radial-gradient(circle at 1px 1px,#d1e4ff20 1px,transparent 1.15px) center/16px 16px,
+    radial-gradient(ellipse at 77% 25%,#38648b54,transparent 62%),
+    radial-gradient(ellipse at 35% 95%,#6646ba4d,transparent 50%),#0b1427;
+  font:12px var(--mono);
+}
+.market :is(.mk-child,.mk-parent) {
+  background:linear-gradient(135deg,#25334bfa,#172033f5);
+  box-shadow:inset 0 1px #ffffff0e,0 6px 20px #05091752;
+  border:1px solid #95aacf59;
+  border-radius:13px;
+  text-align:left;
+  padding:0;
+  min-width:0;
+  font-size:inherit;
+}
+.market .mk-map strong {
+  height:41px;border-bottom:var(--stroke);font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  padding-inline:11px;letter-spacing:.02em;
+}
+.market .mk-child {grid-column:1;grid-row:1 / -1}
+.market .mk-child strong {height:38px}
+.market .mk-child strong .icon {color:#ffca87}
+.market .mk-child button,.market .mk-child span {
+  justify-content:flex-start;width:100%;height:38px;padding:0 10px;border:0;border-radius:0;
+  font:inherit;background:transparent;color:#e4ebfb;position:relative;
+}
+.market .mk-child span {color:var(--muted);padding-left:32px}
+.market .mk-wires {grid-column:2;grid-row:1 / -1;height:206px;width:100%;overflow:visible}
+.market [data-key="0"] {--key:var(--mint)}
+.market [data-key="1"] {--key:var(--lavender)}
+.market .mk-wires [data-key] {cursor:pointer}
+.market .mk-wires path {stroke:var(--key);fill:none;vector-effect:non-scaling-stroke;stroke-width:1.6px;opacity:.56}
+.market .mk-wires .mk-hit {stroke:transparent;stroke-width:24px}
+.market .mk-wires .mk-selected .mk-stroke {stroke-width:2.5px;opacity:1}
+.market .mk-wires [data-key]:hover .mk-stroke {opacity:1}
+.market .mk-child button:after,.market .mk-parent span:before {
+  content:'';position:absolute;right:0;width:4px;height:4px;border-radius:50%;
+  box-shadow:3px 0 0 1px #253550,3px 0 0 2px var(--key);
+}
+.market .mk-child button.mk-selected:after,.market .mk-parent.mk-selected span:before {
+  box-shadow:3px 0 0 2px var(--key),3px 0 9px 2px color-mix(in srgb,var(--key) 55%,transparent);
+}
+.market .mk-parent {grid-column:3;height:86px}
+.market .mk-parent[data-key="0"] {grid-row:1}
+.market .mk-parent[data-key="1"] {grid-row:3}
+.market .mk-parent span {height:43px;position:relative;padding-inline:11px}
+.market .mk-parent span:before {left:0;right:auto;transform:rotate(180deg)}
+.market [data-key] .icon {color:var(--key)}
+.market .mk-parent.mk-selected {
+  border-color:var(--key);box-shadow:inset 0 0 24px color-mix(in srgb,var(--key) 10%,transparent),0 10px 30px #01050e44
+}
+.market .mk-child button.mk-selected {
+  color:var(--key);background:color-mix(in srgb,var(--key) 12%,transparent);box-shadow:inset 3px 0 var(--key);
+}
+.market .mk-child button:not(.mk-selected):hover {background:#bacfff18}
+.market .mk-actions {display:grid;align-content:center;gap:11px;padding:16px 18px;background:#090f1f4a}
+.market .mk-link {font:12px/1.5 var(--mono);color:#e1ebff}
+.market .mk-actions label {justify-content:space-between;color:#ced9f0}
+.market .mk-actions select {font:12px var(--mono);padding:6px 9px;color:var(--ink);width:124px;cursor:pointer}
+.market .mk-actions select:disabled {cursor:default;opacity:.8}
+.market .mk-actions .mk-fault {justify-content:flex-start;cursor:pointer}
+.market .mk-fault input {width:16px;height:16px;margin:0}
+.market :is(.mk-message,.mk-hint) {font-size:12px;line-height:1.45;color:var(--muted)}
+.market .mk-hint {min-height:2.9em}
+.market .mk-foot {padding-bottom:8px}
+.market .mk-test {min-width:120px}
+.market .mk-message {padding:0 16px 13px}
+.market #market-sql {border-top:var(--stroke)}
+.market .mk-sql-head button {min-height:32px;font-size:12px;padding:5px 10px}
+.market pre {
+  background:#060d1cb8;color:#bdcce9;white-space:pre-wrap;font:12px/1.62 var(--mono);max-height:265px;
+  overflow:auto;scrollbar-width:thin;margin:0;padding:8px 0;border-radius:0 0 17px 17px;
+}
+.market pre span {display:block;padding:1px 15px}
+.market pre .mk-action-line {background:#3d92a524;color:#8debdc;box-shadow:inset 3px 0 var(--mint)}
+@container market (width < 625px) {
+  .market .mk-main {grid-template-columns:minmax(0,1fr)}
+  .market .mk-map {padding-block:17px;border-bottom:var(--stroke)}
+  .market .mk-actions {padding:14px;gap:9px}
+  .market .mk-actions select {width:144px}
+  .market .mk-hint {min-height:0}
+}
+@container market (width < 340px) {
+  .market :is(.mk-head,.mk-foot,.mk-sql-head) {padding-inline:10px}
+  .market .mk-head {font-size:12px}
+  .market .mk-badge {padding-inline:7px;font-size:11px}
+  .market .mk-map {padding-inline:8px;grid-template-columns:minmax(0,1.14fr) 27px minmax(0,1fr);font-size:11px}
+  .market .mk-map strong {font-size:12px;padding-inline:7px;gap:4px;letter-spacing:0}
+  .market .mk-child button {padding-inline:6px;gap:5px}
+  .market .mk-child span {padding-left:24px}
+  .market .mk-actions {padding-inline:10px}
+  .market .mk-actions select {width:121px}
+  .market .mk-foot button {font-size:12px;padding:7px 9px;gap:4px;min-width:0}
+  .market .mk-message {padding-inline:10px}
+  .market pre {font-size:11px}
+  .market pre span {padding-inline:10px}
+}
+@container market (width < 260px) {
+  .market .mk-map strong .icon {display:none}
+  .market .mk-badge {padding-inline:5px}
+  .market .mk-head {gap:4px}
+}
+@media(forced-colors:active) {
+  .market button.mk-selected {outline:2px solid Highlight;outline-offset:-2px}
+  .market .mk-stroke {stroke:CanvasText}
+}

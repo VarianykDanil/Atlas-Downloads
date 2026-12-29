@@ -3,7 +3,7 @@
 const groups=[
   ['Editor','code',['33','03','35','36','05','09.5','06','04','07']],
   ['Workspace','network',['34','01','02','08','09','10','11','12','18']],
-  ['Data & agents','fork',['db','14','15','16','17']],
+  ['Data & agents','fork',['37','db','14','15','16','17']],
   ['Delivery','trace',['24','25','26','27']],
   ['Monitoring','pulse',['28','29','30','31','32']],
   ['Linux & remote','speed',['13','19','20','21','22','23']]
@@ -13,6 +13,7 @@ const styles=new Map()
 
 async function fetchExamples(name,attempt){
   const query=new URLSearchParams()
+  if(name==='studio')query.set('v','37')
   if(name==='inspector')query.set('v','36')
   if(name==='explorer')query.set('v','35')
   if(name==='workspace')query.set('v','34')
@@ -139,10 +140,10 @@ export function startPlayground({one,all,icon,toast}){
     host.replaceChildren(status)
     const request=attempt++
     try{
-      const modules=await Promise.all(['editor','workspace','observe','data','explorer','inspector'].map(name=>fetchExamples(name,request)))
+      const modules=await Promise.all(['editor','workspace','observe','data','explorer','inspector','studio'].map(name=>fetchExamples(name,request)))
       const features=new Map(modules.flat().map(f=>[f.id,f]))
       catalogue=groups.flatMap(([group,symbol,ids])=>ids.map(id=>({
-        ...features.get(id),group,symbol:id==='db'?'db':id==='35'?'fork':id==='36'?'zoom':symbol
+        ...features.get(id),group,symbol:id==='db'||id==='37'?'db':id==='35'?'fork':id==='36'?'zoom':symbol
       })))
     }catch{
       status.textContent='The demos couldn’t load. Check your connection and try again.'
