@@ -2,60 +2,191 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Atlas IDE for Mac · Developer preview</title>
-<meta name="description" content="Download Atlas IDE for Apple silicon. Edit across multiple cursors, fold code per pane and customize your native Mac workspace.">
-<meta property="og:image" content="https://varianykdanil.github.io/Atlas-Downloads/Summit.png">
+<meta name="theme-color" content="#070a16">
+<title>Atlas IDE for Mac · Native code editor, terminal and Git</title>
+<meta name="description" content="Try Atlas IDE for Apple silicon. Explore 35 hands-on demos, from multi-cursor editing and Git to SQLite diagrams, code coverage and live monitoring.">
+<link rel="canonical" href="https://varianykdanil.github.io/Atlas-Downloads/">
+<meta property="og:title" content="Atlas IDE for Mac">
+<meta property="og:description" content="A native Mac workspace for code, terminals, Git and live previews. Try the interactive feature playground.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://varianykdanil.github.io/Atlas-Downloads/">
+<meta property="og:image" content="https://varianykdanil.github.io/Atlas-Downloads/media/Summit.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./atlas.png">
-<link rel="stylesheet" href="./atlas.css">
+<link rel="preload" href="./media/range.jpg" as="image">
+<link rel="stylesheet" href="./atlas.css?v=33.1">
+<link rel="stylesheet" href="./demos/editor.css">
+<link rel="stylesheet" href="./demos/workspace.css">
+<link rel="stylesheet" href="./demos/observe.css">
+<link rel="stylesheet" href="./demos/data.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Atlas IDE","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 26 or later on Apple silicon","softwareVersion":"0.33.0","url":"https://varianykdanil.github.io/Atlas-Downloads/","image":"https://varianykdanil.github.io/Atlas-Downloads/atlas.png","screenshot":"https://varianykdanil.github.io/Atlas-Downloads/media/Summit.jpg","downloadUrl":"https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip","releaseNotes":"https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.33.0","description":"Native macOS development workspace with an editor, terminals, Git, SQLite diagrams and an integrated browser. Developer preview."}
+</script>
 </head>
-<body>
-<header>
-<a class="brand" href="./"><img src="./atlas.png" alt="" width="48" height="48">Atlas IDE</a>
-<nav><a href="#installation">Install</a><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.33.0">Release notes&nbsp; ↗</a></nav>
+<body id="overview">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<defs>
+<symbol viewBox="0 0 32 28" id="logo"><path fill="currentColor" stroke="none" d="M0 27 15.05 1a1.1 1.1 0 0 1 1.9 0l3.48 6.1L9 27zm18-10.4 4-7 10 17.4h-8Z"/><path fill="currentColor" opacity=".72" stroke="none" d="m16.5 19 4.6 8h-9.2z"/></symbol>
+<symbol viewBox="0 0 24 24" id="gh"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.28-1.23-1.61-1.23-1.61-1-.69.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.96-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.51.23 2.63.12 2.91.71.78 1.13 1.76 1.13 2.96 0 4.23-2.57 5.16-5.03 5.43.4.35.75 1.02.75 2.06v2.99c0 .29.2.64.76.52A11 11 0 0 0 12 1Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="apple"><path fill="currentColor" stroke="none" d="M17.1 1.2c.13 1.23-.47 2.6-1.28 3.53-.84 1-2.2 1.77-3.48 1.66-.18-1.29.47-2.61 1.24-3.48.85-.98 2.27-1.69 3.52-1.71ZM20.9 8.42c-.16.09-2.86 1.66-2.83 4.86.03 3.81 3.34 5.07 3.38 5.09-.03.09-.53 1.82-1.75 3.58-1.03 1.51-2.13 3.02-3.82 3.04-1.64.04-2.17-.97-4.05-.97-1.89 0-2.47.94-4.02 1.01-1.6.05-2.83-1.63-3.88-3.12C1.82 18.86.2 13.21 2.54 9.42a6.02 6.02 0 0 1 5.05-3.06c1.58-.04 3.08 1.03 4.05 1.03.92 0 2.76-1.27 4.65-1.08 1.1.05 3.02.46 4.61 2.11Z" transform="translate(1 .05) scale(.9)"/></symbol>
+<symbol viewBox="0 0 24 24" id="arrow"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="external"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+<symbol viewBox="0 0 24 24" id="next"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="download"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 1 2 1h12q2 0 2-1v-4"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><rect x="5" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="15" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="none" d="M5 5q0-3 2.8-1.6l12 7.1q2.3 1.5 0 3L7.8 20.6Q5 22 5 19Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="code"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol viewBox="0 0 24 24" id="network"><rect x="9" y="2" width="6" height="6" rx="1.5"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/></symbol>
+<symbol viewBox="0 0 24 24" id="pulse"><path d="M2 12h5L10 3l4 17 3-8h5"/></symbol>
+<symbol viewBox="0 0 24 24" id="db"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v14a8.5 3 0 0 0 17 0V5m-17 7a8.5 3 0 0 0 17 0"/></symbol>
+<symbol viewBox="0 0 24 24" id="fork"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M5 8v2q0 2 2 2h10q2 0 2-2V8m-7 4v4"/></symbol>
+<symbol viewBox="0 0 24 24" id="trace"><path d="M2 5h13M6 10h15M8 15h4m3 4h7" stroke-width="3"/></symbol>
+<symbol viewBox="0 0 24 24" id="speed"><path d="M4 19a10 10 0 1 1 16 0Zm8-5 4-6"/><circle cx="12" cy="14" r="1.2"/></symbol>
+<symbol viewBox="0 0 24 24" id="zoom"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="close"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="menu"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol viewBox="0 0 24 24" id="search"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="reset-icon"><path d="M4 10a8.5 8.5 0 1 1 1 8M4 4v6h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="link"><path d="m8 10-4 4a4 4 0 0 0 6 6l4-4m2-2 4-4a4 4 0 0 0-6-6l-4 4m-2 8 8-8"/></symbol>
+<symbol viewBox="0 0 24 24" id="copy"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2"/></symbol>
+<symbol viewBox="0 0 24 24" id="check"><path d="m4 12 5 5 11-11"/></symbol>
+</defs></svg>
+<a href="#content" class="skip">Skip to content</a>
+<header class="top">
+<div class="wrap mast">
+<a href="#overview" class="brand" aria-label="Atlas home"><svg aria-hidden="true" class="icon "><use href="#logo"/></svg>Atlas</a>
+<nav id="navigation" aria-label="Main">
+<a href="#overview">Overview</a><a href="#showcase">Showcase</a><a href="#playground">Playground</a><a href="#guide">Get started</a><a href="#faq">FAQ</a>
+</nav>
+<div class="utilities">
+<a class="repo" href="https://github.com/VarianykDanil/Atlas-Downloads" aria-label="Atlas downloads on GitHub"><svg aria-hidden="true" class="icon "><use href="#gh"/></svg></a>
+<a href="#installation" data-download class="frost small-cta"><svg aria-hidden="true" class="icon "><use href="#download"/></svg>Download</a>
+<button id="nav-toggle" aria-label="Toggle menu" aria-controls="navigation" aria-expanded="false"><svg aria-hidden="true" class="icon "><use href="#menu"/></svg></button>
+</div></div>
 </header>
-<main>
-<section class="hero">
-<div class="pitch">
-<p class="eyebrow">Developer preview <span>0.33.0</span></p>
-<h1>Atlas for Mac</h1>
-<p class="summary">A native editor with a terminal, Git and a live browser in one workspace. Arrange the panes, remap the keys and tune how your code looks and feels.</p>
-<a class="download" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip">
-<svg width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>
-Download Atlas.zip</a>
-<p class="requirements">Apple silicon &nbsp;·&nbsp; macOS 26 or later</p>
-<p class="notice">Apple hasn’t notarized this build. macOS may block it. <a href="#installation">Read before installing</a></p>
+<main id="content">
+<section class="hero" aria-labelledby="hero-title">
+<div class="horizon" aria-hidden="true">
+<img id="alpine" src="media/range.jpg" width="1860" height="846" alt="" fetchpriority="high">
+<div class="stars"></div><div class="mist"></div>
 </div>
-<figure>
-<a class="preview" id="enlarge" href="./Summit.png" aria-label="Open the full-size editor preview"><img id="example" width="2620" height="1640" src="./Summit.png" alt="Seven occurrences of elevation selected in the Summit Swift example"></a>
-<figcaption>
-<div class="switch" role="group" aria-label="Editor previews" hidden>
-<button type="button" aria-pressed="true" data-view="Summit">Select</button><button type="button" aria-pressed="false" data-view="Cursors">Edit</button><button type="button" aria-pressed="false" data-view="Fold">Fold</button>
+<div class="wrap hero-layout">
+<div class="intro">
+<a class="frost release" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.33.0"><span class="spark"></span>Introducing IDE Core 2.0 <svg aria-hidden="true" class="icon "><use href="#next"/></svg></a>
+<h1 id="hero-title">Atlas IDE</h1>
+<p>A native Mac workspace for code, terminals, Git and live previews. Make every pane your own.</p>
+<div class="actions">
+<a href="#installation" class="cta shine" data-download><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download for Mac</a>
+<a href="#playground" class="cta frost"><svg aria-hidden="true" class="icon "><use href="#play"/></svg>Try the demos</a>
 </div>
-<span id="description" aria-live="polite">Select seven matches with ⌃⌥D.</span>
-</figcaption>
-</figure>
+<div class="compat">Apple silicon <span></span> macOS 26+ <span></span> Preview 0.33.0</div>
+</div>
+<div class="sculpture" aria-hidden="true">
+<canvas width="816" height="816" id="crystal"></canvas>
+<img src="media/crystal.png" width="816" height="816" alt="">
+</div>
+<button class="frost round" id="motion" aria-label="Pause background motion" title="Pause background motion"><svg aria-hidden="true" class="icon "><use href="#pause"/></svg></button>
+</div>
 </section>
-<section class="lower" id="installation">
-<div><p class="eyebrow">Getting started</p><h2>Install the preview</h2></div>
-<div class="guide">
-<p>This is an ad hoc signed build for developers. It has no Apple Developer ID signature or notarization. Gatekeeper may block it. Review <a href="https://support.apple.com/en-us/102445">Apple’s guidance ↗</a> and open the app only if you trust the source.</p>
-<ol>
-<li>Download the ZIP. Compare its SHA-256 with the <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip.sha256">published checksum</a> before unpacking.</li>
-<li>Quit Atlas, unzip the file and move <strong>Atlas.app</strong> to Applications. If you’re updating, replace your existing copy in the same folder.</li>
-<li>Open the Summit example and select <code>elevation</code> in <code>Sources/main.swift</code>. Press <kbd>⌃⌥D</kbd> and type <code>height</code> to edit all seven matches. Undo once with <kbd>⌘Z</kbd>.</li>
-</ol>
-<details><summary>Verify the download in Terminal</summary>
-<p>From the folder containing the ZIP, run this command and compare the result with the digest shown below.</p>
-<pre>shasum -a 256 Atlas.zip</pre>
-<code class="hash">0b83a84a3ea664f46b86e422d854e32b01fcb438012cddc0f24636b97f15c984</code></details>
-<details><summary>What’s included?</summary>
-<p>The Apple silicon app includes its sample projects and bundled tools. For semantic colors, install a compatible language server and start it in Develop → Language Servers. Language toolchains and the optional Linux desktop image are separate.</p></details>
+
+<section id="showcase" aria-label="Atlas screenshots" class="wrap showcase">
+<div class="gallery">
+<div class="screen" id="screen">
+<button class="inspect" id="expand" aria-label="Open full-size screenshot">
+<img src="media/Summit.jpg" width="2200" height="1377" id="capture" alt="Seven selections in Summit with IDE Core tools open">
+<span class="lamps" aria-hidden="true"><b></b><b></b><b></b></span>
+<span class="round frost magnify"><svg aria-hidden="true" class="icon "><use href="#zoom"/></svg></span>
+</button>
+</div>
+</div>
+<div id="scenes" class="chooser" role="group" aria-label="Choose an Atlas screenshot"></div>
+<div class="story" aria-live="polite">
+<div><h2 id="story-title">One edit. Seven places.</h2>
+<p id="story-detail">Select matching words in Summit, type once and undo the entire change in a single step.</p></div>
+<a id="story-try" href="#demo-33" class="textlink">Try the editor <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
+</div>
+</section>
+
+<section class="wrap section enter" id="playground">
+<div class="eyebrow">Interactive playground</div>
+<div class="heading"><h2>Take Atlas for a spin.</h2><p>Explore 35 hands-on demos with sample projects. Everything runs in this tab. Terminal commands, agents and remote machines are simulated.</p></div>
+<div class="studio" id="studio">
+<div class="library">
+<label class="lookup"><svg aria-hidden="true" class="icon "><use href="#search"/></svg><input type="search" placeholder="Find a feature" aria-label="Find a feature" autocomplete="off" spellcheck="false" id="find"></label>
+<div id="categories" role="group" aria-label="Filter by category"></div>
+<div class="picker-head"><span id="total"></span><button id="list-toggle" aria-expanded="false" aria-controls="choices">Choose demo <svg aria-hidden="true" class="icon "><use href="#next"/></svg></button></div>
+<div id="choices" role="group" aria-label="Select a demo"></div>
+</div>
+<div class="stage">
+<div class="stage-head">
+<span class="type" id="demo-group">Editor</span>
+<div class="stage-actions">
+<button id="share" title="Copy link to this demo" aria-label="Copy link to this demo"><svg aria-hidden="true" class="icon "><use href="#link"/></svg></button>
+<button id="reset" title="Reset this demo" aria-label="Reset this demo"><svg aria-hidden="true" class="icon "><use href="#reset-icon"/></svg></button>
+</div></div>
+<h3 id="demo-name">IDE Core 2.0</h3>
+<p id="demo-note">Add cursors to matching words and edit them together.</p>
+<div id="demo" class="demo"></div>
+<div class="advance"><button id="prev-demo" aria-label="Previous demo"><svg aria-hidden="true" class="icon flip"><use href="#arrow"/></svg> Previous</button><span id="position"></span><button id="next-demo" aria-label="Next demo">Next <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></button></div>
+</div>
+</div>
+<noscript>Enable JavaScript to use the interactive demos. The Atlas ZIP and installation guide are available below.</noscript>
+</section>
+
+<section class="section wrap flows enter" id="guide">
+<div class="eyebrow">Get started</div>
+<div class="heading"><h2>Start with a real project.</h2><p>Open a bundled example on your Mac, or follow the steps here with interactive samples.</p></div>
+<div class="pathways">
+<article><div class="trail"><svg aria-hidden="true" class="icon "><use href="#code"/></svg> Summit</div><h3>Make your first edit</h3><p>Open <code>Sources/main.swift</code> and select <code>elevation</code>. Press <kbd>⌃⌥D</kbd>, type <code>height</code> and undo with <kbd>⌘Z</kbd>.</p><div><a href="#demo-33">Edit seven matches <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a><a href="#demo-02">Split the workspace <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a><a href="#demo-06">Review changes in Git <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a></div></article>
+<article><div class="trail"><svg aria-hidden="true" class="icon "><use href="#db"/></svg> Shop</div><h3>Follow a relationship</h3><p>Choose <b>Try Shop</b> in the command palette. Follow a foreign key from an order to its customer, then compare two versions.</p><div><a href="#demo-db">Explore the schema <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a><a href="#demo-14">Fork a snapshot <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a><a href="#demo-15">Replay a change <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a></div></article>
+<article><div class="trail"><svg aria-hidden="true" class="icon "><use href="#pulse"/></svg> Tidepool</div><h3>Find a slowdown</h3><p>Open Live Monitor with <kbd>⌃⇧2</kbd>, select <b>Try Tidepool</b> and replay the incident. Follow the latency spike to the matching trace.</p><div><a href="#demo-32">Replay the incident <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a><a href="#demo-29">Filter the logs <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a><a href="#demo-28">Trace the request <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a></div></article>
+</div>
+</section>
+
+<section class="section wrap more enter" id="faq">
+<div><div class="eyebrow">FAQ</div><h2>Before you install.</h2></div>
+<div class="questions">
+<details open><summary>Which Macs can run Atlas?</summary><p>The 0.33.0 preview runs on Apple silicon Macs with macOS 26 or later. Intel Macs aren’t supported by this build.</p></details>
+<details><summary>Why might macOS block Atlas?</summary><p>This preview is ad hoc signed. It has no Developer ID signature or Apple notarization. Gatekeeper may block it. Read <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> and open software only if you trust its source.</p></details>
+<details><summary>Do I need to install language tools?</summary><p>You can start with the built-in editor and examples. Running, debugging and semantic coloring depend on the language. Install the relevant compiler or interpreter and connect a compatible server under Develop → Language Servers.</p></details>
+<details><summary>What stays on my Mac?</summary><p>Atlas opens local folders and saves workspace settings on your Mac. Terminals and tasks run code with your user permissions. Only run projects you trust. Tools such as remote builds, Git remotes and live websites can use the network.</p></details>
+<details><summary>Is the Linux desktop included?</summary><p>The public ZIP contains the Mac IDE. The standalone Linux edition and virtual desktop image are separate experiments and aren’t in this public release. The Linux environment workflow on Mac requires a compatible container runtime.</p></details>
+<details><summary>How do I update without creating another copy?</summary><p>Quit Atlas, extract the ZIP and replace the existing Atlas.app in its current Applications folder. Keep an older ZIP if you want to roll back. See the <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.33.0">release notes</a> for this version.</p></details>
+</div>
+</section>
+
+<section class="final" id="installation">
+<div class="wrap">
+<img loading="lazy" width="88" height="88" src="./atlas.png" alt="">
+<h2>Atlas for Mac</h2>
+<p>Developer preview 0.33.0 · Apple silicon · macOS 26+</p>
+<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip"><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download Atlas.zip</a>
+<p class="warning">Apple hasn’t notarized this build. macOS may block it. <a href="https://support.apple.com/en-us/102445">Read Apple’s guidance</a>.</p>
+<details id="verify"><summary>Verify and install the download</summary>
+<div><p>In the download folder, run <code>shasum -a 256 Atlas.zip</code> and compare the result with this <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip.sha256">SHA-256 checksum</a>.</p>
+<code class="digest">0b83a84a3ea664f46b86e422d854e32b01fcb438012cddc0f24636b97f15c984</code>
+<p>Quit Atlas. Unzip the archive and move Atlas.app to Applications, replacing your existing copy if you’re updating.</p></div></details>
 </div>
 </section>
 </main>
-<footer><span>Atlas IDE &nbsp;·&nbsp; IDE Core 2.0</span><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases">All downloads ↗</a></footer>
-<script src="./preview.js"></script>
+<footer><div class="wrap"><a href="#overview" class="brand"><svg aria-hidden="true" class="icon "><use href="#logo"/></svg>Atlas</a><a href="https://github.com/VarianykDanil/Atlas-Downloads">GitHub <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases">Releases <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a><a href="#overview">Back to top <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></div></footer>
+<dialog id="image-modal" aria-label="Screenshot viewer">
+<div class="image-bar"><button class="round frost" id="prev-img" aria-label="Previous screenshot"><svg aria-hidden="true" class="icon flip"><use href="#next"/></svg></button><strong id="image-name"></strong><button class="round frost" id="next-img" aria-label="Next screenshot"><svg aria-hidden="true" class="icon "><use href="#next"/></svg></button><button class="round frost" data-close aria-label="Close screenshot"><svg aria-hidden="true" class="icon "><use href="#close"/></svg></button></div>
+<a id="original" href="./Summit.png" target="_blank" rel="noopener" aria-label="Open original image in new tab"><img id="detail-image" alt=""></a>
+</dialog>
+<dialog id="get" aria-labelledby="get-title">
+<button class="round frost dismiss" data-close aria-label="Close download"><svg aria-hidden="true" class="icon "><use href="#close"/></svg></button>
+<img src="./atlas.png" alt="" width="76" height="76">
+<h2 id="get-title">Atlas IDE for Mac</h2>
+<p>Preview 0.33.0 · 57.0 MB ZIP</p>
+<ul><li>Apple silicon Mac with macOS 26 or later</li><li>Quit Atlas and replace your existing copy when updating.</li></ul>
+<p class="caution">This preview is ad hoc signed and has no Apple notarization. macOS may block it. <a href="https://support.apple.com/en-us/102445">Apple’s guidance <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a></p>
+<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip"><svg aria-hidden="true" class="icon "><use href="#download"/></svg>Download Atlas.zip</a>
+<a href="#verify" id="check-link">Checksum and installation steps <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
+</dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="./preview.js?v=33.1"></script>
 </body>
 </html>

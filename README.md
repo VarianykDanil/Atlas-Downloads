@@ -1,5 +1,7 @@
 # Atlas IDE for Mac
 
+[**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
+
 [**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.33.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.33.0/Atlas.zip.sha256)
 
 **Developer preview 0.33.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
@@ -7,6 +9,16 @@
 Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
 ![Atlas editing seven matches in the bundled Summit example](Summit.png)
+
+## Try it in your browser
+
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 35 interactive examples. Start with one of these projects.
+
+- [Summit](https://varianykdanil.github.io/Atlas-Downloads/#demo-33) lets you edit seven matches in a Swift file and undo them in one step.
+- [Shop](https://varianykdanil.github.io/Atlas-Downloads/#demo-db) lets you trace an order through a SQLite diagram to the customer and product.
+- [Tidepool](https://varianykdanil.github.io/Atlas-Downloads/#demo-32) lets you replay a latency spike and inspect a slow request.
+
+These examples run in your tab with sample data. Terminal commands, agents and remote sessions are simulations. Use Reset to start an example over or the link button to share its starting point.
 
 ## Install
 
@@ -26,3 +38,7 @@ Atlas combines a native code editor, terminals, Git, project tasks and a live br
 - Open [IDE Core tools → Customize](Cursors.png) for matching, folding, semantic colors, undo depth and analysis limits. Start a compatible language server under **Develop → Language Servers** for semantic colors.
 
 This repository hosts the download page and public Mac preview. The release includes bundled sample code, support tools and third-party notices in the app’s Resources folder. The optional Linux desktop image is separate.
+
+## Website development
+
+Website tag `web-v0.33.1` accompanies the existing Mac preview `v0.33.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. The glass emblem uses WebGL with a pre-rendered fallback. The pause button and system motion preference control the decorative animations.

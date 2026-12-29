@@ -1,0 +1,122 @@
+/* Analysis demos. Every scene sizes against its own stage. */
+.ob-demo {
+  --ob-blue: #9bcfff;
+  --ob-mint: #88ebd1;
+  --ob-rose: #ff9ab4;
+  --ob-dim: #bfcae3;
+  --ob-stroke: rgba(183,209,255,.17);
+  --ob-mono: var(--mono, ui-monospace, Menlo, monospace);
+  container: studio / inline-size;
+  font-size:14px;
+  line-height:1.4;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em;
+  color:var(--ink,#f7f9ff);
+  min-width:0;
+  width:100%;
+}
+.ob-demo * {box-sizing:border-box}
+.ob-demo button {touch-action:manipulation;font-size:13px}
+.ob-demo button:disabled {opacity:.48}
+.ob-demo button:focus-visible {outline:2px solid #d1ddff;outline-offset:1px;z-index:2}
+.ob-demo .ob-top,.ob-demo .ob-between {display:flex;align-items:center;gap:8px 12px;justify-content:space-between;flex-wrap:wrap}
+.ob-demo .ob-top {min-height:38px;margin:0 0 13px}
+.ob-demo .ob-top>strong {font-size:15px;font-weight:580;letter-spacing:-.02em}
+.ob-demo .ob-top>label {display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.ob-demo .ob-top select {width:auto;min-width:0}
+.ob-demo .ob-top>span {font-size:13px;color:var(--ob-dim)}
+.ob-demo .ob-between {padding:6px 0;font-size:13px;color:var(--ob-dim)}
+.ob-demo .ob-between strong {font-size:15px;letter-spacing:-.02em;color:var(--ob-blue);font-weight:570}
+.ob-demo .ob-switch {display:inline-flex;flex-wrap:wrap;background:#090e213d;gap:3px;padding:3px;border:1px solid var(--ob-stroke);border-radius:16px}
+.ob-demo .ob-switch button {min-height:32px;padding:6px 11px;border:0;background:none;color:var(--ob-dim);border-radius:12px;font-weight:500}
+.ob-demo .ob-switch button:hover {background:#c4d5ff10;color:#fff}
+.ob-demo .ob-switch button[aria-pressed=true] {background:linear-gradient(180deg,#cbd2ff36,#a3c1ff1a);color:#f8fbff;box-shadow:inset 0 .8px #ffffff46,0 2px 6px #05081838}
+.ob-demo .ob-summary {color:#dce8ff;font-size:13px;line-height:1.5;min-height:42px;background:#afc3ff0c;border-left:2px solid var(--accent,#c5c5ff);border-radius:2px 10px 10px 2px;padding:10px 13px;margin-top:14px;overflow-wrap:anywhere}
+.ob-demo .ob-good {color:var(--ob-mint)}
+.ob-demo .ob-bad {color:var(--ob-rose)}
+.ob-demo input[type=range] {display:block;width:100%;min-width:0;margin:10px 0;accent-color:var(--ob-blue);min-height:26px}
+.ob-demo [data-point] strong,.ob-demo [data-read] strong {font-size:21px}
+.ob-demo time {font:12px var(--ob-mono);color:var(--ob-dim)}
+.ob-demo .ob-tests,.ob-demo .ob-events {border-block:1px solid var(--ob-stroke)}
+.ob-demo .ob-tests {margin:20px 0}
+.ob-demo .ob-tests>div,.ob-demo .ob-events>button,.ob-demo .ob-events>div {display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:43px;justify-content:space-between;border:none;background:none;border-radius:0;padding:9px 6px;width:100%;text-align:left;font-size:13px;color:inherit}
+.ob-demo .ob-tests>div {min-height:50px}
+.ob-demo .ob-tests>div+div,.ob-demo .ob-events>button+button,.ob-demo .ob-events>div+div {border-top:1px solid var(--ob-stroke)}
+.ob-demo .ob-tests b,.ob-demo .ob-tests strong,.ob-demo .ob-events b {font-weight:550}
+.ob-demo .ob-tests b {flex:1 0 100px}
+.ob-demo .ob-tests span {color:var(--ob-dim);font-size:12px;margin-right:auto}
+.ob-demo .ob-tests strong {flex:1 0 52px;text-align:right}
+.ob-demo .ob-tests strong:not([class]) {color:var(--ob-dim)}
+.ob-demo .ob-events {margin-top:6px}
+.ob-demo .ob-events button:hover,.ob-demo .ob-events button[aria-pressed=true] {background:#bdd5ff0e;box-shadow:none}
+.ob-demo .ob-events button span {margin-right:auto}
+.ob-demo .ob-events button b::after {content:' ›';color:var(--ob-dim)}
+.ob-demo .ob-graph {position:relative;height:206px;background-image:radial-gradient(#b6c8ff25 .7px,transparent 1px);background-size:14px 14px;--branch:var(--ob-blue)}
+.ob-demo .ob-graph[data-mode="1"] {--branch:#ffca92}
+.ob-demo .ob-graph[data-mode="2"] {--branch:var(--ob-mint)}
+.ob-demo .ob-graph svg {width:100%;height:100%;position:absolute;inset:0}
+.ob-demo .ob-graph path {stroke:#a7bfff49;stroke-width:1.25;fill:none}
+.ob-demo .ob-graph polygon {fill:transparent}
+.ob-demo .ob-graph polygon.ob-lit {fill:var(--branch)}
+.ob-demo .ob-graph path.ob-lit {stroke:var(--branch);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 6;animation:ob-flow 1.3s linear 3}
+.ob-demo .ob-graph>div {position:absolute;transform:translate(-50%,-50%);font:12px var(--ob-mono);color:var(--ob-dim);padding:9px 10px;border-radius:10px;background:#171e34;border:1px solid var(--ob-stroke);transition:background .25s,color .25s,box-shadow .25s}
+.ob-demo .ob-graph div.ob-lit {color:var(--branch);background:color-mix(in srgb,var(--branch) 10%,#141e30);border-color:color-mix(in srgb,var(--branch) 68%,transparent);box-shadow:0 3px 18px color-mix(in srgb,var(--branch) 13%,transparent)}
+@keyframes ob-flow {to{stroke-dashoffset:-24}}
+.ob-demo .ob-files {display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+.ob-demo .ob-files button {position:relative;overflow:hidden;border:1px solid var(--ob-stroke);border-radius:10px;background:#bacfff0a;display:flex;justify-content:space-between;align-items:center;gap:3px;flex-wrap:wrap;text-align:left;min-height:45px;padding:8px 11px 10px;color:#e8efff;font:12px var(--ob-mono)}
+.ob-demo .ob-files strong {color:var(--ob-dim);font:12px var(--ob-mono)}
+.ob-demo .ob-files button[aria-pressed=true],.ob-demo .ob-files button:hover {border-color:#94c7ffb3;background:#79b6ff1a}
+.ob-demo .ob-files i {position:absolute;bottom:0;left:0;height:3px;background:linear-gradient(90deg,#7398fb,#7ce2d6);transition:width .4s ease}
+.ob-demo .ob-flame {height:209px;position:relative;isolation:isolate;margin:18px 0 10px;background:repeating-linear-gradient(90deg,var(--ob-stroke) 0 1px,transparent 1px 25%)}
+.ob-demo .ob-flame button {--hue:calc(219 + var(--depth)*16);display:block;position:absolute;bottom:calc(30px * var(--depth));height:28px;min-height:0;padding:0 4px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:11px var(--ob-mono);text-align:center;border:0;border-radius:6px;background:linear-gradient(180deg,hsl(var(--hue) 76% 83%),hsl(var(--hue) 74% 75%));color:#111733;box-shadow:inset 0 1px #ffffff8a,inset -2px 0 #141a39;animation:ob-frame .26s ease-out both;transform-origin:left center}
+.ob-demo .ob-flame button:hover,.ob-demo .ob-flame button:focus-visible {filter:brightness(1.16)}
+@keyframes ob-frame {from{transform:scaleX(.93);opacity:.35}to{transform:scaleX(1);opacity:1}}
+.ob-demo .ob-waterfall {margin-top:4px}
+.ob-demo .ob-waterfall button {display:grid;grid-template-columns:96px minmax(0,1fr) 66px;align-items:center;width:100%;gap:6px;min-height:26px;flex-wrap:nowrap;padding:3px 6px;border:0;border-radius:7px;background:none;color:var(--ob-dim);font-size:12px;text-align:left;font-weight:450}
+.ob-demo .ob-waterfall button[aria-pressed=true],.ob-demo .ob-waterfall button:hover {background:#b8d5ff15;color:#fff;box-shadow:none}
+.ob-demo [data-duration] {font:11px var(--ob-mono);text-align:right}
+.ob-demo .ob-track {display:block;position:relative;height:100%;background:repeating-linear-gradient(90deg,var(--ob-stroke) 0 1px,transparent 1px 25%)}
+.ob-demo .ob-track i {position:absolute;display:block;top:calc(50% - 4px);height:8px;min-width:3px;border-radius:4px;background:var(--ob-blue);transition:left .45s,width .45s}
+.ob-demo .ob-track .ob-fail {background:var(--ob-rose)}
+.ob-demo .ob-track .ob-retry {background:var(--ob-mint)}
+.ob-demo .ob-dials {display:grid;grid-template-columns:minmax(106px,36%) 1fr;align-items:center;gap:15px;margin:20px 0}
+.ob-demo .ob-ring {width:min(145px,100%);aspect-ratio:1;position:relative;justify-self:center;display:grid;place-items:center;border-radius:50%;isolation:isolate;font-size:clamp(16px,4.7cqi,25px);letter-spacing:-.04em}
+.ob-demo .ob-ring::before {position:absolute;inset:0;content:"";border-radius:50%;background:conic-gradient(from -40deg,var(--ob-blue),var(--ob-mint) var(--success),var(--ob-rose) var(--success));mask:radial-gradient(closest-side,transparent 83%,#000 84%)}
+.ob-demo .ob-plot {height:137px;position:relative;margin:12px 5px 4px;border-bottom:1px solid var(--ob-stroke);background:repeating-linear-gradient(0deg,var(--ob-stroke) 0 1px,transparent 1px 33.333%)}
+.ob-demo [data-plot],.ob-demo [data-plot] svg {width:100%;height:100%;display:block}
+.ob-demo .ob-signal {stroke:var(--ob-blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ob-demo .ob-fill {fill:#80c4ff1f}
+.ob-demo .ob-limit {stroke:var(--ob-rose);stroke-width:1.2;stroke-dasharray:4 4}
+.ob-demo .ob-marker {height:10px;width:10px;position:absolute;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 5px #a2deff22,0 0 16px #7cbfff9a;pointer-events:none;background:#e0f3ff;border:2px solid #83c8ff}
+.ob-demo .ob-axis {display:flex;justify-content:space-between;font-size:11px;color:var(--ob-dim);gap:4px;margin:7px 0 10px}
+.ob-demo [data-read]+.ob-plot+.ob-axis span:nth-child(2) {color:var(--ob-rose)}
+.ob-demo .ob-playback {display:flex;align-items:center;gap:10px;margin-top:12px}
+.ob-demo .ob-playback button {min-width:40px;min-height:38px;display:grid;place-items:center;font-size:17px;padding:0}
+@container studio (max-width:440px) {
+  .ob-demo .ob-graph span {display:none}
+  .ob-demo .ob-graph>div {font-size:11px;padding:9px 5px}
+  .ob-demo .ob-switch button {font-size:12px;padding:5px 9px}
+  .ob-demo .ob-files button {font-size:11px;padding:7px 6px 9px}
+  .ob-demo .ob-files strong {font-size:11px}
+  .ob-demo .ob-waterfall button {grid-template-columns:77px minmax(0,1fr) 57px;gap:4px;font-size:11px;padding-inline:3px}
+  .ob-demo [data-duration] {font-size:10px}
+  .ob-demo .ob-events>button,.ob-demo .ob-tests>div,.ob-demo .ob-events>div {font-size:12px;gap:5px;padding-inline:2px}
+  .ob-demo time {font-size:11px}
+  .ob-demo .ob-dials {grid-template-columns:92px 1fr;gap:12px}
+  .ob-demo .ob-dials .ob-between {font-size:12px;gap:2px 7px}
+  .ob-demo .ob-dials strong {font-size:13px}
+  .ob-demo .ob-summary {font-size:12px}
+}
+@container studio (max-width:314px) {
+  .ob-demo .ob-graph>div {font-size:10px;padding-inline:4px}
+  .ob-demo .ob-graph>div:last-child {transform:translate(-57%,-50%)}
+  .ob-demo .ob-files button {flex-direction:column;align-items:start}
+  .ob-demo .ob-top {gap:8px}
+}
+@media (pointer:coarse) {
+  .ob-demo .ob-waterfall button {min-height:36px}
+  .ob-demo .ob-switch button,.ob-demo .ob-playback button {min-height:40px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .ob-demo *, .ob-demo *::before {transition:none!important;animation:none!important}
+}
