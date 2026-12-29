@@ -1,0 +1,147 @@
+.pair {
+  container:pairing / inline-size;
+  --host:#9fd7ff;
+  --guest:#e2bdff;
+  --mint:#8cf6da;
+  --muted:#c3cfea;
+  --status:#ffda97;
+  border:1px solid #bcd4f83f;
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 95% 0,#825ae663,transparent 55%),
+    radial-gradient(ellipse at 0 10%,#1a88ba70,transparent 55%),
+    linear-gradient(148deg,#1e2b44,#111326 90%);
+  box-shadow:inset 0 1px #ffffff1c,0 12px 25px #080e1c33;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+.pair[data-state=live] {--status:var(--mint)}
+.pair[data-state=revoked] {--status:var(--muted)}
+.pair :is(.mp-head,.mp-foot,.mp-profile,.mp-output) {
+  display:flex;align-items:center;gap:10px;
+}
+.pair strong {font-weight:620;letter-spacing:-.015em}
+.pair .mp-head {
+  border-bottom:var(--stroke);
+  padding:12px 17px;gap:12px;
+}
+.pair .mp-head .icon {
+  width:36px;height:36px;padding:6px;border-radius:12px;
+  color:#e6fdff;
+  background:linear-gradient(155deg,#beecff55,#b492ff21);
+  box-shadow:inset 0 1px 1px #e0fdff69,inset 0 0 0 1px #d1f9ff2e,0 5px 16px #06112848;
+}
+.pair .mp-head strong {font-size:16px}
+.pair span {display:block;color:var(--muted);font-size:12px}
+.pair .mp-state {
+  color:var(--status);margin-left:auto;white-space:nowrap;
+  border:var(--stroke);border-radius:40px;padding:5px 11px;background:#1116324a;
+}
+.pair .mp-state:before {
+  content:'';display:inline-block;width:6px;height:6px;
+  vertical-align:2px;margin-right:7px;
+  border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;
+}
+.pair .mp-body {
+  display:grid;grid-template-columns:minmax(0,1.6fr) minmax(206px,1fr);
+  gap:12px;padding:14px;
+}
+.pair .mp-editor,.pair .mp-guest {
+  display:flex;flex-direction:column;gap:12px;min-width:0;
+  padding:14px;
+  border:var(--stroke);border-radius:15px;
+  background:linear-gradient(148deg,#060d1d88,#0d162b8c);
+  box-shadow:inset 0 1px #caeeff09;
+}
+.pair .mp-profile {font-size:14px}
+.pair .mp-profile b {
+  display:grid;place-items:center;flex:none;
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(148deg,#b9fbff,#7bb0f7);color:#0b244b;
+  box-shadow:inset 0 1px #ffffff87,0 3px 12px #05061357;
+}
+.pair .mp-guest .mp-profile b {background:linear-gradient(148deg,#f6d5ff,#bf92ff);color:#260753}
+.pair .mp-version {margin-left:auto;font:11px var(--mono)}
+.pair .mp-source {counter-reset:row;border-block:var(--stroke);padding-block:7px}
+.pair code {
+  display:flex;align-items:center;counter-increment:row;white-space:pre-wrap;
+  font:13px/1.6 var(--mono);color:#ecf1ff;min-height:32px;
+}
+.pair code:first-child {color:#a3dcc6}
+.pair code:before {content:counter(row);width:22px;font-size:11px;color:#98acc6;flex:none}
+.pair code b {color:#efa6e6;font-weight:550}
+.pair code label {position:relative}
+.pair select {
+  font:inherit;color:#c9e8ff;padding:3px 17px 3px 7px;
+  appearance:none;min-height:30px;border-color:#b4deff42;
+  border-radius:8px;background:#95d5ff15;cursor:pointer;
+}
+.pair select:hover {background:#95d5ff26;border-color:#b4deff66}
+.pair code label:after {
+  content:'';position:absolute;right:7px;top:40%;
+  width:4px;height:4px;border:solid currentColor;border-width:0 1px 1px 0;
+  transform:rotate(45deg);pointer-events:none;
+}
+.pair code i {
+  padding:2px 6px 3px;margin-left:8px;
+  border-radius:0 7px 7px 7px;
+  background:var(--host);color:#081329;font:600 11px/1.35 -apple-system,BlinkMacSystemFont,sans-serif;
+  animation:fade-up .27s var(--ease) both;
+}
+.pair code .mp-maya {background:var(--guest)}
+.pair .mp-output {margin-top:auto;justify-content:space-between}
+.pair .mp-output strong {color:var(--mint);font-size:22px;letter-spacing:-.035em}
+.pair .mp-output svg {width:40%;max-width:145px;color:var(--mint)}
+.pair .mp-roles {
+  display:grid;grid-template-columns:1fr 1fr;
+  background:#08092054;padding:3px;border:var(--stroke);border-radius:12px;
+}
+.pair .mp-roles button {background:none;border-color:transparent;min-height:30px;padding:3px;font-size:12px;color:var(--muted)}
+.pair .mp-roles button[aria-pressed=true] {
+  color:white;background:#f0eaff28;box-shadow:0 3px 7px #06091e42,inset 0 1px #ffffff23;
+}
+.pair .mp-draft {margin-block:auto}
+.pair .mp-draft span {margin-top:3px}
+.pair .mp-guest .mp-revoke {color:#ffc9d4;margin-top:-5px}
+.pair[data-state=conflict] .mp-draft strong {color:var(--status)}
+.pair[data-state=conflict] .mp-action {margin-top:-5px}
+.pair .mp-foot {padding:0 16px 14px;justify-content:space-between}
+.pair .mp-foot p {font-size:12px;color:var(--muted)}
+.pair .mp-foot button {flex:none}
+@container pairing (width < 540px) {
+  .pair .mp-head {padding:10px 13px}
+  .pair .mp-body {grid-template-columns:minmax(0,1fr);gap:9px;padding:10px}
+  .pair .mp-editor,.pair .mp-guest {padding:11px;gap:9px}
+  .pair .mp-profile b {width:30px;height:30px}
+  .pair .mp-editor .mp-profile span:not(.mp-version) {display:inline;margin-left:8px}
+  .pair .mp-source {padding-block:4px}
+  .pair code {min-height:28px;font-size:12px}
+  .pair code:has(label) {min-height:39px}
+  .pair select {min-height:35px;font-size:14px}
+  .pair .mp-output strong {font-size:20px}
+  .pair .mp-output svg {max-width:105px}
+  .pair .mp-guest {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+  .pair .mp-draft,.pair .mp-profile:has(+.mp-roles[hidden]),
+  .pair .mp-action:has(+[hidden]),.pair [hidden]+.mp-revoke,
+  .pair[data-state=conflict] .mp-revoke {grid-column:1/-1}
+  .pair .mp-roles button {min-height:32px;padding:2px 0}
+  .pair .mp-guest .mp-revoke {margin:0}
+  .pair .mp-guest :is(.mp-action,.mp-revoke,.mp-link) {height:100%;padding-inline:4px;font-size:12px;margin:0}
+  .pair .mp-foot {flex-direction:column;align-items:stretch;padding:1px 13px 12px}
+}
+@container pairing (width < 326px) {
+  .pair .mp-head {gap:7px;padding:10px}
+  .pair .mp-head .icon {width:29px;height:29px;padding:4px;border-radius:9px}
+  .pair .mp-head strong {font-size:14px}
+  .pair .mp-state {padding:4px 7px;font-size:11px}
+  .pair .mp-state:before {margin-right:4px}
+  .pair .mp-body {padding:8px}
+  .pair .mp-editor,.pair .mp-guest {padding:9px}
+  .pair .mp-profile {gap:7px}
+  .pair code:before {width:16px}
+  .pair .mp-roles button {font-size:11px}
+  .pair .mp-output svg {width:36%}
+}
+@media(forced-colors:active) {
+  .pair .mp-roles [aria-pressed=true],.pair code i {outline:2px solid Highlight}
+}

@@ -2,9 +2,9 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.42.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.42.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.42.0/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.43.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.43.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.43.0/Atlas.zip.sha256)
 
-**Developer preview 0.42.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 0.43.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -12,8 +12,9 @@ Atlas combines a native code editor, terminals, Git, project tasks and a live br
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 44 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 45 interactive examples. Start with one of these projects.
 
+- [Multiplayer Workspace](https://varianykdanil.github.io/Atlas-Downloads/#demo-43) lets you approve a simulated guest, change a Swift file while disconnected and reconcile edits on reconnect.
 - [Extension Engine 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-42) lets you grant Trailhead access to a sample Swift file, tune its diagnostics and simulate a worker restart.
 - [Atlas Intelligence](https://varianykdanil.github.io/Atlas-Downloads/#demo-41) lets you explore a failed weekend test, inspect the source and review a one-line fix. Rerun the simulated tests or undo the patch.
 - [Time Travel Debugger](https://varianykdanil.github.io/Atlas-Downloads/#demo-40) lets you step back from a failed checkout and find the missing $12 discount. Compare the snapshots from two simulated Python runs.
@@ -27,7 +28,7 @@ The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven s
 - [Shop](https://varianykdanil.github.io/Atlas-Downloads/#demo-db) lets you trace an order through a SQLite diagram to the customer and product.
 - [Tidepool](https://varianykdanil.github.io/Atlas-Downloads/#demo-32) lets you replay a latency spike and inspect a slow request.
 
-These examples run in your tab with sample data. Extensions, test runs, AI suggestions, API requests, terminal commands, agents and remote sessions are simulations. Use Reset to start an example over or the link button to share its starting point.
+These examples run in your tab with sample data. Pair programming, extensions, test runs, AI suggestions, API requests, terminal commands, agents and remote sessions are simulations. Use Reset to start an example over or the link button to share its starting point.
 
 ## Install
 
@@ -36,8 +37,16 @@ These examples run in your tab with sample data. Extensions, test runs, AI sugge
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-c55d3bc5d96999c768d067e69d5b1b3d7d07588b30fafeb73767154f16decdd1  Atlas.zip
+b7c14291e9cdf545dbbeefd23fd3cd4b2ab8e6d0205bed279276088b11a3816e  Atlas.zip
 ```
+
+## Multiplayer Workspace
+
+Open **Develop → Multiplayer Workspace** (⌃⇧⌘M) and choose **Try Pairing** to practice with `Route.swift`. Interrupt the connection, then reconnect. Edits to different lines can merge automatically. When both people change the same value, review the two drafts before choosing what to keep.
+
+When you host a room on your Mac, share the invitation privately with someone who can reach your Mac directly. Approve each guest as a Viewer or Editor. The shared draft includes unsaved text, so check it for sensitive details before you share. Revoking access stops future updates. Guests can keep a copy of text they already received. In a project, choose **Review & Apply** to bring a change into your editor. Save the file separately.
+
+[See the Mac workspace](Multiplayer.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-43)
 
 ## Extension Engine 2.0
 
@@ -140,8 +149,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v0.42.0` accompanies the Mac preview `v0.42.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v0.43.0` accompanies the Mac preview `v0.43.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Extension Engine demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-42) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Multiplayer Workspace demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-43) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
