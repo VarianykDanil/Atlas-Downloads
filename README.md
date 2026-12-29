@@ -2,9 +2,9 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.39.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.39.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.39.0/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.40.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.40.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.40.0/Atlas.zip.sha256)
 
-**Developer preview 0.39.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 0.40.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -12,8 +12,9 @@ Atlas combines a native code editor, terminals, Git, project tasks and a live br
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 41 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 42 interactive examples. Start with one of these projects.
 
+- [Time Travel Debugger](https://varianykdanil.github.io/Atlas-Downloads/#demo-40) lets you step back from a failed checkout and find the missing $12 discount. Compare the snapshots from two simulated Python runs.
 - [Runtime Explorer](https://varianykdanil.github.io/Atlas-Downloads/#demo-39) lets you track a parcel through a simulated HTTP request, API handler and SQLite query. Try a delay or a failure and inspect the source.
 - [API Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-38) lets you replay a REST request, a GraphQL query and a text WebSocket exchange with sample data from Harbor. Preview what a teammate would receive.
 - [Database Studio Pro](https://varianykdanil.github.io/Atlas-Downloads/#demo-37) lets you change a foreign key action, review the SQL and simulate a migration and rollback.
@@ -33,8 +34,18 @@ These examples run in your tab with sample data. API requests, terminal commands
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-67be53bd5c0584d44eda812fc6950e364aef5dff9270fc000c903d57e06d79fe  Atlas.zip
+a51acefca274845dbc31722755e36ae9108411511be5d3438c4f3f8ce879940c  Atlas.zip
 ```
+
+## Time Travel Debugger
+
+Open **Navigate → Time Travel Debugger** (⌃⇧⌘T) on Mac and choose **Try Checkout**. Two runs of `checkout.py` show why the same order came to $113 in one run and $125 in another. Choose **First Difference** to see where the discount changed from $12 to $0. Step back to inspect the calculation. Line events show values just before that line executes.
+
+To capture your own run, choose **Record Python…**, pick a trusted script, choose local names to record and enter any arguments one per line. **Run & Record** executes the script with your account permissions. **Pin Baseline** to compare it with another run. Keep exported `.atlas-time.json` files private if they contain sensitive values.
+
+The recorder follows the main thread in the Python entry file. Unrecorded values stay unavailable. Moving backward revisits snapshots and leaves files, network requests and other side effects unchanged.
+
+[See Time Travel Debugger on Mac](TimeTravel.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-40)
 
 ## Runtime Explorer
 
@@ -111,8 +122,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v0.39.0` accompanies the Mac preview `v0.39.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v0.40.0` accompanies the Mac preview `v0.40.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Runtime Explorer demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-39) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Time Travel Debugger demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-40) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.

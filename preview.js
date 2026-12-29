@@ -1,5 +1,5 @@
 import {crystal} from './crystal.js?v=33.1.2'
-import {startPlayground} from './playground.js?v=39.0'
+import {startPlayground} from './playground.js?v=40.0'
 
 const one = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
