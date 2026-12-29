@@ -1,0 +1,149 @@
+.atlas-home {
+  container:atlas-home / inline-size;
+  --light:#d3e4ff;
+  --border:1px solid #c3d8ff38;
+  color:#f6fbff;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;
+  border:1px solid #dce5ff56;border-radius:21px;
+  background:linear-gradient(130deg,#18478466,#080e3020 50%,#5d47be52),
+             linear-gradient(#0f16345e,#0a153f2f 65%,#08102cdb),
+             url('../media/dawn.webp') center 66% / cover;
+  box-shadow:inset 0 1px #ffffff48,0 18px 30px #0307173d;
+}
+.atlas-home :is(.ah-head,.ah-foot,.ah-heading,.ah-edit,.ah-undo,.ah-restore,.ah-actions,.ah-form) {
+  display:flex;align-items:center;gap:7px;
+}
+.atlas-home .ah-head {
+  padding:13px 16px;gap:12px;flex-wrap:wrap;
+  background:linear-gradient(170deg,#adc6ff12,#060b2508);
+  border-radius:20px 20px 0 0;border-bottom:var(--border);
+}
+.atlas-home :is(.ah-profiles,.ah-modes) {
+  display:grid;gap:3px;background:#030a204c;border:var(--border);
+  border-radius:12px;padding:3px;grid-auto-flow:column;grid-auto-columns:1fr;
+}
+.atlas-home .ah-modes {margin-left:auto}
+.atlas-home :is(.ah-profiles,.ah-modes) button {
+  background:none;padding:4px 13px;min-height:29px;border-color:transparent;
+  border-radius:9px;white-space:nowrap;font-weight:520;color:var(--light)
+}
+.atlas-home .ah-modes button {padding:4px 8px}
+.atlas-home :is(.ah-profiles,.ah-modes) [aria-pressed=true] {
+  color:white;border-color:#dce6ff33;background:linear-gradient(160deg,#caeaff41,#d2e7ff27);
+  box-shadow:inset 0 1px #fff2,0 2px 5px #08071c42;
+}
+.atlas-home .ah-custom {max-width:28%;padding:5px;color:white}
+.atlas-home .ah-panes {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(232px,1fr);gap:12px;padding:14px}
+.atlas-home .ah-board,.atlas-home .ah-directory {
+  min-width:0;display:flex;flex-direction:column;gap:8px;
+  background:linear-gradient(135deg,#152a4b80,#13183688),#04143d37;
+  border:var(--border);border-radius:16px;box-shadow:inset 0 1px #ffffff10,0 5px 15px #07082423;padding:12px;
+}
+.atlas-home .ah-directory {background:linear-gradient(150deg,#131730c4,#10152cdb)}
+.atlas-home .ah-heading {justify-content:space-between;padding-inline:4px;min-height:25px}
+.atlas-home .ah-heading strong {font-size:15px;font-weight:630;letter-spacing:-.015em}
+.atlas-home .ah-count {color:var(--light);font-variant-numeric:tabular-nums;font-size:12px}
+.atlas-home :is(.ah-pinned,.ah-catalog) {
+  position:relative;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cae4ff48 transparent;
+}
+.atlas-home .ah-pinned {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
+  grid-auto-rows:calc(50% - 3.5px);height:178px;color:var(--light);
+}
+.atlas-home .ah-pinned:not(:has(button)) {
+  display:flex;align-items:center;justify-content:center;
+}
+.atlas-home .ah-pinned button {
+  display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:center;
+  background:linear-gradient(155deg,#c5e2ff12,#dae9ff07),#0d1c3c76;
+  color:#fff;font-size:12px;font-weight:540;letter-spacing:-.008em;padding:3px;
+  border-color:#e9f5ff2b;border-radius:13px;line-height:1.15;
+  animation:ah-arrive .22s var(--ease) both;
+}
+.atlas-home .ah-pinned button[aria-pressed=true] {
+  background:linear-gradient(150deg,#83c3ff41,#accbff26),#112964aa;
+  border-color:#bbdcffad;box-shadow:inset 0 1px #e2f7ff32,inset 0 0 20px #70acff25;
+}
+.atlas-home .ah-pinned .icon {
+  color:var(--tone);width:36px;height:36px;padding:7px;
+  border-radius:11px;background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 32%,transparent),#ffffff09);
+  box-shadow:inset 0 1px 1px #ffffffac,inset 0 0 0 1px #e2fbff36,0 4px 10px #02062938;
+  transition:transform .25s var(--ease);
+}
+.atlas-home .ah-pinned button:hover .icon {transform:translateY(-2px)}
+.atlas-home[data-mode=grid] .ah-pinned:has(:nth-child(7)) {height:auto;grid-auto-rows:62px}
+.atlas-home[data-mode=grid] .ah-pinned:has(:nth-child(7)) button {gap:3px}
+.atlas-home[data-mode=grid] .ah-pinned:has(:nth-child(7)) .icon {width:26px;height:26px;padding:5px;border-radius:8px}
+.atlas-home[data-mode=list] .ah-pinned {grid-template-columns:1fr;grid-auto-rows:39px;gap:5px}
+.atlas-home[data-mode=list] .ah-pinned button {flex-direction:row;justify-content:flex-start;padding:4px 8px;gap:10px}
+.atlas-home[data-mode=list] .ah-pinned .icon {width:27px;height:27px;padding:5px;border-radius:8px}
+.atlas-home .ah-edit {border-top:var(--border);padding-top:9px}
+.atlas-home .ah-selected {margin-right:auto;padding-left:4px;font-size:12px;font-weight:560}
+.atlas-home .ah-edit button {padding:5px 8px;min-height:30px;font-size:12px;background-color:#10183666;white-space:nowrap}
+.atlas-home[data-mode=grid] .ah-up svg {transform:rotate(180deg)}
+.atlas-home[data-mode=list] .ah-up svg {transform:rotate(-90deg)}
+.atlas-home[data-mode=list] .ah-down svg {transform:rotate(90deg)}
+.atlas-home .ah-directory label {position:relative;display:block}
+.atlas-home .ah-directory label .icon {position:absolute;top:50%;left:10px;transform:translateY(-50%);color:var(--light)}
+.atlas-home .ah-search {padding-left:34px;width:100%;background-color:#020a223d}
+.atlas-home .ah-search::placeholder,.atlas-home .ah-name::placeholder {color:#b8c7e4}
+.atlas-home .ah-catalog {height:215px;flex-grow:1}
+.atlas-home .ah-catalog button {
+  display:flex;align-items:center;gap:9px;padding:6px 4px;
+  width:100%;text-align:left;background:none;border:none;
+  color:#f7faff;font-size:12px;line-height:1.25;
+}
+.atlas-home .ah-catalog button:hover {background:#aadaff26}
+.atlas-home .ah-catalog button .icon {color:var(--tone)}
+.atlas-home .ah-catalog b {
+  margin-left:auto;display:grid;place-items:center;flex:none;
+  width:23px;height:23px;border:var(--border);border-radius:50%;
+  font-size:16px;font-weight:420;color:#d8e9ff;
+}
+.atlas-home .ah-catalog button[aria-pressed=true] b {font-size:12px;color:#96ffe1;background:#4bdbb322;border-color:#8ff7cc63}
+.atlas-home .ah-catalog p {padding:9px;color:var(--light)}
+.atlas-home :is(.ah-catalog,.ah-pinned) button:focus-visible {outline-offset:-3px}
+.atlas-home .ah-foot {justify-content:space-between;gap:10px;padding:0 15px 9px}
+.atlas-home .ah-form {min-width:0;flex:1;max-width:350px}
+.atlas-home .ah-name {flex:1;width:0}
+.atlas-home .ah-actions {flex:none}
+.atlas-home :is(.ah-foot,.ah-head) button {white-space:nowrap}
+.atlas-home .ah-actions button:disabled {opacity:.68}
+.atlas-home .ah-actions button {background-color:#111b39a6}
+.atlas-home .ah-status {padding:0 17px 13px;font-size:12px;color:#daebff;text-shadow:0 1px 3px #070c25}
+@container atlas-home (width < 576px) {
+  .atlas-home .ah-head {padding:10px;gap:7px}
+  .atlas-home :is(.ah-profiles,.ah-modes) button {padding:5px 7px}
+  .atlas-home .ah-custom {order:3;max-width:none;width:100%}
+  .atlas-home .ah-panes {grid-template-columns:1fr;gap:8px;padding:9px}
+  .atlas-home :is(.ah-board,.ah-directory) {padding:9px;gap:6px}
+  .atlas-home .ah-pinned {height:155px;gap:5px}
+  .atlas-home .ah-pinned button {font-size:11px;border-radius:10px}
+  .atlas-home .ah-pinned .icon {width:31px;height:31px;padding:6px;border-radius:10px}
+  .atlas-home .ah-edit {padding-top:6px}
+  .atlas-home .ah-catalog {height:113px}
+  .atlas-home .ah-search::placeholder,.atlas-home .ah-name::placeholder {font-size:13px}
+  .atlas-home .ah-foot {padding:0 10px 8px;flex-direction:column;align-items:stretch;gap:6px}
+  .atlas-home .ah-form {max-width:none}
+  .atlas-home .ah-actions button {flex:1;justify-content:center}
+  .atlas-home .ah-status {padding:0 12px 11px}
+}
+@container atlas-home (width < 314px) {
+  .atlas-home .ah-head {padding:8px;gap:5px}
+  .atlas-home :is(.ah-profiles,.ah-modes) button {font-size:11px;padding:4px}
+  .atlas-home .ah-board {padding:7px}
+  .atlas-home .ah-pinned button {font-size:10px;letter-spacing:-.02em}
+  .atlas-home .ah-edit {gap:4px}
+  .atlas-home .ah-edit button {padding:5px 6px}
+  .atlas-home .ah-selected {padding-left:0;font-size:11px}
+}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce) {
+  .atlas-home {background:#172744}
+  .atlas-home .ah-actions button:disabled {opacity:.9}
+}
+@media(forced-colors:active) {
+  .atlas-home [aria-pressed=true] {outline:2px solid Highlight;outline-offset:-2px}
+}
+@keyframes ah-arrive {
+  from {transform:translateY(3px) scale(.985);opacity:.74}
+  to {transform:translateY(0) scale(1);opacity:1}
+}

@@ -2,18 +2,19 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.44.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.44.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.44.0/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.1/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.1) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.1/Atlas.zip.sha256)
 
-**Developer preview 0.44.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 1** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
-![Atlas editing seven matches in the bundled Summit example](Summit.png)
+![Atlas Home with a customizable set of developer tools](Home.png)
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 46 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 47 interactive examples. Start with one of these projects.
 
+- [Atlas Home](https://varianykdanil.github.io/Atlas-Downloads/#demo-45) lets you choose a profile, pin and reorder tools, restore a saved setup and undo a change.
 - [Infrastructure Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-44) lets you scale a simulated Docker service, compare resource limits and roll back a deployment.
 - [Multiplayer Workspace](https://varianykdanil.github.io/Atlas-Downloads/#demo-43) lets you approve a simulated guest, change a Swift file while disconnected and reconcile edits on reconnect.
 - [Extension Engine 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-42) lets you grant Trailhead access to a sample Swift file, tune its diagnostics and simulate a worker restart.
@@ -38,8 +39,22 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-a51d9c296ec1a057453755aed4523c5fca58026b1ed9538467d306e58b824f67  Atlas.zip
+da1af7d800d124e724253ea6c0f20cc387cc54c0df286631f201977741693381  Atlas.zip
 ```
+
+## Atlas Home
+
+Press **⌃⇧⌘B** from a project to open **Workspace → Tool Launcher**. Type “SQLite” and press Return to open Database Studio. Choose Build, Debug or Deliver, or duplicate a starter and name it for your own workflow. Pin up to 12 tools and arrange them in Grid, List or Compact view. Hide recent project paths before sharing your screen.
+
+Choose **Recovery** on Home to save a checkpoint of your launcher, appearance, editor and shortcut settings. Restore a checkpoint and use **Undo last restore** if you change your mind. Keep separate backups of your source files.
+
+[Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-45) with sample tools. In this demo, select a pinned tool and use the arrows, or press Option and ↑ or ↓ while the tool has focus. Profiles last only while this example is open. Resetting or switching demos clears them.
+
+## Dispatch Lab
+
+On Home, choose **Try Dispatch Lab → Record Checkout**. Two £25 flasks qualify for free shipping, so why is the total £55? Follow the SQLite product lookup into the Swift comparison. Change **Over** to **At least** and choose **Replay Checkout**. Compare the new total with the original and export a reproducible case. This sample runs offline on your Mac.
+
+[See the checkout trace](Dispatch.png)
 
 ## Infrastructure Studio
 
@@ -158,8 +173,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v0.44.0` accompanies the Mac preview `v0.44.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.1` accompanies the Mac preview `v2.0.0-rc.1`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Infrastructure Studio demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-44) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Atlas Home demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-45) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
