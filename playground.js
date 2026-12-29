@@ -1,7 +1,7 @@
 // The landing page can scroll and react to the pointer without loading the
 // example code, styles or assets. A failed request can be retried in place.
 const groups=[
-  ['Editor','code',['33','03','05','09.5','06','04','07']],
+  ['Editor','code',['33','03','35','05','09.5','06','04','07']],
   ['Workspace','network',['34','01','02','08','09','10','11','12','18']],
   ['Data & agents','fork',['db','14','15','16','17']],
   ['Delivery','trace',['24','25','26','27']],
@@ -13,6 +13,7 @@ const styles=new Map()
 
 async function fetchExamples(name,attempt){
   const query=new URLSearchParams()
+  if(name==='explorer')query.set('v','35')
   if(name==='workspace')query.set('v','34')
   if(attempt)query.set('retry',attempt)
   const suffix=query.size ? '?'+query : ''
@@ -137,10 +138,10 @@ export function startPlayground({one,all,icon,toast}){
     host.replaceChildren(status)
     const request=attempt++
     try{
-      const modules=await Promise.all(['editor','workspace','observe','data'].map(name=>fetchExamples(name,request)))
+      const modules=await Promise.all(['editor','workspace','observe','data','explorer'].map(name=>fetchExamples(name,request)))
       const features=new Map(modules.flat().map(f=>[f.id,f]))
       catalogue=groups.flatMap(([group,symbol,ids])=>ids.map(id=>({
-        ...features.get(id),group,symbol:id==='db'?'db':symbol
+        ...features.get(id),group,symbol:id==='db'?'db':id==='35'?'fork':symbol
       })))
     }catch{
       status.textContent='The demos couldn’t load. Check your connection and try again.'
@@ -203,7 +204,8 @@ export function startPlayground({one,all,icon,toast}){
     if(location.hash.startsWith('#demo-')&&ids.includes(id)){
       filter('All',true,id,false)
       listOpen(false)
-      studio.scrollIntoView({block:'start',behavior:initial?'instant':'auto'})
+      const target=innerWidth<=850 ? one('.stage') : studio
+      target.scrollIntoView({block:'start',behavior:initial?'instant':'auto'})
     }else{
       if(!catalogue){
         updateHash=false

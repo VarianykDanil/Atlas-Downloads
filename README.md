@@ -2,9 +2,9 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.34.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.34.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.34.0/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.35.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.35.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.35.0/Atlas.zip.sha256)
 
-**Developer preview 0.34.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 0.35.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -12,8 +12,9 @@ Atlas combines a native code editor, terminals, Git, project tasks and a live br
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 36 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 37 interactive examples. Start with one of these projects.
 
+- [Visual Code Explorer](https://varianykdanil.github.io/Atlas-Downloads/#demo-35) lets you trace calls in Prism and jump to a selected line. Both the graph and the language server results are simulated.
 - [Interface 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-34) lets you save a split and restore it on a different simulated display.
 - [Summit](https://varianykdanil.github.io/Atlas-Downloads/#demo-33) lets you edit seven matches in a Swift file and undo them in one step.
 - [Shop](https://varianykdanil.github.io/Atlas-Downloads/#demo-db) lets you trace an order through a SQLite diagram to the customer and product.
@@ -28,8 +29,19 @@ These examples run in your tab with sample data. Terminal commands, agents and r
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-0de37e26920da295ecd8a4bdf8d17fac19dc7f34578a8e37af4d1a1622588fa9  Atlas.zip
+26debf018933875f56635e5c8e7afd1e80fbf36b40e4f9c2df0c0370de8af224  Atlas.zip
 ```
+
+## Visual Code Explorer
+
+Choose **Navigate → Visual Code Explorer** (⌃⇧⌘E), then **Try Prism**. If you already have a project open, look in the folder menu. Start at `legend` in `main.py` to see how Prism builds a color palette and picks a foreground for each swatch.
+
+- Follow a caller to see where it uses the function. Follow a callee to see what happens next. Jump to a definition or a call site to inspect the source.
+- Narrow the graph by direction and depth. Choose **Find call path** (⌥⌘P) and search for `ratio` to trace how `legend` reaches the contrast calculation.
+- In your own workspace, connect a compatible language server and choose **Verify**. A **verified** link matches a reference from that server. An **inferred** link comes from static analysis and can be wrong. The graph does not record runtime execution.
+- Customize the graph and scan rules in **Settings**. Save your code and press **⌘R** to rescan. Export the visible graph as a PNG or the full index as JSON.
+
+[See the Mac explorer](Explorer.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-35)
 
 ## Interface 2.0
 
@@ -52,7 +64,7 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v0.34.0` accompanies the Mac preview `v0.34.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v0.35.0` accompanies the Mac preview `v0.35.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
