@@ -1,0 +1,129 @@
+.relay {
+  container:relay / inline-size;
+  --aqua:#89f1d9;
+  --mutedText:#bfcee8;
+  --error:#ff9fa8;
+  background:
+    radial-gradient(ellipse at 5% 0%,#28648e50,transparent 54%),
+    radial-gradient(ellipse at 93% 90%,#6350a040,transparent 55%),
+    linear-gradient(115deg,#112037,#121a31 50%,#192239);
+  border:1px solid #c6d4ff40;
+  border-radius:18px;
+  box-shadow:inset 0 1px #ffffff16,0 8px 28px #06091720;
+  font-size:13px;
+}
+.relay :is(.rt-controls,.rt-controls strong,.rt-controls>div,.rt-switch,.rt-switch>div,.rt-track,[data-view],.rt-role,.rt-source>div) {
+  display:flex;align-items:center;gap:8px;min-width:0;
+}
+.relay :is(.rt-controls,.rt-switch,.rt-source>div) {flex-wrap:wrap;justify-content:space-between}
+.relay .rt-controls {padding:14px 16px;border-bottom:var(--stroke)}
+.relay .rt-controls strong {font-size:14px;font-weight:620}
+.relay .rt-controls strong span {color:var(--mutedText);font-size:12px;font-weight:450}
+.relay .rt-controls strong .icon {color:var(--aqua)}
+.relay .rt-controls label {position:relative;display:flex}
+.relay .rt-controls label .icon {
+  width:14px;height:14px;position:absolute;top:calc(50% - 7px);right:8px;
+  transform:rotate(90deg);pointer-events:none;
+}
+.relay select {appearance:none;padding:8px 26px 8px 10px;font-size:13px;cursor:pointer;min-width:98px}
+.relay .rt-track {justify-content:center}
+.relay .rt-switch {padding:12px 16px}
+.relay .rt-switch>div {border:var(--stroke);border-radius:22px;gap:2px;padding:3px;background:#070d1a70}
+.relay button[data-view] {
+  border:1px solid transparent;
+  min-height:29px;border-radius:20px;
+  padding:4px 12px;color:var(--mutedText);
+  font-size:12px;gap:6px;justify-content:center;
+}
+.relay button[data-view]:not([aria-pressed=true]):not(:hover) {background:transparent}
+.relay button[data-view][aria-pressed=true] {color:#eff5ff;border-color:#b4d2ff47;box-shadow:inset 0 1px #ffffff14}
+.relay [data-view] .icon {width:14px;height:14px}
+.relay .rt-badge {font:12px/1.4 var(--mono);color:var(--aqua)}
+.relay[data-scenario=Failure] :is(.rt-badge,.rt-failed,.rt-source[data-step="3"],[role=status]) {--accent:var(--error);color:var(--error)}
+.relay [data-step="0"] {--accent:#81e9d9}
+.relay [data-step="1"] {--accent:#96bdff}
+.relay [data-step="2"] {--accent:#c4abff}
+.relay [data-step="3"] {--accent:#ffc392}
+.relay .rt-stages {display:grid;gap:4px;padding:0 15px}
+.relay .rt-stage {
+  display:grid;grid-template-columns:78px 126px 1fr 57px;
+  align-items:center;gap:10px;font-size:13px;min-height:42px;padding:7px 12px;
+  border:1px solid transparent;border-radius:11px;text-align:left;
+  background:#09142757;
+}
+.relay .rt-stage:hover {background-color:#a3bcf316;border-color:#e0f2ff30}
+.relay .rt-stage[aria-pressed=true] {
+  border-color:color-mix(in srgb,var(--accent) 48%,transparent);
+  background:color-mix(in srgb,var(--accent) 9%,transparent);
+  box-shadow:inset 0 1px #fff1;
+}
+.relay .rt-role {color:var(--accent);font-size:12px;font-weight:620;gap:6px}
+.relay .rt-role .icon {width:16px;height:16px;flex:none}
+.relay .rt-name {font-size:13px;font-weight:500}
+.relay .rt-time {font:12px/1.45 var(--mono);text-align:right}
+.relay .rt-chart {
+  display:block;position:relative;height:25px;
+  background:linear-gradient(to right,#fff2 1px,transparent 1px) 0 0 / 25% 100%;
+  border-right:1px solid #fff2;
+}
+.relay .rt-chart i {
+  display:block;position:absolute;top:7px;height:11px;border-radius:4px;
+  background:linear-gradient(120deg,var(--accent),color-mix(in srgb,var(--accent) 65%,#182444));
+  box-shadow:inset 0 1px #ffffffe0;
+}
+.relay[data-layout=flow] .rt-stages {
+  grid-template-columns:repeat(3,minmax(0,1fr) 22px) minmax(0,1fr);gap:0;min-height:180px;align-items:center;
+  background:radial-gradient(circle,#bfcff21c 1px,transparent 1px) 0 0 / 15px 15px;
+}
+.relay[data-layout=flow] .rt-stage {
+  position:relative;display:flex;flex-direction:column;justify-content:center;gap:9px;
+  text-align:center;min-height:118px;padding:8px 4px;
+}
+.relay[data-layout=flow] .rt-stage:not([aria-pressed=true]) {border-color:#d2e0ff30}
+.relay .rt-join {display:none}
+.relay[data-layout=flow] .rt-join {display:grid;place-items:center;color:#abbee6;font-size:16px;line-height:1}
+.relay[data-layout=flow] .rt-chart {display:none}
+.relay .rt-source {
+  border:var(--stroke);border-radius:12px;background:#060d1bb3;margin:12px 15px 0;padding:11px 13px;
+}
+.relay .rt-source>div {font-size:12px;color:var(--mutedText);gap:3px 9px}
+.relay .rt-source strong {font-weight:560;color:var(--accent)}
+.relay .rt-source code {display:block;margin-top:8px;color:#e4ecff;font-size:12px;line-height:1.6;word-break:break-word}
+.relay [role=status] {font-size:12px;color:var(--mutedText);padding:12px 17px 14px}
+
+@container relay (width < 600px) {
+  .relay .rt-stage {grid-template-columns:68px 107px 1fr 53px;gap:6px;padding:6px 9px}
+  .relay .rt-name {font-size:12px}
+  .relay .rt-time {font-size:11px}
+  .relay[data-layout=flow] .rt-stages {grid-template-columns:repeat(3,minmax(0,1fr) 18px) minmax(0,1fr)}
+  .relay .rt-source code {font-size:11px}
+}
+@container relay (width < 510px) {
+  .relay .rt-controls {padding:10px 12px}
+  .relay .rt-controls>div {width:100%}
+  .relay .rt-track {flex:1}
+  .relay .rt-switch {padding:10px 12px}
+  .relay button[data-view] {padding:3px 9px}
+  .relay .rt-badge {font-size:11px}
+  .relay .rt-stages {padding-inline:10px;gap:3px}
+  .relay .rt-stage {grid-template-columns:68px 1fr 50px;gap:0 4px;padding:6px 9px}
+  .relay .rt-chart {grid-row:2;grid-column:1/-1;height:12px;background:none;border:0}
+  .relay .rt-chart i {top:5px;height:5px}
+  .relay[data-layout=flow] .rt-stages {grid-template-columns:1fr;gap:0}
+  .relay[data-layout=flow] .rt-stage {min-height:40px;display:grid;text-align:left;gap:4px;padding:6px 9px}
+  .relay[data-layout=flow] .rt-join {justify-self:center;transform:rotate(90deg);font-size:14px}
+  .relay .rt-source {margin:10px 10px 0;padding:9px 11px}
+  .relay [role=status] {padding:10px 13px}
+}
+@container relay (width < 345px) {
+  .relay .rt-controls select {min-width:85px;font-size:12px}
+  .relay .rt-switch .icon,.relay .rt-track .icon {display:none}
+  .relay .rt-controls button {padding:5px 7px;font-size:12px}
+  .relay .rt-stage,.relay[data-layout=flow] .rt-stage {padding:6px;grid-template-columns:48px 1fr 42px}
+  .relay .rt-name,.relay .rt-role,.relay .rt-time {font-size:11px}
+  .relay .rt-role .icon {display:none}
+}
+@media(forced-colors:active) {
+  .relay button[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-2px}
+  .relay .rt-chart i {background:ButtonText}
+}
