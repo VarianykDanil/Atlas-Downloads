@@ -2,9 +2,9 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.37.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.37.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.37.0/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.38.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.38.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.38.0/Atlas.zip.sha256)
 
-**Developer preview 0.37.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 0.38.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -12,8 +12,9 @@ Atlas combines a native code editor, terminals, Git, project tasks and a live br
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 39 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 40 interactive examples. Start with one of these projects.
 
+- [API Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-38) lets you replay a REST request, a GraphQL query and a text WebSocket exchange with sample data from Harbor. Preview what a teammate would receive.
 - [Database Studio Pro](https://varianykdanil.github.io/Atlas-Downloads/#demo-37) lets you change a foreign key action, review the SQL and simulate a migration and rollback.
 - [Live UI Inspector](https://varianykdanil.github.io/Atlas-Downloads/#demo-36) lets you pick an element, inspect its dimensions and follow a simulated source map to the matching line.
 - [Visual Code Explorer](https://varianykdanil.github.io/Atlas-Downloads/#demo-35) lets you trace calls in Prism and jump to a selected line. Both the graph and the language server results are simulated.
@@ -22,7 +23,7 @@ The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven s
 - [Shop](https://varianykdanil.github.io/Atlas-Downloads/#demo-db) lets you trace an order through a SQLite diagram to the customer and product.
 - [Tidepool](https://varianykdanil.github.io/Atlas-Downloads/#demo-32) lets you replay a latency spike and inspect a slow request.
 
-These examples run in your tab with sample data. Terminal commands, agents and remote sessions are simulations. Use Reset to start an example over or the link button to share its starting point.
+These examples run in your tab with sample data. API requests, terminal commands, agents and remote sessions are simulations. Use Reset to start an example over or the link button to share its starting point.
 
 ## Install
 
@@ -31,8 +32,20 @@ These examples run in your tab with sample data. Terminal commands, agents and r
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-aafcac3aa8ec3bd54a31436d9b9e119c0bf2aefcb2bdcf90d38316da0125ba56  Atlas.zip
+c4487f587f9cfaf3acf2cdd74be8c9ce6be59fc9517f7a98a01349445524607f  Atlas.zip
 ```
+
+## API Studio
+
+Choose **Navigate → API Studio** (⌃⇧⌘A). Harbor comes preloaded on first launch. To add the examples later, use **+ → Add Harbor Samples**.
+
+1. In **Replay**, press **⌘Return** to try the delivery list over REST, look up `HBR-204` with GraphQL and follow two text messages over WebSocket. **Replay All** (⇧⌘Return) checks the collection against local fixtures without contacting a server.
+2. Change the GraphQL ID to `HBR-208` and replay the request. A saved response for a different ID cannot satisfy it. In the browser demo, use **Restore example** to go back.
+3. Press **⌘S** to save locally. Use **Share** to preview the collection and export a JSON file of templates. Credentials and saved responses stay out of the file. Atlas can recreate the original built-in examples on the receiving Mac.
+
+Use **Live** in the Mac app only when you intend to contact an endpoint. Atlas supports HTTPS for REST and GraphQL and WSS for text WebSocket exchanges. Unencrypted HTTP and WS are limited to loopback addresses.
+
+[See API Studio on Mac](API.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-38)
 
 ## Database Studio Pro
 
@@ -87,8 +100,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v0.37.0` accompanies the Mac preview `v0.37.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v0.38.0` accompanies the Mac preview `v0.38.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the database demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-db) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the API demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-38) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
