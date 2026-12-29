@@ -2,9 +2,9 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.35.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.35.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.35.0/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.36.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.36.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.36.0/Atlas.zip.sha256)
 
-**Developer preview 0.35.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 0.36.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -12,8 +12,9 @@ Atlas combines a native code editor, terminals, Git, project tasks and a live br
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 37 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 38 interactive examples. Start with one of these projects.
 
+- [Live UI Inspector](https://varianykdanil.github.io/Atlas-Downloads/#demo-36) lets you pick an element, inspect its dimensions and follow a simulated source map to the matching line.
 - [Visual Code Explorer](https://varianykdanil.github.io/Atlas-Downloads/#demo-35) lets you trace calls in Prism and jump to a selected line. Both the graph and the language server results are simulated.
 - [Interface 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-34) lets you save a split and restore it on a different simulated display.
 - [Summit](https://varianykdanil.github.io/Atlas-Downloads/#demo-33) lets you edit seven matches in a Swift file and undo them in one step.
@@ -29,8 +30,19 @@ These examples run in your tab with sample data. Terminal commands, agents and r
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-26debf018933875f56635e5c8e7afd1e80fbf36b40e4f9c2df0c0370de8af224  Atlas.zip
+f14d4e2431c050467e7d29e3c557633ccfc2e2d054a511478096d0668193c63a  Atlas.zip
 ```
+
+## Live UI Inspector
+
+Press **⌘N**, choose **Web Starter** and click **Create**. Run **Serve Website**, then open **Run → Live UI Inspector** (⌃⇧⌘I). Select **Night view** on the Ridgeline page and jump to its button on line 42 of `index.html`. Pick **Blue hour** to inspect the heading on line 53.
+
+- Check the element’s dimensions, padding and computed styles. Copy its selector, browse related elements or customize the highlight and guides.
+- Pin a measurement, then try temporary changes to typography, padding, corners, opacity and colors. Compare the result and copy the CSS you want. Changes clear when you select another element or stop inspecting.
+- In your project, add `data-atlas-component="Hero"` to identify a component and `data-atlas-source="src/Hero.tsx:21:3"` to point to its file, line and column.
+- For compiled code, use a generated location such as `data-atlas-generated="dist/app.js:1:5"` with a local v3 source map. In the browser simulation, switch off **Source map** to see how inspection works without a source link.
+
+[See the Mac inspector](Inspector.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-36)
 
 ## Visual Code Explorer
 
@@ -64,7 +76,7 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v0.35.0` accompanies the Mac preview `v0.35.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v0.36.0` accompanies the Mac preview `v0.36.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 

@@ -1,0 +1,132 @@
+.ui-demo {
+  container:inspector / inline-size;
+  border:1px solid #cadbff38;
+  border-radius:18px;
+  background:linear-gradient(130deg,#1b263e,#0d1424 68%);
+  box-shadow:inset 0 1px #f1f6ff0d;
+}
+.ui-demo :is(.ui-bar,.ui-bar>div,.ui-controls,.ui-controls strong,.ui-bar strong,.ui-jump,.ui-info dd) {
+  display:flex;align-items:center;gap:8px;min-width:0;
+}
+.ui-demo :is(.ui-bar,.ui-controls) {
+  justify-content:space-between;flex-wrap:wrap;
+  padding:9px 15px;font-size:13px;
+}
+.ui-demo .ui-bar>div {gap:14px;flex-wrap:wrap}
+.ui-demo strong {font-weight:580}
+.ui-demo .ui-bar .icon {color:var(--ui-accent)}
+.ui-demo label {display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ui-demo input {appearance:none;width:28px;height:17px;border:var(--stroke);background:#364058;border-radius:12px;margin:0;cursor:pointer}
+.ui-demo input:checked {background:#427ee3}
+.ui-demo input:before {
+  content:"";display:block;margin:1px;width:13px;height:13px;border-radius:50%;background:white;
+  box-shadow:0 1px 4px #0003;transition:transform .15s;
+}
+.ui-demo input:checked:before {transform:translateX(11px)}
+.ui-demo :is(.ui-shade,.ui-copy,.ui-close) {
+  flex:none;display:grid;place-items:center;padding:0;
+  width:32px;min-height:32px;border-radius:50%;
+}
+.ui-demo .ui-shade:before {
+  content:"";width:15px;height:15px;border-radius:50%;
+  background:var(--ui-accent);box-shadow:0 0 10px color-mix(in srgb,var(--ui-accent) 35%,transparent);
+}
+.ui-demo .ui-grid {
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(235px,35cqw,270px);
+  border-block:var(--stroke);
+}
+.ui-demo .ui-preview {
+  container:ridge / inline-size;
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;
+  gap:85px;min-height:270px;padding:22px 26px;
+  background:linear-gradient(#899acc,#ffc39b 45%,#192744 82%);
+}
+.ui-demo .ui-peaks {
+  position:absolute;inset:0;width:100%;height:100%;z-index:-1;
+}
+.ui-demo .ui-preview>div:first-of-type {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ui-demo [data-inspect] {
+  position:relative;cursor:crosshair;border-radius:4px;
+  display:block;width:fit-content;margin:0;line-height:1.2;
+}
+.ui-demo [data-inspect]:is([aria-pressed=true],:hover) {
+  outline:2px solid var(--ui-accent);outline-offset:3px;
+  box-shadow:0 0 0 6px #08245163;
+}
+.ui-demo [data-inspect]:focus-visible {
+  outline:3px solid white;outline-offset:4px;
+  box-shadow:0 0 0 8px #1124479c;
+}
+.ui-demo #ridge-brand {
+  font-size:12px;letter-spacing:1.7px;white-space:pre;
+  font-weight:740;color:#111e3d;padding:4px 0;
+}
+.ui-demo #ridge-theme {
+  color:white;background-color:#19294ea8;border:1px solid #ffffff99;
+  border-radius:32px;font:540 13px/1.35 -apple-system,system-ui,sans-serif;
+  padding:8px 14px;white-space:nowrap;
+}
+.ui-demo #ridge-title {
+  font-weight:600;font-size:clamp(32px,10.5cqw,54px);
+  letter-spacing:-.052em;color:white;text-shadow:0 2px 16px #07183366;
+}
+.ui-demo #ridge-trail {color:#e1e9fa;margin-top:8px;font-size:15px}
+.ui-demo .ui-guided [aria-pressed=true]:after {
+  content:attr(data-box);pointer-events:none;
+  position:absolute;bottom:calc(100% + 8px);left:0;
+  padding:4px 7px;border-radius:6px;
+  font:600 11px/1.2 var(--mono);letter-spacing:0;white-space:nowrap;
+  background:var(--ui-accent);color:#091427;box-shadow:0 1px 4px #09142733;
+}
+.ui-demo .ui-guided [data-inspect="0"]:after,
+.ui-demo .ui-guided [data-inspect="1"]:after {top:calc(100% + 8px);bottom:auto}
+.ui-demo .ui-guided [data-inspect="1"]:after {left:auto;right:0}
+.ui-demo .ui-guided [data-inspect="3"]:after {left:calc(100% + 9px);bottom:-2px}
+.ui-demo .ui-info {padding:15px 17px;display:flex;flex-direction:column;gap:12px}
+.ui-demo .ui-info .ui-controls {padding:0;flex-wrap:nowrap}
+.ui-demo .ui-controls strong {gap:6px}
+.ui-demo .ui-controls .ui-selector {font:13px var(--mono);user-select:all;-webkit-user-select:all}
+.ui-demo .ui-tag {border-radius:6px;background:#a7c9ff1a;color:#a9cfff;padding:5px 7px;font:12px var(--mono)}
+.ui-demo dl {display:grid;gap:8px;margin:auto 0}
+.ui-demo dl div {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ui-demo dt {font-size:13px;color:var(--muted)}
+.ui-demo dd {margin:0;font:12px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.ui-demo dd i {display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #fff4}
+.ui-demo .ui-jump {width:100%;justify-content:center;min-height:39px;color:#0b1426;background:#d7e6ff;font-weight:610}
+.ui-demo .ui-jump:not(:disabled):is(:hover,[aria-expanded=true]) {background:white}
+.ui-demo .ui-jump:disabled .icon {display:none}
+.ui-demo .ui-message:not(:empty) {font-size:13px;color:#c7d3ec;padding:11px 16px}
+.ui-demo #ui-source {border-radius:0 0 17px 17px;background:#070c1799;overflow:hidden}
+.ui-demo #ui-source .ui-controls {color:#b4d0ff;font:12px var(--mono);padding:6px 15px}
+.ui-demo .ui-lines {padding:2px 0 10px}
+.ui-demo .ui-lines div {display:grid;grid-template-columns:31px minmax(0,1fr);padding:2px 15px;font:12px/1.6 var(--mono);color:#899dbf}
+.ui-demo .ui-lines code {color:#c1cce6;white-space:pre-wrap}
+.ui-demo .ui-lines [aria-current] {background:#588eed30;box-shadow:inset 3px 0 var(--ui-accent);color:var(--ui-accent)}
+.ui-demo .ui-lines [aria-current] code {color:white}
+@container ridge (width < 255px) {
+  .ui-demo #ridge-brand {letter-spacing:.6px;font-size:11px}
+  .ui-demo #ridge-theme {padding:7px 10px;font-size:12px}
+  .ui-demo #ridge-trail {font-size:13px}
+}
+@container inspector (width < 574px) {
+  .ui-demo .ui-grid {grid-template-columns:minmax(0,1fr)}
+  .ui-demo .ui-preview {min-height:218px;gap:72px;padding:16px 18px}
+  .ui-demo .ui-info {padding:12px 15px;gap:10px}
+  .ui-demo dl {grid-template-columns:1fr 1fr;gap:8px 22px}
+  .ui-demo .ui-bar>div {gap:10px}
+}
+@container inspector (width < 391px) {
+  .ui-demo .ui-bar {padding-inline:11px}
+  .ui-demo .ui-bar>div {width:100%;justify-content:space-between;gap:5px}
+  .ui-demo label {font-size:12px}
+  .ui-demo .ui-info {padding-inline:12px}
+  .ui-demo dl {gap:8px}
+  .ui-demo dl div {display:grid;gap:1px}
+  .ui-demo .ui-lines div {font-size:11px;padding-inline:10px;grid-template-columns:25px minmax(0,1fr)}
+}
+@media(forced-colors:active) {
+  .ui-demo input {appearance:auto}
+  .ui-demo input:before {display:none}
+  .ui-demo [data-inspect][aria-pressed=true] {outline-color:Highlight}
+}
