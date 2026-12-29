@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070a16">
 <title>Atlas IDE for Mac · Native code editor, terminal and Git</title>
-<meta name="description" content="Try Atlas IDE for Apple silicon. Explore 42 hands-on demos, from stepping back through a failed checkout to inspecting SQL and testing saved requests.">
+<meta name="description" content="Try Atlas IDE for Apple silicon. Explore 43 hands-on demos, from diagnosing a failed test with Atlas Intelligence to stepping back through a Python run.">
 <link rel="canonical" href="https://varianykdanil.github.io/Atlas-Downloads/">
 <meta property="og:title" content="Atlas IDE for Mac">
-<meta property="og:description" content="A native Mac workspace for code, terminals, Git and live previews. Step back through a Python run and see where a value changed.">
+<meta property="og:description" content="A native Mac workspace for code, terminals, Git and live previews. Diagnose a failing test locally, review a one-line change and rerun the suite.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://varianykdanil.github.io/Atlas-Downloads/">
 <meta property="og:image" content="https://varianykdanil.github.io/Atlas-Downloads/media/Summit.jpg">
@@ -18,9 +18,9 @@
 <link rel="preload" href="./media/dawn.webp" as="image">
 <link rel="stylesheet" href="./atlas.css?v=33.1.2">
 <link rel="modulepreload" href="./crystal.js?v=33.1.2">
-<link rel="modulepreload" href="./playground.js?v=40.0">
+<link rel="modulepreload" href="./playground.js?v=41.0">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Atlas IDE","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 26 or later on Apple silicon","softwareVersion":"0.40.0","url":"https://varianykdanil.github.io/Atlas-Downloads/","image":"https://varianykdanil.github.io/Atlas-Downloads/atlas.png","screenshot":"https://varianykdanil.github.io/Atlas-Downloads/media/Summit.jpg","downloadUrl":"https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.40.0/Atlas.zip","releaseNotes":"https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.40.0","description":"Native macOS development workspace with an editor, terminals, Git, time travel debugging, runtime tracing, API testing, SQLite migration tools and a live UI inspector. Developer preview."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Atlas IDE","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 26 or later on Apple silicon","softwareVersion":"0.41.0","url":"https://varianykdanil.github.io/Atlas-Downloads/","image":"https://varianykdanil.github.io/Atlas-Downloads/atlas.png","screenshot":"https://varianykdanil.github.io/Atlas-Downloads/media/Summit.jpg","downloadUrl":"https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.41.0/Atlas.zip","releaseNotes":"https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.41.0","description":"Native macOS development workspace with an editor, terminals, Git, local test analysis, time travel debugging, runtime tracing, API testing, SQLite migration tools and a live UI inspector. Developer preview."}
 </script>
 </head>
 <body id="overview">
@@ -35,6 +35,7 @@
 <symbol viewBox="0 0 24 24" id="download"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 1 2 1h12q2 0 2-1v-4"/></symbol>
 <symbol viewBox="0 0 24 24" id="pause"><rect x="5" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="15" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
 <symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="none" d="M5 5q0-3 2.8-1.6l12 7.1q2.3 1.5 0 3L7.8 20.6Q5 22 5 19Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="intelligence"><path d="M10 4c.85 6.5 2.5 8.15 9 9-6.5.85-8.15 2.5-9 9-.85-6.5-2.5-8.15-9-9 6.5-.85 8.15-2.5 9-9ZM19 1.5v6m-3-3h6"/></symbol>
 <symbol viewBox="0 0 24 24" id="code"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
 <symbol viewBox="0 0 24 24" id="network"><rect x="9" y="2" width="6" height="6" rx="1.5"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/></symbol>
 <symbol viewBox="0 0 24 24" id="pulse"><path d="M2 12h5L10 3l4 17 3-8h5"/></symbol>
@@ -73,14 +74,14 @@
 </div>
 <div class="wrap hero-layout">
 <div class="intro">
-<a class="frost release" href="#demo-40"><span class="spark"></span>Try Time Travel Debugger <svg aria-hidden="true" class="icon "><use href="#next"/></svg></a>
+<a class="frost release" href="#demo-41"><span class="spark"></span>Try Atlas Intelligence <svg aria-hidden="true" class="icon "><use href="#next"/></svg></a>
 <h1 id="hero-title">Atlas IDE</h1>
-<p>A native Mac workspace for code, terminals, Git and live previews. Step back through a Python run and see where a value changed.</p>
+<p>A native Mac workspace for code, terminals, Git and live previews. Diagnose a failing test locally, review a one-line change and rerun the suite.</p>
 <div class="actions">
 <a href="#installation" class="cta shine" data-download><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download for Mac</a>
 <a href="#playground" class="cta frost"><svg aria-hidden="true" class="icon "><use href="#play"/></svg>Try the demos</a>
 </div>
-<div class="compat">Apple silicon <span></span> macOS 26+ <span></span> Preview 0.40.0</div>
+<div class="compat">Apple silicon <span></span> macOS 26+ <span></span> Preview 0.41.0</div>
 </div>
 <div class="sculpture" aria-hidden="true">
 <img class="piece left" src="media/left.webp" width="569" height="792" alt="" draggable="false" fetchpriority="high">
@@ -112,7 +113,7 @@
 
 <section class="wrap section enter" id="playground">
 <div class="eyebrow">Interactive playground</div>
-<div class="heading"><h2>Take Atlas for a spin.</h2><p>Explore 42 hands-on demos with sample projects. Everything runs in this tab. Debugging, traces, API requests, terminal commands, agents and remote machines are simulated.</p></div>
+<div class="heading"><h2>Take Atlas for a spin.</h2><p>Explore 43 hands-on demos with sample projects. Everything runs in this tab. Test runs, AI suggestions, debugging, traces, API requests, terminal commands and remote machines are simulated.</p></div>
 <div class="studio" id="studio">
 <div class="library">
 <label class="lookup"><svg aria-hidden="true" class="icon "><use href="#search"/></svg><input type="search" placeholder="Find a feature" aria-label="Find a feature" autocomplete="off" spellcheck="false" id="find"></label>
@@ -149,11 +150,12 @@
 <section class="section wrap more enter" id="faq">
 <div><div class="eyebrow">FAQ</div><h2>Before you install.</h2></div>
 <div class="questions">
-<details open><summary>Which Macs can run Atlas?</summary><p>The 0.40.0 preview runs on Apple silicon Macs with macOS 26 or later. Intel Macs aren’t supported by this build.</p></details>
+<details open><summary>Which Macs can run Atlas?</summary><p>The 0.41.0 preview runs on Apple silicon Macs with macOS 26 or later. Intel Macs aren’t supported by this build.</p></details>
 <details><summary>Why might macOS block Atlas?</summary><p>This preview is ad hoc signed. It has no Developer ID signature or Apple notarization. Gatekeeper may block it. Read <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> and open software only if you trust its source.</p></details>
 <details><summary>Do I need to install language tools?</summary><p>You can start with the built-in editor and examples. Running, debugging and semantic coloring depend on the language. Install the relevant compiler or interpreter and connect a compatible server under Develop → Language Servers.</p></details>
 <details><summary>What stays on my Mac?</summary><p>Atlas opens local folders and saves workspace settings on your Mac. Terminals and tasks run code with your user permissions. Only run projects you trust. Live API requests, remote builds, Git remotes and websites can use the network.</p></details>
 <details><summary>Is the Linux desktop included?</summary><p>The public ZIP contains the Mac IDE. The standalone Linux edition and virtual desktop image are separate experiments and aren’t in this public release. The Linux environment workflow on Mac requires a compatible container runtime.</p></details>
+<details><summary>Can Atlas Intelligence explain a failed test offline?</summary><p>Yes. Choose <b>Navigate → Atlas Intelligence</b> and <b>Try Beacon</b> to find out why a Saturday check fails. Review the proposed change before applying it, then rerun the tests or undo the edit. Local analysis is the default. You can also use an on-device model on supported Macs or connect a model server. Cloud access is optional. Review the destination and request before each send. <a href="#demo-41">Try the simulation</a> or <a href="./Intelligence.png">see the Mac app</a>.</p></details>
 <details><summary>Can I step backward through my code?</summary><p>Open <b>Navigate → Time Travel Debugger</b> and choose <b>Try Checkout</b> to compare two Python runs. For your own projects, record a trusted Python script and select which local values to capture. The debugger follows the main thread in the entry file. Stepping back inspects recorded values without undoing changes to files or external services. <a href="#demo-40">Try the simulation</a> or <a href="./TimeTravel.png">see the Mac app</a>.</p></details>
 <details><summary>Can I follow a click through my own app?</summary><p>In <b>Navigate → Runtime Explorer</b>, open an OTLP JSON trace from your instrumented project. Parent links connect the stages. Recorded source paths and line numbers let you jump into the code. Choose <b>Try Relay</b> to run a local example on Mac, or <a href="#demo-39">explore the browser simulation</a>.</p></details>
 <details><summary>Does API Studio contact a server?</summary><p>On Mac, <b>Replay</b> uses saved responses locally. <b>Live</b> sends requests to the endpoint you choose. Shared templates exclude credentials and saved responses. Open <b>Navigate → API Studio</b> to try Harbor, or <a href="#demo-38">run the browser simulation</a> without making API calls.</p></details>
@@ -161,7 +163,7 @@
 <details><summary>Can I jump from a preview to my code?</summary><p>Yes, when Atlas has a source location. Press <b>⌘N</b>, choose <b>Web Starter</b> and click <b>Create</b>. Run <b>Serve Website</b>, then choose <b>Run → Live UI Inspector</b>. Pick <b>Night view</b> to find its button in <code>index.html</code>. You can still inspect dimensions and styles without a source link. <a href="#demo-36">Try the simulation</a>.</p></details>
 <details><summary>How can I see what calls a function?</summary><p>Choose <b>Navigate → Visual Code Explorer</b> and select <b>Try Prism</b> from the welcome view or folder menu. Find <code>legend</code> and follow the arrows to see which functions it calls. Verified links match references from a connected language server. Inferred links are estimates from the source. Neither proves that a call runs. <a href="#demo-35">Explore the simulation</a> or <a href="./Explorer.png">see the Mac app</a>.</p></details>
 <details><summary>How do I switch between coding and debugging?</summary><p>Open a project and choose <b>Pane → Saved Layouts</b>. Select <b>Add Coding &amp; Debugging</b> to start with your open tabs. Choose a layout to restore it. You can keep the window in place, fit it to your current display or return it to the saved display. <a href="#demo-34">Try it in your browser</a> or <a href="./Layouts.png">see the Mac controls</a>.</p></details>
-<details><summary>How do I update without creating another copy?</summary><p>Quit Atlas, extract the ZIP and replace the existing Atlas.app in its current Applications folder. Keep an older ZIP if you want to roll back. See the <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.40.0">release notes</a> for this version.</p></details>
+<details><summary>How do I update without creating another copy?</summary><p>Quit Atlas, extract the ZIP and replace the existing Atlas.app in its current Applications folder. Keep an older ZIP if you want to roll back. See the <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.41.0">release notes</a> for this version.</p></details>
 </div>
 </section>
 
@@ -169,12 +171,12 @@
 <div class="wrap">
 <img loading="lazy" width="88" height="88" src="./media/icon.webp" alt="">
 <h2>Atlas for Mac</h2>
-<p>Developer preview 0.40.0 · Apple silicon · macOS 26+</p>
-<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.40.0/Atlas.zip"><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download Atlas.zip</a>
+<p>Developer preview 0.41.0 · Apple silicon · macOS 26+</p>
+<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.41.0/Atlas.zip"><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download Atlas.zip</a>
 <p class="warning">Apple hasn’t notarized this build. macOS may block it. <a href="https://support.apple.com/en-us/102445">Read Apple’s guidance</a>.</p>
 <details id="verify"><summary>Verify and install the download</summary>
-<div><p>In the download folder, run <code>shasum -a 256 Atlas.zip</code> and compare the result with this <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.40.0/Atlas.zip.sha256">SHA-256 checksum</a>.</p>
-<code class="digest">a51acefca274845dbc31722755e36ae9108411511be5d3438c4f3f8ce879940c</code>
+<div><p>In the download folder, run <code>shasum -a 256 Atlas.zip</code> and compare the result with this <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.41.0/Atlas.zip.sha256">SHA-256 checksum</a>.</p>
+<code class="digest">f8c07d6dc07eda942a62ffbcfac0a1a54e3e6e1dd092bc43fe4182d0b04c3454</code>
 <p>Quit Atlas. Unzip the archive and move Atlas.app to Applications, replacing your existing copy if you’re updating.</p></div></details>
 </div>
 </section>
@@ -188,13 +190,13 @@
 <button class="round frost dismiss" data-close aria-label="Close download"><svg aria-hidden="true" class="icon "><use href="#close"/></svg></button>
 <img src="./media/icon.webp" alt="" width="76" height="76">
 <h2 id="get-title">Atlas IDE for Mac</h2>
-<p>Preview 0.40.0 · 58.8 MB ZIP</p>
+<p>Preview 0.41.0 · 59.2 MB ZIP</p>
 <ul><li>Apple silicon Mac with macOS 26 or later</li><li>Quit Atlas and replace your existing copy when updating.</li></ul>
 <p class="caution">This preview is ad hoc signed and has no Apple notarization. macOS may block it. <a href="https://support.apple.com/en-us/102445">Apple’s guidance <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a></p>
-<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.40.0/Atlas.zip"><svg aria-hidden="true" class="icon "><use href="#download"/></svg>Download Atlas.zip</a>
+<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.41.0/Atlas.zip"><svg aria-hidden="true" class="icon "><use href="#download"/></svg>Download Atlas.zip</a>
 <a href="#verify" id="check-link">Checksum and installation steps <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
 </dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="./preview.js?v=40.0"></script>
+<script type="module" src="./preview.js?v=41.0"></script>
 </body>
 </html>

@@ -2,9 +2,9 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.40.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.40.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.40.0/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.41.0/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v0.41.0) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v0.41.0/Atlas.zip.sha256)
 
-**Developer preview 0.40.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 0.41.0** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -12,8 +12,9 @@ Atlas combines a native code editor, terminals, Git, project tasks and a live br
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 42 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 43 interactive examples. Start with one of these projects.
 
+- [Atlas Intelligence](https://varianykdanil.github.io/Atlas-Downloads/#demo-41) lets you explore a failed weekend test, inspect the source and review a one-line fix. Rerun the simulated tests or undo the patch.
 - [Time Travel Debugger](https://varianykdanil.github.io/Atlas-Downloads/#demo-40) lets you step back from a failed checkout and find the missing $12 discount. Compare the snapshots from two simulated Python runs.
 - [Runtime Explorer](https://varianykdanil.github.io/Atlas-Downloads/#demo-39) lets you track a parcel through a simulated HTTP request, API handler and SQLite query. Try a delay or a failure and inspect the source.
 - [API Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-38) lets you replay a REST request, a GraphQL query and a text WebSocket exchange with sample data from Harbor. Preview what a teammate would receive.
@@ -25,7 +26,7 @@ The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven s
 - [Shop](https://varianykdanil.github.io/Atlas-Downloads/#demo-db) lets you trace an order through a SQLite diagram to the customer and product.
 - [Tidepool](https://varianykdanil.github.io/Atlas-Downloads/#demo-32) lets you replay a latency spike and inspect a slow request.
 
-These examples run in your tab with sample data. API requests, terminal commands, agents and remote sessions are simulations. Use Reset to start an example over or the link button to share its starting point.
+These examples run in your tab with sample data. Test runs, AI suggestions, API requests, terminal commands, agents and remote sessions are simulations. Use Reset to start an example over or the link button to share its starting point.
 
 ## Install
 
@@ -34,8 +35,16 @@ These examples run in your tab with sample data. API requests, terminal commands
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-a51acefca274845dbc31722755e36ae9108411511be5d3438c4f3f8ce879940c  Atlas.zip
+f8c07d6dc07eda942a62ffbcfac0a1a54e3e6e1dd092bc43fe4182d0b04c3454  Atlas.zip
 ```
+
+## Atlas Intelligence
+
+Choose **Navigate → Atlas Intelligence** (⌃⇧⌘G) on Mac and open **Try Beacon**. A service that should only open on weekdays returns `online` on Saturday. Check the failing test against `beacon.py`. Since Monday is day zero, the condition `weekday < 6` includes Saturday. Review the change to `weekday < 5`, apply it and rerun the tests. Undo restores the original condition.
+
+Analysis starts locally. On supported Macs you can also use an on-device model. You can connect a model server on your Mac through loopback or opt into cloud access. Inspect the destination and request before each send. Use only trusted test commands, review code changes and keep sensitive values out of model requests.
+
+[See Atlas Intelligence on Mac](Intelligence.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-41)
 
 ## Time Travel Debugger
 
@@ -122,8 +131,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v0.40.0` accompanies the Mac preview `v0.40.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v0.41.0` accompanies the Mac preview `v0.41.0`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Time Travel Debugger demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-40) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Atlas Intelligence demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-41) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
