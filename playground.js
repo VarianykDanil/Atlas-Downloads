@@ -4,12 +4,12 @@ const groups=[
   ['Editor','code',['33','55','54','53','52','51','03','50','35','36','05','09.5','06','04','07']],
   ['Workspace','network',['48','45','43','42','34','01','02','08','09','10','11','12','18']],
   ['Data & agents','fork',['49','41','38','37','db','14','15','16','17']],
-  ['Delivery','trace',['56','47','46','44','40','39','24','25','26','27']],
+  ['Delivery','trace',['57','56','47','46','44','40','39','24','25','26','27']],
   ['Monitoring','pulse',['28','29','30','31','32']],
   ['Linux & remote','speed',['13','19','20','21','22','23']]
 ]
 const ids=groups.flatMap(([, ,ids])=>ids)
-const icons={db:'db','37':'db','35':'fork','36':'zoom','38':'network','40':'reset-icon','41':'intelligence','42':'engine','43':'multiplayer','44':'infra','45':'home-tools','46':'pipeline','47':'fix-check','48':'canvas-work','49':'intelligence','50':'app-builder','51':'debugger','52':'git-studio','53':'merge-studio','54':'review-studio','55':'pull-studio','56':'actions-studio'}
+const icons={db:'db','37':'db','35':'fork','36':'zoom','38':'network','40':'reset-icon','41':'intelligence','42':'engine','43':'multiplayer','44':'infra','45':'home-tools','46':'pipeline','47':'fix-check','48':'canvas-work','49':'intelligence','50':'app-builder','51':'debugger','52':'git-studio','53':'merge-studio','54':'review-studio','55':'pull-studio','56':'actions-studio','57':'release-studio'}
 const styles=new Map()
 
 // A single transient CDN error should not require a manual reload of the
@@ -26,6 +26,7 @@ async function fetchExamples(name,attempt){
 
 async function fetchBundle(name,attempt){
   const query=new URLSearchParams()
+  if(name==='release-studio')query.set('v','57')
   if(name==='actions-studio')query.set('v','56')
   if(name==='pull-studio')query.set('v','55')
   if(name==='review-studio')query.set('v','54')
@@ -69,20 +70,18 @@ async function fetchBundle(name,attempt){
   return module.default
 }
 
-// Only load the workflow simulator when selected. A stale request must
-// never replace a newer demo, even after a retry or reset.
-const actions={
-  id:'56',name:'GitHub Actions Studio',
-  description:'Trace a failed test in Orbit Checkout. Search the logs, preview a rerun and compare the fix in this CI simulation.',
-  mount(host){
+// Load these simulations on selection, even after the catalogue has loaded.
+// An abandoned request must never replace the next demo.
+function onDemand(id,name,description,project){
+  return {id,name,description,mount(host){
     let active=true,dispose,attempt=0
     async function open(){
       const status=document.createElement('p')
       status.setAttribute('role','status')
-      status.textContent='Loading Orbit Checkout…'
+      status.textContent='Loading '+project+'…'
       host.replaceChildren(status)
       try{
-        const demo=await fetchExamples('actions-studio',attempt++)
+        const demo=await fetchExamples(icons[id],attempt++)
         if(active){
           host.replaceChildren()
           dispose=demo.mount(host)
@@ -90,15 +89,19 @@ const actions={
       }catch{
         if(!active)return
         const retry=document.createElement('button')
-        retry.textContent='Retry loading Orbit Checkout'
+        retry.textContent='Retry loading '+project
         retry.onclick=open
         host.replaceChildren(retry)
       }
     }
     open()
     return ()=>{active=false;dispose?.()}
-  }
+  }}
 }
+const actions=onDemand('56','GitHub Actions Studio',
+  'Trace a failed test in Orbit Checkout. Search the logs, preview a rerun and compare the fix in this CI simulation.','Orbit Checkout')
+const releases=onDemand('57','GitHub Release Studio',
+  'Verify a sample download for Orbit Desktop, compare tags and turn commits into Markdown release notes.','Orbit Desktop')
 
 export function startPlayground({one,all,icon,toast}){
   const studio=one('#studio'),host=one('#demo'),index=one('#choices')
@@ -206,6 +209,7 @@ export function startPlayground({one,all,icon,toast}){
       const modules=await Promise.all(['editor','workspace','observe','data','explorer','inspector','studio','api','runtime','travel','intelligence','engine','multiplayer','infrastructure','home','pipeline','fix','canvas','assistant','builder','debugger','git-studio','merge-studio','review-studio','pull-studio'].map(name=>fetchExamples(name,request)))
       const features=new Map(modules.flat().map(f=>[f.id,f]))
       features.set(actions.id,actions)
+      features.set(releases.id,releases)
       catalogue=groups.flatMap(([group,symbol,ids])=>ids.map(id=>({
         ...features.get(id),group,symbol:icons[id]||symbol
       })))

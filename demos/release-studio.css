@@ -1,0 +1,88 @@
+/* GitHub Release Studio · the frame follows the demo pane, not the window */
+.demo>.rs57{
+  container-type:inline-size;
+  --mint:#85f0d5;--tint:115 230 214;--dim:#b7c5da;--gap:14px;
+  padding:clamp(12px,2.2vw,23px);
+  border:1px solid #d3faff3b;border-radius:21px;
+  background:
+    radial-gradient(ellipse at 92% -32%,rgb(var(--tint)/.28),transparent 51%),
+    radial-gradient(ellipse at -10% 120%,#6857bd45,transparent 61%),
+    linear-gradient(145deg,#19263bd1,#0a1020df 65%);
+  box-shadow:inset 0 1px #fff2,0 12px 24px #03071738;
+  color:#f3f8ff;font-size:14px
+}
+.rs57.rs-blue{--mint:#b2ccff;--tint:148 180 255}
+.rs57.rs-compact{--gap:8px}
+.rs57 :is(.rs-top,.rs-row,.rs-options-panel,.rs-meta){display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rs57 .rs-top b{display:flex;align-items:center;gap:9px;font-size:16px;letter-spacing:-.025em}
+.rs57 .rs-top svg{color:var(--mint);width:21px;height:21px}
+.rs57 .rs-top span,.rs57 small,.rs57 .rs-status,.rs57 .rs-count,.rs57 .rs-stats{font-size:12px;color:var(--dim)}
+.rs57 .rs-options{margin-left:auto;border-radius:30px;background-color:#cfe8ff12;padding-inline:15px}
+.rs57 .rs-options-panel{margin-top:var(--gap);justify-content:space-between;background:#10192a7d;padding:10px 13px;border-radius:13px}
+.rs57 label{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.rs57 input[type=checkbox]{margin:0;accent-color:var(--mint);width:16px;height:16px}
+.rs57 .rs-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0209176e;padding:4px;border:var(--stroke);border-radius:14px;gap:3px;margin:var(--gap) 0}
+.rs57 .rs-tabs button{border-color:transparent;background:none;padding:7px 2px;color:var(--dim)}
+.rs57 .rs-tabs button[aria-pressed=true]{background:rgb(var(--tint)/.16);color:var(--mint);border-color:rgb(var(--tint)/.19);box-shadow:inset 0 1px #fff2,0 2px 4px #06081250;font-weight:600}
+.rs57 .rs-view{animation:rs-enter .22s var(--ease)}
+@keyframes rs-enter{from{opacity:.6;transform:translateY(3px)}}
+.rs57 .rs-row{justify-content:space-between}
+.rs57 .rs-row b{font-size:16px}
+.rs57 code{color:var(--mint);font:12.5px var(--mono)}
+.rs57 .rs-row b code{margin-left:6px}
+.rs57 .rs-state{padding:3px 9px;border-radius:20px;background:rgb(var(--tint)/.12);color:var(--mint);font-size:12px;font-weight:540}
+.rs57 .rs-count,.rs57 .rs-right button{margin-left:auto}
+.rs57 .rs-files{display:grid;gap:7px;margin:var(--gap) 0}
+.rs57 .rs-files>:is(button,details){border:var(--stroke);border-radius:13px;background:#c6dfff08;display:grid;grid-template-columns:auto minmax(156px,1fr) minmax(0,1.15fr) 59px;gap:13px;align-items:center;text-align:left;padding:calc(var(--gap) * .75) 14px;font-size:13px}
+.rs57 .rs-files details{display:block;padding:0}
+.rs57 .rs-files summary{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:9px;padding:calc(var(--gap) * .75) 12px;list-style:none;cursor:pointer}
+.rs57 .rs-files summary::-webkit-details-marker{display:none}
+.rs57 .rs-files summary:before{content:"";width:6px;height:6px;transform:rotate(45deg);border-top:1px solid currentColor;border-right:1px solid currentColor}
+.rs57 .rs-files details[open]{background:#070e1e99}
+.rs57 .rs-files details[open] summary:before{transform:rotate(135deg)}
+.rs57 .rs-patch{display:block;padding:0 12px 12px;font-size:12px;line-height:1.6;color:#8ef3cc}
+.rs57 .rs-patch span{display:block;color:#ffabbd}
+.rs57 .rs-files>button:hover{background-color:#c6dfff14}
+.rs57 .rs-files>button[aria-pressed=true]{background-color:rgb(var(--tint)/.09);border-color:rgb(var(--tint)/.54);box-shadow:inset 0 1px #efffff12}
+.rs57 .rs-files .icon{width:19px;height:19px;color:var(--dim)}
+.rs57 .rs-files [aria-pressed=true] .icon{color:var(--mint)}
+.rs57 small{display:block;margin-top:2px}
+.rs57 .rs-bar{height:6px;background:#97b8cb1c;border-radius:8px}
+.rs57 .rs-bar i{display:block;height:100%;background:linear-gradient(90deg,#819ffe,var(--mint));border-radius:inherit}
+.rs57 .rs-number,.rs57 .rs-diff{font-variant-numeric:tabular-nums;text-align:right}
+.rs57 .rs-diff,.rs57 .rs-status[data-tone=good]{color:#8ef3cc}
+.rs57 .rs-diff span,.rs57 .rs-status[data-tone=bad]{color:#ffabbd}
+.rs57 .rs-confirm{padding-top:var(--gap);border-top:var(--stroke);justify-content:start}
+.rs57 .rs-confirm>div{margin-right:auto}
+.rs57 .rs-confirm small{margin:0}
+.rs57 button.primary{background:var(--mint);color:#081829;font-weight:600;border-color:transparent}
+.rs57 button.primary:hover{background:#e4fbff;color:#081829}
+.rs57 .rs-status{margin-top:var(--gap);font-size:13px}
+.rs57 textarea,.rs57 input.rs-title,.rs57 pre{display:block;resize:vertical;background:#070e1e99;width:100%;border-radius:11px;padding:11px 14px;margin:var(--gap) 0;min-height:0}
+.rs57 textarea,.rs57 pre{font:13px/1.6 var(--mono);white-space:pre-wrap}
+.rs57 textarea.rs-notes{height:208px}
+.rs57 textarea.rs-body{height:123px}
+.rs57 pre{white-space:pre-wrap;max-height:188px;overflow:auto}
+.rs57.rs-large :is(textarea,pre){font-size:16px}
+.rs57 .rs-meta{color:var(--dim);margin:7px 0 var(--gap)}
+.rs57.rs-hide-bars .rs-files button{grid-template-columns:auto 1fr auto}
+.rs57.rs-hide-bars .rs-bar{display:none}
+@container(max-width:470px){
+  .rs57 .rs-top span,.rs57 .rs-bar{display:none}
+  .rs57 .rs-files button{grid-template-columns:auto minmax(0,1fr) auto;gap:9px;padding-inline:9px}
+  .rs57 .rs-confirm>div{flex:0 0 100%;display:flex;align-items:center;gap:9px}
+  .rs57 .rs-confirm>*{flex:1 0 auto}
+  .rs57 .rs-count{flex-basis:100%}
+  .rs57 .rs-tabs button{font-size:12px}
+}
+@container(max-width:330px){
+  .rs57 .rs-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rs57 .rs-top b{font-size:14px;gap:5px}
+  .rs57 .rs-options{padding-inline:10px}
+  .rs57 .rs-files button .icon{display:none}
+  .rs57 .rs-files button,.rs57.rs-hide-bars .rs-files button{grid-template-columns:minmax(0,1fr) auto;gap:6px;font-size:12px}
+  .rs57 .rs-row{gap:7px}
+  .rs57 .rs-row button{flex:1 0 auto}
+  .rs57 .rs-files summary{grid-template-columns:12px minmax(0,1fr);gap:3px 5px;padding-inline:9px}
+  .rs57 .rs-diff{grid-column:2;text-align:left}
+}
