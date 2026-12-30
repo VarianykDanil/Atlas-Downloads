@@ -2,21 +2,22 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Developer tools](https://varianykdanil.github.io/Atlas-Downloads/#tools) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.10/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.10) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.10/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.11/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.11) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.11/Atlas.zip.sha256)
 
-**Developer preview 2.0 RC 10** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 11** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
-Review branches in Review Studio and resolve conflicts in Merge Studio. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
+Inspect GitHub pull requests in Pull Request Studio, review local branches in Review Studio and resolve conflicts in Merge Studio. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
 ![Atlas Home with a customizable set of developer tools](Home.png)
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes ten screenshots and 56 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes eleven screenshots and 57 interactive examples. Start with one of these projects.
 
-- [Review Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=54.0#demo-54) lets you check a shipping rule, add a line note and review three files in Harbor Cart.
-- [Merge Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=54.0#demo-53) lets you combine changes from two branches of Aurora Mail and preview the result.
-- [Git Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=54.0#demo-52) lets you trace a change across a merge in Firefly, compare revisions and stage a single hunk.
+- [Pull Request Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=55.0#demo-55) lets you investigate a failing check in Beacon Maps and rehearse a review.
+- [Review Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=55.0#demo-54) lets you check a shipping rule, add a line note and review three files in Harbor Cart.
+- [Merge Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=55.0#demo-53) lets you combine changes from two branches of Aurora Mail and preview the result.
+- [Git Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=55.0#demo-52) lets you trace a change across a merge in Firefly, compare revisions and stage a single hunk.
 - [Universal Debugger](https://varianykdanil.github.io/Atlas-Downloads/#demo-51) lets you step through a simulated C checkout, change breakpoints and test the discount at its exact threshold.
 - [Visual App Builder](https://varianykdanil.github.io/Atlas-Downloads/#demo-50) lets you restyle the Orbit habit tracker, inspect code changes and try the controls in Play.
 - [Atlas Intelligence 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-49) lets you plan a change across two files, review the edits and undo them.
@@ -48,8 +49,16 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-c1b1fc0d59082ccc41754e8ad1ad492202486b384d41d9a4f6f6029183f5968d  Atlas.zip
+9b9a9c5587cfd8adc42197a9734eaef728b48dd928a145bb94f2bdfd0f828c54  Atlas.zip
 ```
+
+## Pull Request Studio
+
+Choose **Git → Pull Request Studio** (⌃⌥P). Try Beacon Maps offline. Open pull request **#128**, compare the route change with the tests and read the comment about keyboard focus. Inspect the failing accessibility check before you decide whether to request changes.
+
+For a real repository, sign in to GitHub.com using the GitHub CLI (`gh`). Connect to an `owner/repository`, select a pull request and inspect the files, checks and conversation. Adjust text size, density and glass appearance. Choose a comment, approval or request for changes. Check the account, destination, revision and message in the preview. Confirm only when you want to submit the review on GitHub.
+
+[See Pull Request Studio on Mac](PullStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=55.0#demo-55). The browser example works with sample data in this tab. Test what happens when another commit arrives before confirmation. Switching demos or resetting clears the example.
 
 ## Review Studio
 
@@ -57,7 +66,7 @@ Choose **Git → Review Studio** (⌃⌥V) from Home to open Harbor Cart. Compar
 
 In your own project, compare the two branch tips or start from their common ancestor to isolate the incoming changes. Switch between split and unified diffs. Follow a thread, reply and resolve or reopen it. Mark each file reviewed. Approval requires every file to be reviewed with no open blockers. You can also request changes. A change to your notes or reviewed files returns the decision to Draft. Atlas keeps your reviews locally for the exact revisions you compared. Export Markdown to share your findings. The verdict never posts to GitHub.
 
-[See Review Studio on Mac](ReviewStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=54.0#demo-54). The simulation uses sample changes in this tab. Switching demos or resetting the example clears your notes.
+[See Review Studio on Mac](ReviewStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=55.0#demo-54). The simulation uses sample changes in this tab. Switching demos or resetting the example clears your notes.
 
 ## Merge Studio
 
@@ -65,7 +74,7 @@ Choose **Git → Merge Studio** (⌃⌥M) from Home to open Aurora Mail in a tem
 
 In your own project, open a UTF-8 text file that Git marks as unmerged. Search the conflicts, adjust the panels and compare the two branches. Choose either side, combine both sides in either order or edit a block by hand. A diff3 conflict also includes the common base. Apply choices in batches or undo and redo individual decisions before saving.
 
-[See Merge Studio on Mac](MergeStudio.png) · [Try the simulation in your browser](https://varianykdanil.github.io/Atlas-Downloads/?v=54.0#demo-53). The simulation works with one example file in memory. It never reads your files or runs Git.
+[See Merge Studio on Mac](MergeStudio.png) · [Try the simulation in your browser](https://varianykdanil.github.io/Atlas-Downloads/?v=55.0#demo-53). The simulation works with one example file in memory. It never reads your files or runs Git.
 
 ## Git Studio
 
@@ -73,7 +82,7 @@ Choose **Git → Git Studio** (⌃⌥G) from Home to open the temporary Firefly 
 
 The working copy of `fare.py` increases the airport fare from £12 to £14 and the night surcharge from £3 to £4. Stage only the airport change, check the staged patch, then unstage it. Both edits stay in the file. You can also create a local branch at a selected commit without switching branches.
 
-[See Git Studio on Mac](GitStudio.png) · [Simulate the review in your browser](https://varianykdanil.github.io/Atlas-Downloads/?v=54.0#demo-52). The simulation uses five example commits. It never reads your files or runs Git.
+[See Git Studio on Mac](GitStudio.png) · [Simulate the review in your browser](https://varianykdanil.github.io/Atlas-Downloads/?v=55.0#demo-52). The simulation uses five example commits. It never reads your files or runs Git.
 
 ## Universal Debugger
 
@@ -273,8 +282,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.10` accompanies the Mac preview `v2.0.0-rc.10`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.11` accompanies the Mac preview `v2.0.0-rc.11`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [Review Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=54.0#demo-54) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [Pull Request Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=55.0#demo-55) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
