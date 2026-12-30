@@ -1,0 +1,303 @@
+{
+  "name" : "Orbit",
+  "pages" : [
+    {
+      "id" : "8435A25E-30C3-49C0-81DA-644DABC7517A",
+      "items" : [
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "◉",
+          "id" : "9E4C683A-3B3B-4A1A-91BA-1953835BA9D3",
+          "kind" : "Badge",
+          "radius" : -1,
+          "size" : 12,
+          "surface" : false,
+          "text" : "ORBIT",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "78DD3FAD-E7CC-4BBB-8713-FC8EBFCD4BCA",
+          "kind" : "Heading",
+          "radius" : -1,
+          "size" : 32,
+          "surface" : false,
+          "text" : "Today’s orbit",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "Small steps add up.",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "D4E635A7-D7B1-4488-B0C7-E627D8CEF33D",
+          "kind" : "Progress",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "target" : "F13CF971-27CB-4682-9FF0-DA467ADBDF0A",
+          "text" : "Daily progress",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+            "Morning stretch",
+            "Read 20 pages",
+            "Walk outside"
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "F13CF971-27CB-4682-9FF0-DA467ADBDF0A",
+          "kind" : "Checklist",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "text" : "Daily habits",
+          "value" : 1,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "What would you like to do?",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "4257286C-7BB0-4B4F-A352-6CD8E58A4AA8",
+          "kind" : "Input",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : false,
+          "text" : "New habit",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "Add to checklist",
+          "align" : "Center",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "＋",
+          "id" : "EF9F46F0-A7EF-4927-9ADE-4476C117286B",
+          "input" : "4257286C-7BB0-4B4F-A352-6CD8E58A4AA8",
+          "kind" : "Button",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : false,
+          "target" : "F13CF971-27CB-4682-9FF0-DA467ADBDF0A",
+          "text" : "Add habit",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "Go to page",
+          "align" : "Center",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "7E4CD646-DCA1-4D4E-8B96-64FBFBEA19BF",
+          "kind" : "Button",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : false,
+          "target" : "3E8E83BA-B0AC-4D0B-9C40-692C21378588",
+          "text" : "Check-in  →",
+          "value" : 0,
+          "width" : 12
+        }
+      ],
+      "name" : "Today"
+    },
+    {
+      "id" : "3E8E83BA-B0AC-4D0B-9C40-692C21378588",
+      "items" : [
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "74410361-37C6-4DA8-9760-47C673A80F6F",
+          "kind" : "Heading",
+          "radius" : -1,
+          "size" : 32,
+          "surface" : false,
+          "text" : "Check-in",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "4EAE7C67-80D9-4776-B2B7-825CE1E2C0DA",
+          "kind" : "Text",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : false,
+          "text" : "How are you feeling today?",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "F5BD6C59-8D22-4715-BE76-641A6433C5E1",
+          "kind" : "Slider",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "text" : "Energy",
+          "value" : 74,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "42B0572F-438F-46E3-946E-B26CB48C8396",
+          "kind" : "Progress",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "target" : "F5BD6C59-8D22-4715-BE76-641A6433C5E1",
+          "text" : "Energy level",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "1A6B52ED-7771-4AFA-A6DB-FDC7C872F683",
+          "kind" : "Counter",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "text" : "Glasses of water",
+          "value" : 3,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "BEAAA5F3-D846-4765-AFC6-69829B469AA0",
+          "kind" : "Switch",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "text" : "Rest day",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "Go to page",
+          "align" : "Center",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "BF80D576-88CF-40F0-A831-E96A602830F3",
+          "kind" : "Button",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : false,
+          "target" : "8435A25E-30C3-49C0-81DA-644DABC7517A",
+          "text" : "Back to today",
+          "value" : 0,
+          "width" : 12
+        }
+      ],
+      "name" : "Check-in"
+    }
+  ],
+  "theme" : {
+    "accent" : "#74EBD2",
+    "background" : "#0E1426",
+    "font" : "Rounded",
+    "gap" : 12,
+    "glass" : true,
+    "light" : false,
+    "maxWidth" : 640,
+    "padding" : 22,
+    "radius" : 20
+  },
+  "version" : 1
+}

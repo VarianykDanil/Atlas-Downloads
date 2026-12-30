@@ -2,18 +2,19 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Developer tools](https://varianykdanil.github.io/Atlas-Downloads/#tools) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.5/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.5) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.5/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.6/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.6) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.6/Atlas.zip.sha256)
 
-**Developer preview 2.0 RC 5** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 6** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
-Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
+Design an app in Visual App Builder, test it and export standalone HTML. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
 ![Atlas Home with a customizable set of developer tools](Home.png)
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 51 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 52 interactive examples. Start with one of these projects.
 
+- [Visual App Builder](https://varianykdanil.github.io/Atlas-Downloads/#demo-50) lets you restyle the Orbit habit tracker, inspect code changes and try the controls in Play.
 - [Atlas Intelligence 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-49) lets you plan a change across two files, review the edits and undo them.
 - [Workspace Canvas](https://varianykdanil.github.io/Atlas-Downloads/#demo-48) lets you arrange four panels, zoom into one and fit the whole project back on screen.
 - [Fix & Verify](https://varianykdanil.github.io/Atlas-Downloads/#demo-47) lets you fix a weekend opening hours bug, check the new schedule against three tests and undo your edit.
@@ -43,8 +44,16 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-7030077a2e6f9943f0fec661d1f0c33d754515ed9e3e9a385d113a2bea0431ba  Atlas.zip
+769453b453bc2a0b7993a22aa83b2a187cb8cb7b5e07f66581d0fdd04237db4c  Atlas.zip
 ```
+
+## Visual App Builder
+
+Open **Develop → Visual App Builder** (⌃⇧⌘V) and try Orbit. On the **Today** page, select **Today’s orbit** in **Design** and change the title in **Layer**. Set your colors in **Theme** and compare the generated code in **Source** and **Changes**.
+
+Choose **Play**, add a habit and tick it off. Watch the progress ring update. Leaving Play resets the trial. Choose **Save Design…** to keep an editable JSON file. Export HTML to run your app in a browser. An unchanged HTML export can reopen in Builder because it contains the design. Keep your JSON copy if you hand-edit the HTML.
+
+[Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-50) · [See Visual App Builder on Mac](Builder.png) · [Run the exported Orbit app](https://varianykdanil.github.io/Atlas-Downloads/Orbit.html) · [Get the editable design](https://varianykdanil.github.io/Atlas-Downloads/Orbit.atlasapp.json)
 
 ## Atlas Intelligence 2.0
 
@@ -224,8 +233,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.5` accompanies the Mac preview `v2.0.0-rc.5`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.6` accompanies the Mac preview `v2.0.0-rc.6`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [Atlas Intelligence 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-49) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [Visual App Builder](https://varianykdanil.github.io/Atlas-Downloads/#demo-50) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.

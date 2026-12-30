@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-CMkhScGdJ6sD9OxZ1UMPTKgE0Wq7T8JIHvvvc5pEdm8='">
+  <title>Orbit</title>
+  <style id="app-style">
+:root {
+  color-scheme: dark;
+  --accent: #74EBD2;
+  --on-accent: #080E1A;
+  --background: #0E1426;
+  --ground: var(--background);
+  --strength: 68%;
+  --ink: #FAFBFF;
+  --panel: #1E2940;
+  --opacity: 50%;
+  --corner: 20px;
+  --gap: 12px;
+  --padding: 22px;
+  --max-width: 640px;
+  --font: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font: 15px/1.35 var(--font);
+  color: var(--ink);
+  --quiet: color-mix(in srgb, var(--ink) 72%, var(--ground));
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --frost: color-mix(in srgb, var(--panel) var(--opacity), transparent);
+  --glow: color-mix(in srgb, var(--accent) 21%, transparent);
+  background: var(--ground);
+  overflow-wrap: anywhere;
+  accent-color: var(--accent);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 90% 60% at 99% -12%, var(--glow), transparent),
+    radial-gradient(ellipse 100% 80% at 6% 115%, #886cff24, transparent),
+    radial-gradient(ellipse 84% 75% at -30% -10%, #6388ff2b, transparent);
+}
+main {
+  width: min(100%, var(--max-width));
+  padding: var(--padding);
+  margin: 0 auto;
+}
+section {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap) min(var(--gap), 3%);
+}
+[data-item] {
+  min-width: 0;
+  grid-column: span var(--span);
+  font-size: var(--size);
+  color: var(--title, var(--ink));
+  container-type: inline-size;
+  --shade: color-mix(in srgb, var(--accent) 12%, transparent);
+  --legible: color-mix(in srgb, var(--accent) var(--strength), var(--ink));
+  font-variant-numeric: tabular-nums;
+}
+h1, p, small, strong, .rows span { white-space: pre-wrap; }
+@media (max-width: 540px) {
+  [data-item] { grid-column: span max(6, var(--span)); }
+}
+@media (max-width: 354px) {
+  [data-item] { grid-column: 1 / -1; }
+}
+.surface {
+  padding: 14px min(17px, 4vw);
+  border-radius: var(--corner);
+  border: 1px solid var(--line);
+  background: linear-gradient(154deg, #ffffff0f, transparent 74%), var(--frost);
+  box-shadow: inset 0 1px 0 #ffffff0c, 0 6px 14px #0508100a;
+}
+h1, p, hr { margin: 0; font: inherit; }
+h1 { font-weight: 720; line-height: 1.09; letter-spacing: -.035em; }
+strong, b { font-weight: 660; }
+small {
+  display: block;
+  font-size: clamp(12px, .85em, 17px);
+  color: var(--quiet);
+  line-height: 1.38;
+  margin-top: .24em;
+}
+.symbol { display: inline-block; max-width: 100%; }
+svg.symbol { width: 1.1em; vertical-align: -.19em; margin-right: .35em; }
+hr { border: 0; border-top: 1px solid var(--title, var(--line)); margin: 4px 0; }
+.spacer > div { height: var(--size); }
+.tag {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  padding: .38em .78em;
+  gap: .5em;
+  color: var(--legible);
+  background: var(--shade);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: var(--corner);
+  font-size: 1em;
+  font-weight: 720;
+  letter-spacing: .085em;
+}
+.tag i { width: .58em; height: .58em; background: var(--accent); border-radius: 50%; }
+.stat strong { display: block; color: var(--legible); letter-spacing: -.03em; }
+.stat small { font-size: clamp(12px, .65em, 17px); margin: 0; }
+.progress.surface {
+  --orbit: color-mix(in srgb, var(--accent) 16%, transparent);
+  --center: calc(100% - 61px) 50%;
+  background:
+    radial-gradient(circle at 68% 23%, var(--accent) .8px, transparent 1.6px),
+    radial-gradient(circle at 61% 60%, var(--orbit) 1px, transparent 2px),
+    radial-gradient(circle at 88% 90%, var(--accent) .8px, transparent 1.6px),
+    radial-gradient(circle at var(--center), transparent 53px, var(--orbit) 54px, transparent 55px 76px,
+                    var(--orbit) 77px, transparent 78px 102px, var(--orbit) 103px, transparent 104px),
+    radial-gradient(ellipse 75% 165% at 100% -25%, color-mix(in srgb, var(--accent) 25%, transparent), transparent),
+    linear-gradient(115deg, var(--shade), transparent 90%), var(--frost);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.meter {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.meter > div { min-width: 0; }
+.meter output {
+  display: block;
+  font-size: clamp(12px, .88em, 20px);
+  color: var(--legible);
+  margin-top: .78em;
+  font-weight: 650;
+}
+.meter output:empty { display: none; }
+.dial {
+  position: relative;
+  flex: none;
+  width: min(88px, 38cqw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--legible);
+  font-size: clamp(10px, min(1.22em, 7cqw), 20px);
+  letter-spacing: -.045em;
+}
+.dial svg { position: absolute; width: 100%; height: 100%; transform: rotate(-90deg); }
+.dial circle { fill: none; stroke: var(--line); stroke-width: 7; }
+.dial circle + circle {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dasharray .25s ease-out;
+}
+.rows { margin-top: .45em; }
+.rows label {
+  display: flex;
+  align-items: center;
+  gap: .76em;
+  min-height: 38px;
+  padding-block: .4em;
+  cursor: pointer;
+}
+.rows label + label { border-top: 1px solid var(--line); }
+.rows label:last-child { padding-bottom: 0; min-height: 32px; }
+.rows span { flex: 1; min-width: 0; }
+.rows input:checked + span { text-decoration: line-through; color: var(--quiet); }
+button, input, textarea {
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  max-width: 100%;
+}
+button, input[type=text], textarea {
+  border-radius: var(--corner);
+  width: 100%;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  padding: .66em .95em;
+  min-height: 42px;
+  text-align: inherit;
+  background: var(--frost);
+}
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+button { font-weight: 650; transition: filter .14s, transform .14s; }
+button:not(:disabled):hover { filter: brightness(1.08); }
+button:not(:disabled):active { transform: scale(.975); }
+button:disabled { opacity: .64; cursor: default; }
+.button { display: flex; align-items: end; }
+.button button {
+  background: linear-gradient(168deg, #ffffff18, transparent 60%), var(--accent);
+  border: 1px solid #ffffff20;
+  color: var(--on-accent);
+  box-shadow: 0 5px 20px var(--shade);
+}
+.button [data-action=navigate], .button [data-action=reset] {
+  background: var(--shade);
+  color: var(--legible);
+  border-color: transparent;
+  box-shadow: none;
+}
+input[type=text], textarea {
+  margin-top: .42em;
+  cursor: text;
+  background: color-mix(in srgb, var(--frost) 80%, var(--line));
+}
+textarea { display: block; resize: vertical; }
+::placeholder { color: var(--quiet); opacity: .89; }
+input[type=checkbox] {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: 21px;
+  width: 21px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 42%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  transition: background .18s;
+}
+input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
+.rows input:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: solid var(--on-accent);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.toggle label, .counter, .stepper, .slider label {
+  display: flex;
+  justify-content: space-between;
+  gap: .55em;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.toggle label { cursor: pointer; }
+.toggle input {
+  display: flex;
+  width: 44px;
+  height: 26px;
+  padding: 3px;
+  background: var(--line);
+  border: 0;
+  border-radius: 26px;
+}
+.toggle input::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 1px 4px #0002;
+  transition: transform .16s;
+}
+.toggle input:checked::after { transform: translateX(18px); background: var(--on-accent); }
+.stepper button { width: 34px; min-height: 34px; padding: 0; color: var(--legible); background: var(--shade); }
+.stepper output { min-width: 2.2em; text-align: center; font-weight: 650; }
+.slider input { width: 100%; }
+.slider output { color: var(--legible); font-weight: 650; }
+#notice {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  padding: .6em 1em;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 8px 45px #0003;
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+}
+#notice:empty { display: none; }
+@container (max-width: 198px) {
+  .meter { flex-wrap: wrap; }
+  .dial { width: min(80px, 100%); font-size: min(11cqw, 15px); }
+  .rows label { flex-wrap: wrap; }
+  button, input[type=text], textarea { padding-inline: .2em; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-transparency: reduce) {
+  body { --frost: var(--panel); }
+  body::before { display: none; }
+}
+  </style>
+</head>
+<body>
+  <main>
+    <section data-page="8435A25E-30C3-49C0-81DA-644DABC7517A" aria-label="Today">
+      <div data-item="9E4C683A-3B3B-4A1A-91BA-1953835BA9D3" class="badge"
+           style="--span:12; --size:12px; text-align:left;">
+        <span class="tag"><span aria-hidden="true" class="symbol">◉</span> ORBIT</span>
+      </div>
+      <div data-item="78DD3FAD-E7CC-4BBB-8713-FC8EBFCD4BCA" class="heading"
+           style="--span:12; --size:32px; text-align:left;">
+        <h1>Today’s orbit</h1>
+      </div>
+      <div data-item="D4E635A7-D7B1-4488-B0C7-E627D8CEF33D" class="progress surface" data-target="F13CF971-27CB-4682-9FF0-DA467ADBDF0A" data-value="0"
+           style="--span:12; --size:15px; text-align:left;">
+        <div class="meter">
+          <div><strong>Daily progress</strong><small>Small steps add up.</small><output></output></div>
+          <div class="dial" role="progressbar" aria-label="Daily progress">
+            <svg viewBox="0 0 90 90" aria-hidden="true">
+              <circle cx="45" cy="45" r="39"></circle>
+              <circle cx="45" cy="45" r="39" pathLength="100"></circle>
+            </svg>
+            <b></b>
+          </div>
+        </div>
+      </div>
+      <div data-item="F13CF971-27CB-4682-9FF0-DA467ADBDF0A" class="checklist surface"
+           style="--span:12; --size:15px; text-align:left;">
+        <strong>Daily habits</strong>
+        <div class="rows">
+          <label><input type="checkbox" checked><span>Morning stretch</span></label>
+          <label><input type="checkbox"><span>Read 20 pages</span></label>
+          <label><input type="checkbox"><span>Walk outside</span></label>
+        </div>
+      </div>
+      <div data-item="4257286C-7BB0-4B4F-A352-6CD8E58A4AA8" class="input"
+           style="--span:12; --size:15px; text-align:left;">
+        <label><strong>New habit</strong><input type="text" maxlength="512" aria-label="New habit" placeholder="What would you like to do?"></label>
+      </div>
+      <div data-item="EF9F46F0-A7EF-4927-9ADE-4476C117286B" class="button"
+           style="--span:12; --size:15px; text-align:center;">
+        <button type="button" data-action="add" data-target="F13CF971-27CB-4682-9FF0-DA467ADBDF0A" data-input="4257286C-7BB0-4B4F-A352-6CD8E58A4AA8" data-note=""><span aria-hidden="true" class="symbol">＋</span> Add habit</button>
+      </div>
+      <div data-item="7E4CD646-DCA1-4D4E-8B96-64FBFBEA19BF" class="button"
+           style="--span:12; --size:15px; text-align:center;">
+        <button type="button" data-action="navigate" data-target="3E8E83BA-B0AC-4D0B-9C40-692C21378588" data-input="" data-note="">Check-in  →</button>
+      </div>
+    </section>
+    <section data-page="3E8E83BA-B0AC-4D0B-9C40-692C21378588" aria-label="Check-in" hidden>
+      <div data-item="74410361-37C6-4DA8-9760-47C673A80F6F" class="heading"
+           style="--span:12; --size:32px; text-align:left;">
+        <h1>Check-in</h1>
+      </div>
+      <div data-item="4EAE7C67-80D9-4776-B2B7-825CE1E2C0DA" class="text"
+           style="--span:12; --size:15px; text-align:left;">
+        <p>How are you feeling today?</p>
+      </div>
+      <div data-item="F5BD6C59-8D22-4715-BE76-641A6433C5E1" class="slider surface"
+           style="--span:12; --size:15px; text-align:left;">
+        <label><strong>Energy</strong><output>74</output>
+          <input type="range" min="0" max="100" value="74" aria-label="Energy">
+        </label>
+      </div>
+      <div data-item="42B0572F-438F-46E3-946E-B26CB48C8396" class="progress surface" data-target="F5BD6C59-8D22-4715-BE76-641A6433C5E1" data-value="0"
+           style="--span:12; --size:15px; text-align:left;">
+        <div class="meter">
+          <div><strong>Energy level</strong><output></output></div>
+          <div class="dial" role="progressbar" aria-label="Energy level">
+            <svg viewBox="0 0 90 90" aria-hidden="true">
+              <circle cx="45" cy="45" r="39"></circle>
+              <circle cx="45" cy="45" r="39" pathLength="100"></circle>
+            </svg>
+            <b></b>
+          </div>
+        </div>
+      </div>
+      <div data-item="1A6B52ED-7771-4AFA-A6DB-FDC7C872F683" class="counter surface"
+           style="--span:12; --size:15px; text-align:left;">
+        <div><strong>Glasses of water</strong></div>
+        <div class="stepper">
+          <button type="button" aria-label="Decrease Glasses of water" data-step="-1">−</button>
+          <output>3</output>
+          <button type="button" aria-label="Increase Glasses of water" data-step="1">+</button>
+        </div>
+      </div>
+      <div data-item="BEAAA5F3-D846-4765-AFC6-69829B469AA0" class="toggle surface"
+           style="--span:12; --size:15px; text-align:left;">
+        <label><span><strong>Rest day</strong></span><input type="checkbox" role="switch"></label>
+      </div>
+      <div data-item="BF80D576-88CF-40F0-A831-E96A602830F3" class="button"
+           style="--span:12; --size:15px; text-align:center;">
+        <button type="button" data-action="navigate" data-target="8435A25E-30C3-49C0-81DA-644DABC7517A" data-input="" data-note=""><svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg>Back to today</button>
+      </div>
+    </section>
+  </main>
+  <div id="notice" role="status"></div>
+  <script>(() => {
+  'use strict'
+  const main = document.querySelector('main')
+  const initial = main.cloneNode(true)
+  const notice = document.getElementById('notice')
+  let timeout
+  const find = (page, id) => id ? page.querySelector('[data-item="' + id + '"]') : null
+  const active = () => main.querySelector('section:not([hidden])')
+  const clamp = n => Math.min(100, Math.max(0, n))
+
+  function announce(text) {
+    clearTimeout(timeout)
+    notice.textContent = text
+    timeout = setTimeout(() => { notice.textContent = '' }, 2500)
+  }
+
+  function refresh(page) {
+    for (const slider of page.querySelectorAll('.slider')) {
+      slider.querySelector('output').value = slider.querySelector('input').value
+    }
+    for (const item of page.querySelectorAll('.progress')) {
+      const source = find(page, item.dataset.target)
+      let value = Number(item.dataset.value)
+      let detail = ''
+      if (source?.matches('.checklist')) {
+        const done = source.querySelectorAll('input:checked').length
+        const total = source.querySelectorAll('input').length
+        value = total ? Math.round(100 * done / total) : 0
+        detail = done + ' of ' + total + ' complete'
+      }
+      if (source?.matches('.counter, .slider')) value = Number(source.querySelector('output').value)
+      const dial = item.querySelector('.dial')
+      dial.setAttribute('aria-valuenow', value)
+      dial.querySelector('b').textContent = value + '%'
+      dial.querySelector('circle + circle').style.strokeDasharray = value + ' 100'
+      dial.querySelector('circle + circle').style.opacity = value ? 1 : 0
+      item.querySelector('output').value = detail
+    }
+  }
+
+  window.atlasPage = id => {
+    const pages = [...main.querySelectorAll('section')]
+    const next = pages.find(page => page.dataset.page === id) ?? pages[0]
+    if (!next) return
+    if (active() !== next) window.scrollTo(0, 0)
+    for (const page of pages) page.hidden = page !== next
+    refresh(next)
+  }
+
+  function add(page, button, list) {
+    const field = find(page, button.dataset.input)?.querySelector('input, textarea')
+    if (!list?.matches('.checklist') || !field) return announce('Connect a checklist and input')
+    const text = field.value.trim()
+    field.focus()
+    if (!text) return announce('Enter a new item')
+    if (list.querySelectorAll('input').length >= 500) return announce('This list is full')
+    const row = document.createElement('label')
+    const box = document.createElement('input')
+    box.type = 'checkbox'
+    const caption = document.createElement('span')
+    caption.textContent = text
+    row.append(box, caption)
+    list.querySelector('.rows').append(row)
+    field.value = ''
+  }
+
+  main.addEventListener('input', () => refresh(active()))
+  main.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || !event.target.matches('input[type=text]')) return
+    const id = event.target.closest('[data-item]').dataset.item
+    const button = active().querySelector('button[data-action=add][data-input="' + id + '"]')
+    if (button && !button.closest('[hidden]')) { event.preventDefault(); button.click() }
+  })
+  main.addEventListener('click', event => {
+    const button = event.target.closest('button')
+    if (!button) return
+    const page = active()
+    const { action, target, step, note } = button.dataset
+    const source = step ? button.closest('.counter') : find(page, target)
+    if (step || action === 'increment' || action === 'decrement') {
+      if (!source?.matches('.counter')) return announce('Connect a counter')
+      const output = source.querySelector('output')
+      const offset = step ? Number(step) : action === 'increment' ? 1 : -1
+      output.value = clamp(Number(output.value) + offset)
+    }
+    if (action === 'toggle') {
+      const box = source?.querySelector('input[role=switch]')
+      if (!box) return announce('Connect a switch')
+      box.checked = !box.checked
+    }
+    if (action === 'add') add(page, button, source)
+    if (action === 'notify') announce(note || button.textContent)
+    if (action === 'reset') {
+      main.replaceChildren(...initial.cloneNode(true).children)
+      notice.textContent = ''
+      return window.atlasPage(page.dataset.page)
+    }
+    if (action === 'navigate') {
+      if (!target) return announce('Choose a destination')
+      window.atlasPage(target)
+      const next = active()
+      next.tabIndex = -1
+      next.focus({ preventScroll: true })
+      return
+    }
+    refresh(page)
+  })
+  window.atlasPage()
+})()</script>
+<script type="application/json" id="atlas-design">
+{
+  "name" : "Orbit",
+  "pages" : [
+    {
+      "id" : "8435A25E-30C3-49C0-81DA-644DABC7517A",
+      "items" : [
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "◉",
+          "id" : "9E4C683A-3B3B-4A1A-91BA-1953835BA9D3",
+          "kind" : "Badge",
+          "radius" : -1,
+          "size" : 12,
+          "surface" : false,
+          "text" : "ORBIT",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "78DD3FAD-E7CC-4BBB-8713-FC8EBFCD4BCA",
+          "kind" : "Heading",
+          "radius" : -1,
+          "size" : 32,
+          "surface" : false,
+          "text" : "Today’s orbit",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "Small steps add up.",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "D4E635A7-D7B1-4488-B0C7-E627D8CEF33D",
+          "kind" : "Progress",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "target" : "F13CF971-27CB-4682-9FF0-DA467ADBDF0A",
+          "text" : "Daily progress",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+            "Morning stretch",
+            "Read 20 pages",
+            "Walk outside"
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "F13CF971-27CB-4682-9FF0-DA467ADBDF0A",
+          "kind" : "Checklist",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "text" : "Daily habits",
+          "value" : 1,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "What would you like to do?",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "4257286C-7BB0-4B4F-A352-6CD8E58A4AA8",
+          "kind" : "Input",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : false,
+          "text" : "New habit",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "Add to checklist",
+          "align" : "Center",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "＋",
+          "id" : "EF9F46F0-A7EF-4927-9ADE-4476C117286B",
+          "input" : "4257286C-7BB0-4B4F-A352-6CD8E58A4AA8",
+          "kind" : "Button",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : false,
+          "target" : "F13CF971-27CB-4682-9FF0-DA467ADBDF0A",
+          "text" : "Add habit",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "Go to page",
+          "align" : "Center",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "7E4CD646-DCA1-4D4E-8B96-64FBFBEA19BF",
+          "kind" : "Button",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : false,
+          "target" : "3E8E83BA-B0AC-4D0B-9C40-692C21378588",
+          "text" : "Check-in  →",
+          "value" : 0,
+          "width" : 12
+        }
+      ],
+      "name" : "Today"
+    },
+    {
+      "id" : "3E8E83BA-B0AC-4D0B-9C40-692C21378588",
+      "items" : [
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "74410361-37C6-4DA8-9760-47C673A80F6F",
+          "kind" : "Heading",
+          "radius" : -1,
+          "size" : 32,
+          "surface" : false,
+          "text" : "Check-in",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "4EAE7C67-80D9-4776-B2B7-825CE1E2C0DA",
+          "kind" : "Text",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : false,
+          "text" : "How are you feeling today?",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "F5BD6C59-8D22-4715-BE76-641A6433C5E1",
+          "kind" : "Slider",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "text" : "Energy",
+          "value" : 74,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "42B0572F-438F-46E3-946E-B26CB48C8396",
+          "kind" : "Progress",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "target" : "F5BD6C59-8D22-4715-BE76-641A6433C5E1",
+          "text" : "Energy level",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "1A6B52ED-7771-4AFA-A6DB-FDC7C872F683",
+          "kind" : "Counter",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "text" : "Glasses of water",
+          "value" : 3,
+          "width" : 12
+        },
+        {
+          "action" : "None",
+          "align" : "Left",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "BEAAA5F3-D846-4765-AFC6-69829B469AA0",
+          "kind" : "Switch",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : true,
+          "text" : "Rest day",
+          "value" : 0,
+          "width" : 12
+        },
+        {
+          "action" : "Go to page",
+          "align" : "Center",
+          "color" : "",
+          "detail" : "",
+          "entries" : [
+
+          ],
+          "hidden" : false,
+          "icon" : "",
+          "id" : "BF80D576-88CF-40F0-A831-E96A602830F3",
+          "kind" : "Button",
+          "radius" : -1,
+          "size" : 15,
+          "surface" : false,
+          "target" : "8435A25E-30C3-49C0-81DA-644DABC7517A",
+          "text" : "Back to today",
+          "value" : 0,
+          "width" : 12
+        }
+      ],
+      "name" : "Check-in"
+    }
+  ],
+  "theme" : {
+    "accent" : "#74EBD2",
+    "background" : "#0E1426",
+    "font" : "Rounded",
+    "gap" : 12,
+    "glass" : true,
+    "light" : false,
+    "maxWidth" : 640,
+    "padding" : 22,
+    "radius" : 20
+  },
+  "version" : 1
+}
+
+</script>
+</body>
+</html>
