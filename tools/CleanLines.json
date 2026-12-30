@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "atlas.clean-lines",
+  "name": "Clean Lines",
+  "version": "1.0.0",
+  "summary": "Find trailing whitespace, mixed line endings and missing final newlines. Preview the cleanup and preserve Markdown hard breaks.",
+  "capabilities": [
+    "document",
+    "diagnostics",
+    "proposeEdit"
+  ],
+  "commands": [
+    {
+      "id": "audit",
+      "name": "Check whitespace"
+    },
+    {
+      "id": "clean",
+      "name": "Preview cleanup"
+    }
+  ],
+  "settings": [
+    {
+      "id": "endings",
+      "name": "Line endings",
+      "choices": [
+        "Keep",
+        "LF",
+        "CRLF"
+      ],
+      "initial": "Keep"
+    },
+    {
+      "id": "final",
+      "name": "Final newline",
+      "choices": [
+        "Add if missing",
+        "Keep"
+      ],
+      "initial": "Add if missing"
+    },
+    {
+      "id": "markdown",
+      "name": "Markdown hard breaks",
+      "choices": [
+        "Preserve",
+        "Trim"
+      ],
+      "initial": "Preserve"
+    },
+    {
+      "id": "severity",
+      "name": "Report as",
+      "choices": [
+        "Warning",
+        "Info",
+        "Error"
+      ],
+      "initial": "Warning"
+    }
+  ],
+  "script": "const {name, text} = atlas.document();\nconst audit = atlas.command === \"audit\";\nconst settings = atlas.settings;\nconst markdown = /\\.(md|markdown|mdx)$/i.test(name) && settings.markdown === \"Preserve\";\nconst endings = text.match(/\\r\\n?|\\n/g) || [];\nconst first = endings[0] || \"\\n\";\nconst newline = {LF: \"\\n\", CRLF: \"\\r\\n\"}[settings.endings];\nconst lines = text.split(/\\r\\n?|\\n/);\nlet count = 0;\nlet proposed = \"\";\nfor (let i = 0; i < lines.length; i++) {\n  const issues = [];\n  const original = lines[i];\n  const trimmed = original.trimEnd();\n  // Preserve non-ASCII spacing and meaningful trailing spaces in Markdown.\n  const keep = markdown && trimmed.length && original.endsWith(\"  \");\n  let line = original;\n  if (/[ \\t]$/.test(original)) {\n    let n = original.length;\n    while (n && (original[n - 1] === \" \" || original[n - 1] === \"\\t\")) n--;\n    line = original.slice(0, n) + (keep ? \"  \" : \"\");\n    if (line !== original) issues.push(\"trailing whitespace\");\n  }\n  let ending = endings[i] || \"\";\n  if (ending && newline && ending !== newline) {\n    ending = newline;\n    issues.push(\"convert to \" + settings.endings);\n  } else if (audit && ending && !newline && ending !== first) {\n    issues.push(\"inconsistent line ending\");\n  }\n  if (!ending && line && settings.final === \"Add if missing\") {\n    ending = newline || first;\n    issues.push(\"missing final newline\");\n  }\n  if (issues.length) {\n    count++;\n    if (audit && count <= 200) atlas.diagnostic(i + 1, issues.join(\" · \"), settings.severity.toLowerCase());\n  }\n  proposed += line + ending;\n}\nif (audit) {\n  if (count > 200) atlas.log(\"Showing the first 200 affected lines.\");\n  if (!newline && new Set(endings).size > 1) atlas.log(\"Choose LF or CRLF to normalize mixed endings.\");\n  atlas.finish(count ? \"Whitespace issues on \" + count + (count === 1 ? \" line.\" : \" lines.\") : \"Whitespace checks passed.\");\n} else if (proposed === text || !proposed.trim()) {\n  atlas.finish(\"No cleanup proposed.\");\n} else {\n  atlas.proposeEdit(proposed);\n  atlas.finish(\"Review whitespace changes on \" + count + (count === 1 ? \" line.\" : \" lines.\") + \" Check multiline string literals.\");\n}"
+}

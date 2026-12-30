@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "atlas.name-craft",
+  "name": "Name Craft",
+  "version": "1.0.0",
+  "summary": "Turn a selected identifier or phrase into six naming styles. Split acronyms and numbers, then copy the version you need.",
+  "capabilities": [
+    "selection"
+  ],
+  "commands": [
+    {
+      "id": "convert",
+      "name": "Convert name"
+    },
+    {
+      "id": "compare",
+      "name": "Compare six styles"
+    }
+  ],
+  "settings": [
+    {
+      "id": "format",
+      "name": "Naming style",
+      "choices": [
+        "camelCase",
+        "PascalCase",
+        "snake_case",
+        "SCREAMING_SNAKE",
+        "kebab-case",
+        "Title Case"
+      ],
+      "initial": "camelCase"
+    },
+    {
+      "id": "digits",
+      "name": "Numbers",
+      "choices": [
+        "Keep attached",
+        "Split"
+      ],
+      "initial": "Keep attached"
+    },
+    {
+      "id": "caps",
+      "name": "Acronyms",
+      "choices": [
+        "Normalize",
+        "Keep capitals"
+      ],
+      "initial": "Normalize"
+    }
+  ],
+  "script": "const selection = atlas.selection().trim();\nif (!selection || selection.length > 160 || /[\\r\\n]/.test(selection)) {\n  throw Error(\"Select one identifier or phrase up to 160 characters.\");\n}\nlet split = selection.normalize(\"NFC\")\n  .replace(/([\\p{Ll}\\p{N}])(\\p{Lu})/gu, \"$1 $2\")\n  .replace(/(\\p{Lu})(\\p{Lu}\\p{Ll})/gu, \"$1 $2\");\nif (atlas.settings.digits === \"Split\") {\n  split = split.replace(/(\\p{L})(\\p{N})/gu, \"$1 $2\").replace(/(\\p{N})(\\p{L})/gu, \"$1 $2\");\n}\nconst words = split.match(/[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*/gu) || [];\nif (!words.length) throw Error(\"Select letters or numbers to convert.\");\nconst lower = words.map(word => word.toLowerCase());\nconst title = words.map((word, i) => {\n  if (atlas.settings.caps === \"Keep capitals\" && /^\\p{Lu}{2,}$/u.test(word)) return word;\n  const [first, ...rest] = Array.from(lower[i]);\n  return first.toUpperCase() + rest.join(\"\");\n});\nconst forms = {\n  camelCase: lower[0] + title.slice(1).join(\"\"),\n  PascalCase: title.join(\"\"),\n  snake_case: lower.join(\"_\"),\n  SCREAMING_SNAKE: lower.join(\"_\").toUpperCase(),\n  \"kebab-case\": lower.join(\"-\"),\n  \"Title Case\": title.join(\" \")\n};\nif (atlas.command === \"compare\") {\n  for (const [style, value] of Object.entries(forms)) atlas.log(style + \"   \" + value);\n}\natlas.finish(forms[atlas.settings.format]);"
+}

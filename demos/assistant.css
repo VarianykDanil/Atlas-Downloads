@@ -1,0 +1,73 @@
+.ai2-lab{
+  --ice:#a8d5ff;--violet:#c4baff;--green:#95e6d4;
+  container-type:inline-size;border-radius:18px;overflow:hidden;
+  background:radial-gradient(ellipse at 8% 8%,#3876ce35,transparent 60%),
+    radial-gradient(ellipse at 93% 70%,#8b63ed1c,transparent 55%),#090e1dd9;
+  border:1px solid #c6d8ff3d;box-shadow:inset 0 1px #ffffff17
+}
+.ai2-top,.ai2-goal,.ai2-actions,.ai2-plan label,.ai2-roles button,.ai2-top strong,.ai2-files label,.ai2-change{
+  display:flex;align-items:center;gap:10px
+}
+.ai2-top,.ai2-actions{padding:13px 20px}
+.ai2-top{justify-content:space-between;background:#dceaff07;border-bottom:var(--stroke)}
+.ai2-top strong{letter-spacing:-.01em;font-size:15px;font-weight:550}
+.ai2-top svg{color:var(--violet);font-size:18px}
+.ai2-top span{font-size:12px;color:var(--green);font-weight:520}
+.ai2-goal{padding:17px 20px 13px;font-size:16px;font-weight:520;flex-wrap:wrap}
+.ai2-goal code{color:var(--ice);font-size:.95em}
+#ai2-name{color:var(--violet);font:14px var(--mono);padding:6px 10px;width:17ch;min-width:8ch;flex:1;max-width:27ch;border-color:#b6aaff70;background-color:#b6aaff0b}
+#ai2-name[aria-invalid=true]{border-color:#ffae91}
+#ai2-name:read-only{border-color:transparent}
+.ai2-roles{display:flex;gap:4px;background:#04081a61;border-radius:13px;margin:0 20px;padding:4px}
+.ai2-roles button{flex:1;justify-content:center;color:#c6d1e9;border-color:transparent;background:transparent;font-weight:530}
+.ai2-roles button[aria-pressed=true]{background:linear-gradient(125deg,#659eff45,#9f8af631);box-shadow:inset 0 1px #ffffff12;border-color:#dbe6ff38;color:white}
+.ai2-roles button:nth-child(1) svg{color:var(--ice)}
+.ai2-roles button:nth-child(2) svg{color:var(--violet)}
+.ai2-roles button:nth-child(3) svg{color:var(--green)}
+.ai2-body{padding:16px 20px;min-height:206px}
+.ai2-body>div{animation:fade-up .24s var(--ease)}
+.ai2-body p{color:#bfcee7;font-size:13px}
+.ai2-files{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;margin-top:13px}
+.ai2-files>div,.ai2-review{border:var(--stroke);border-radius:12px;background:#0308156e;padding:10px 12px}
+.ai2-files label,.ai2-change{color:var(--ice);font:520 12px/1.5 var(--mono);padding-bottom:6px}
+.ai2-files label{cursor:pointer}
+.ai2-files input{margin:0;width:16px;height:16px}
+.ai2-files>div:has(input:not(:checked)) .ai2-line{opacity:.55}
+.ai2-line{display:grid;grid-template-columns:19px minmax(0,1fr);gap:5px;font:12px/1.8 var(--mono)}
+.ai2-line small{font-size:11px;color:#91a2c4;text-align:right;padding-right:4px}
+.ai2-line mark,.ai2-line del,.ai2-line ins{background:#97b6ff21;color:var(--ice);border-radius:4px;padding:2px}
+.ai2-line del{color:#ffb4bc;background:#ff85951d}
+.ai2-line ins{color:var(--green);background:#55eace19;text-decoration:none}
+.ai2-change{flex-wrap:wrap;gap:4px 12px}
+.ai2-change:not(:first-child){border-top:var(--stroke);margin-top:8px;padding-top:8px}
+.ai2-change span{color:var(--muted);font:12px/1.4 system-ui}
+.ai2-plan label{margin:10px 0}
+.ai2-plan input{flex:1}
+.ai2-plan label span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:var(--stroke);color:var(--violet);font-size:12px}
+.ai2-plan code{font-size:13px;color:var(--ice);padding-left:33px}
+.ai2-plan code b{color:var(--green)}
+.ai2-plan code svg{margin-inline:3px}
+#ai2-hint{margin-top:14px;color:var(--green)}
+#ai2-hint.ai2-caution{color:#ffd292}
+.ai2-actions{border-top:var(--stroke);justify-content:flex-end;background:#ffffff05}
+.ai2-actions button{font-size:13px;padding-inline:16px;border-radius:50px}
+@container(max-width:625px){
+ .ai2-files{grid-template-columns:1fr}
+ .ai2-line{font-size:12px}
+}
+@container(max-width:415px){
+ .ai2-top,.ai2-actions,.ai2-body,.ai2-goal{padding:12px}
+ .ai2-top{gap:4px;flex-wrap:wrap}
+ .ai2-top strong{font-size:13px;gap:5px}
+ .ai2-top span{font-size:11px}
+ .ai2-goal{font-size:14px;gap:6px}
+ #ai2-name{font-size:16px}
+ .ai2-roles{margin:0 12px}
+ .ai2-roles button{padding:6px 0;font-size:12px}
+ .ai2-roles svg{display:none}
+ .ai2-files>div,.ai2-review{padding:8px}
+ .ai2-actions{gap:6px}
+ .ai2-actions button{padding-inline:11px}
+ .ai2-plan input{font-size:16px}
+ .ai2-line{font-size:11px}
+}

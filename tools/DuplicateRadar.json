@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "atlas.duplicate-radar",
+  "name": "Duplicate Radar",
+  "version": "1.0.0",
+  "summary": "Find repeated blocks within the active file. Inspect matching lines and their first occurrence or get a compact text report.",
+  "capabilities": [
+    "document",
+    "diagnostics"
+  ],
+  "commands": [
+    {
+      "id": "scan",
+      "name": "Locate repeats"
+    },
+    {
+      "id": "report",
+      "name": "Summarize repeats"
+    }
+  ],
+  "settings": [
+    {
+      "id": "minimum",
+      "name": "Minimum lines",
+      "choices": [
+        "4",
+        "3",
+        "6",
+        "8",
+        "12",
+        "16"
+      ],
+      "initial": "4"
+    },
+    {
+      "id": "whitespace",
+      "name": "Whitespace",
+      "choices": [
+        "Ignore indentation",
+        "Exact",
+        "Collapse spaces"
+      ],
+      "initial": "Ignore indentation"
+    },
+    {
+      "id": "case",
+      "name": "Letter case",
+      "choices": [
+        "Exact",
+        "Ignore case"
+      ],
+      "initial": "Exact"
+    },
+    {
+      "id": "severity",
+      "name": "Report as",
+      "choices": [
+        "Info",
+        "Warning",
+        "Error"
+      ],
+      "initial": "Info"
+    }
+  ],
+  "script": "const rows = atlas.document().text.split(/\\r\\n?|\\n/);\nconst options = atlas.settings;\nconst minimum = Number(options.minimum);\nconst symbols = new Map();\nconst ids = rows.map(row => {\n  let s = row;\n  if (options.whitespace === \"Ignore indentation\") s = s.trimStart();\n  if (options.whitespace === \"Collapse spaces\") s = s.trim().replace(/[ \\t]+/g, \" \");\n  if (options.case === \"Ignore case\") s = s.toLowerCase();\n  if (!s.trim()) return 0;\n  if (!symbols.has(s)) symbols.set(s, symbols.size + 1);\n  return symbols.get(s);\n});\n// Match whole lines by ID. Skip blank starts and keep each duplicate span once.\nconst first = new Map();\nlet blocks = 0;\nlet lines = 0;\nconst report = atlas.command === \"report\";\nconst limit = report ? 100 : 200;\nfor (let i = 0; i + minimum <= ids.length; i++) {\n  if (!ids[i]) continue;\n  const window = ids.slice(i, i + minimum);\n  if (window.filter(Boolean).length < 2) continue;\n  const key = window.join(\",\");\n  if (!first.has(key)) {\n    first.set(key, i);\n    continue;\n  }\n  const origin = first.get(key);\n  if (origin + minimum > i) continue;\n  let size = minimum;\n  while (i + size < ids.length && origin + size < i && ids[origin + size] === ids[i + size]) size++;\n  blocks++;\n  lines += size;\n  const message = size + \" repeated lines · first at line \" + (origin + 1);\n  if (blocks <= limit) {\n    if (report) atlas.log(\"Lines \" + (i + 1) + \"–\" + (i + size) + \" · \" + message);\n    else atlas.diagnostic(i + 1, message, options.severity.toLowerCase());\n  }\n  i += size - 1;\n}\nconst more = blocks > limit ? \" · showing first \" + limit : \"\";\natlas.finish(blocks ? blocks + (blocks === 1 ? \" repeated block · \" : \" repeated blocks · \") + lines + \" lines\" + more : \"No repeated blocks at this threshold.\");"
+}

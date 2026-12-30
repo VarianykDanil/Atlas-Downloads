@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "atlas.json-lens",
+  "name": "JSON Lens",
+  "version": "1.0.0",
+  "summary": "Check strict JSON and locate duplicate keys. Format or compact it while preserving number literals, key order and escape sequences.",
+  "capabilities": [
+    "document",
+    "diagnostics",
+    "proposeEdit"
+  ],
+  "commands": [
+    {
+      "id": "check",
+      "name": "Validate JSON"
+    },
+    {
+      "id": "format",
+      "name": "Format JSON"
+    },
+    {
+      "id": "compact",
+      "name": "Compact JSON"
+    }
+  ],
+  "settings": [
+    {
+      "id": "indent",
+      "name": "Indentation",
+      "choices": [
+        "2 spaces",
+        "4 spaces",
+        "Tab"
+      ],
+      "initial": "2 spaces"
+    },
+    {
+      "id": "duplicate",
+      "name": "Duplicate keys",
+      "choices": [
+        "Warn",
+        "Reject",
+        "Allow"
+      ],
+      "initial": "Warn"
+    },
+    {
+      "id": "newline",
+      "name": "Final newline",
+      "choices": [
+        "Keep",
+        "Always",
+        "Never"
+      ],
+      "initial": "Keep"
+    }
+  ],
+  "script": "const source = atlas.document().text;\nconst settings = atlas.settings;\nconst checking = atlas.command === \"check\";\nconst pretty = atlas.command === \"format\";\nconst indent = {\"2 spaces\":\"  \", \"4 spaces\":\"    \", Tab:\"\\t\"}[settings.indent];\nconst eol = (source.match(/\\r\\n?|\\n/) || [\"\\n\"])[0];\nlet cursor = 0, line = 1, depth = 0, keys = 0, duplicates = 0, output = \"\";\nfunction fail(message) { throw Error(message); }\nfunction emit(text) {\n  if (!checking) output += text;\n  if (output.length > 262144) fail(\"Formatted text exceeds 256 KiB.\");\n}\nfunction whitespace() {\n  while (cursor < source.length) {\n    const c = source[cursor];\n    if (c !== \" \" && c !== \"\\t\" && c !== \"\\n\" && c !== \"\\r\") return;\n    if (c === \"\\n\" || (c === \"\\r\" && source[cursor + 1] !== \"\\n\")) line++;\n    cursor++;\n  }\n}\nfunction string() {\n  if (source[cursor] !== '\"') fail(\"Expected a quoted key.\");\n  const start = cursor++;\n  while (cursor < source.length) {\n    const c = source[cursor++];\n    if (c === '\"') {\n      const raw = source.slice(start, cursor);\n      let decoded;\n      try { decoded = JSON.parse(raw); }\n      catch { fail(\"Invalid string escape.\"); }\n      emit(raw);\n      return decoded;\n    }\n    if (c < \" \") fail(\"Escape the control character inside this string.\");\n    if (c === \"\\\\\") cursor++;\n  }\n  fail(\"Missing closing quote.\");\n}\nconst literal = /true|false|null|-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;\nfunction parse(level) {\n  whitespace();\n  const c = source[cursor];\n  if (c === '\"') return string();\n  if (c !== \"[\" && c !== \"{\") {\n    literal.lastIndex = cursor;\n    const token = literal.exec(source);\n    if (!token) fail(\"Expected a JSON value.\");\n    emit(token[0]);\n    cursor = literal.lastIndex;\n    return;\n  }\n  if (level >= 128) fail(\"Keep the nesting depth at 128 levels or fewer.\");\n  depth = Math.max(depth, level + 1);\n  const close = c === \"[\" ? \"]\" : \"}\";\n  const seen = new Map();\n  emit(c);\n  cursor++;\n  whitespace();\n  if (source[cursor] !== close) {\n    while (true) {\n      if (pretty) emit(eol + indent.repeat(level + 1));\n      if (c === \"{\") {\n        const name = string();\n        keys++;\n        if (seen.has(name)) {\n          duplicates++;\n          const message = \"Duplicate key · first seen on line \" + seen.get(name);\n          if (settings.duplicate === \"Reject\") fail(message);\n          if (settings.duplicate === \"Warn\" && checking && duplicates <= 199) atlas.diagnostic(line, message, \"warning\");\n        } else seen.set(name, line);\n        whitespace();\n        if (source[cursor] !== \":\") fail(\"Expected a colon after this key.\");\n        cursor++;\n        emit(pretty ? \": \" : \":\");\n      }\n      parse(level + 1);\n      whitespace();\n      if (source[cursor] === close) break;\n      if (source[cursor] !== \",\") fail(\"Expected a comma or \" + close + \".\");\n      cursor++;\n      emit(\",\");\n      whitespace();\n      if (source[cursor] === close) fail(\"Remove the trailing comma.\");\n    }\n    if (pretty) emit(eol + indent.repeat(level));\n  }\n  cursor++;\n  emit(close);\n}\ntry {\n  parse(0);\n  whitespace();\n  if (cursor !== source.length) fail(\"Unexpected text after the JSON value.\");\n  let result = keys + \" keys · \" + depth + \" levels · \" + duplicates + \" duplicates\";\n  if (!checking) {\n    if (settings.newline === \"Always\" || (settings.newline === \"Keep\" && /[\\r\\n]$/.test(source))) emit(eol);\n    if (output !== source) {\n      // A second parser checks both texts before any proposed replacement.\n      JSON.parse(source);\n      JSON.parse(output);\n      atlas.proposeEdit(output);\n    } else result = \"Already formatted · \" + result;\n  }\n  atlas.finish(result);\n} catch (error) {\n  if (checking) atlas.diagnostic(line, error.message, \"error\");\n  atlas.finish(\"Line \" + line + \" · \" + error.message);\n}"
+}
