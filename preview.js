@@ -1,5 +1,5 @@
 import {crystal} from './crystal.js?v=33.1.2'
-import {startPlayground} from './playground.js?v=51.0'
+import {startPlayground} from './playground.js?v=52.0'
 
 const one = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -101,6 +101,7 @@ one('#check-link').onclick=()=>{
 // Native captures, paired with the interactive examples below.
 const photos=[
   ['Editor','Summit','code','33','One edit. Seven places.','Select matching words in Summit, type once and undo the entire change in a single step.','Seven selections in Summit with IDE Core tools open'],
+  ['Git Studio','GitStudio','git-studio','52','What changed in the merge?','Compare both parents, trace the night fee to its author and stage only the airport fare.','Git Studio showing the Firefly branch graph, merge parents and Python diff'],
   ['Project Map','Constellation','network','25','See what a change touches.','Follow the imports of a Python module, find its callers and spot a cycle before a refactor.','Constellation module graph and import cycle'],
   ['Database','Shop','db','db','From an order to its customer.','Select a foreign key in the SQLite map to see related rows and how the tables connect.','Foreign keys between orders, products and customers in Shop'],
   ['Experiments','Relay','fork','17','Keep competing fixes separate.','Start with a single snapshot. Compare the results from isolated attempts and review the patch you want to keep.','Relay comparing three attempts from the same snapshot'],
@@ -113,7 +114,7 @@ const capture=one('#capture'),lightbox=one('#image-modal')
 function choose(n){
   slide=(n+photos.length)%photos.length
   const [label,file,,id,title,description,alt]=photos[slide]
-  const source='./media/'+file+'.jpg'
+  const source=file==='GitStudio'?'./GitStudio.png':'./media/'+file+'.jpg'
   capture.classList.remove('changing')
   capture.alt=alt
   const small='./media/tour-small.webp 990w, ./media/tour.webp 2200w'
