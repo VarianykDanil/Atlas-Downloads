@@ -2,18 +2,19 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Developer tools](https://varianykdanil.github.io/Atlas-Downloads/#tools) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.6/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.6) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.6/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.7/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.7) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.7/Atlas.zip.sha256)
 
-**Developer preview 2.0 RC 6** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 7** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
-Design an app in Visual App Builder, test it and export standalone HTML. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
+Trace a checkout bug with Universal Debugger. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
 ![Atlas Home with a customizable set of developer tools](Home.png)
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 52 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 53 interactive examples. Start with one of these projects.
 
+- [Universal Debugger](https://varianykdanil.github.io/Atlas-Downloads/#demo-51) lets you step through a simulated C checkout, change breakpoints and test the discount at its exact threshold.
 - [Visual App Builder](https://varianykdanil.github.io/Atlas-Downloads/#demo-50) lets you restyle the Orbit habit tracker, inspect code changes and try the controls in Play.
 - [Atlas Intelligence 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-49) lets you plan a change across two files, review the edits and undo them.
 - [Workspace Canvas](https://varianykdanil.github.io/Atlas-Downloads/#demo-48) lets you arrange four panels, zoom into one and fit the whole project back on screen.
@@ -44,8 +45,20 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-769453b453bc2a0b7993a22aa83b2a187cb8cb7b5e07f66581d0fdd04237db4c  Atlas.zip
+01a355698ab038458a45a9548b906837130fcd35cc62e3cd68b9dc8e99e82f32  Atlas.zip
 ```
+
+## Universal Debugger
+
+Choose **Develop → Universal Debugger** (⌃⇧⌘J). Use LLDB for native code, a Python interpreter with debugpy installed or another trusted local debug adapter that supports the Debug Adapter Protocol over standard input and output. Review your launch settings before running a project.
+
+In the [Checkout simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-51), the cart qualifies for a $10 discount at $100. Step over the calculation, inspect the total and switch frames. Click a line number to toggle a breakpoint. Change the comparison to `>=` and run the same cart again. The simulation stays in your browser.
+
+[Download Checkout for C and Python](https://varianykdanil.github.io/Atlas-Downloads/Checkout.zip) · [See Universal Debugger on Mac](Debugger.png) · [Compare two live pauses](Compare.png)
+
+Click **Debug** on Home for a temporary example, or open the downloaded folder and right-click a source file to debug it. Set a breakpoint on line 6 in C or line 4 in Python. Pin your first pause under **Stops**, continue with **F5**, then choose **Compare**. The $100 order missed its discount. Adjust the comparison and rerun it in your downloaded copy.
+
+The app launches local programs. It does not attach to running processes. Adapters are installed separately. Native debugging needs Apple’s developer tools with LLDB DAP and may require macOS Developer Tools permission. Watches can execute code. Review launches and expressions before running them. Stop history stays in memory.
 
 ## Visual App Builder
 
@@ -233,8 +246,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.6` accompanies the Mac preview `v2.0.0-rc.6`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.7` accompanies the Mac preview `v2.0.0-rc.7`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [Visual App Builder](https://varianykdanil.github.io/Atlas-Downloads/#demo-50) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [Universal Debugger](https://varianykdanil.github.io/Atlas-Downloads/#demo-51) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
