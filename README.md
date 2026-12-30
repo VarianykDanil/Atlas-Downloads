@@ -2,9 +2,9 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.3/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.3) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.3/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.4/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.4) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.4/Atlas.zip.sha256)
 
-**Developer preview 2.0 RC 3** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 4** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -12,8 +12,9 @@ Atlas combines a native code editor, terminals, Git, project tasks and a live br
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 49 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seven screenshots and 50 interactive examples. Start with one of these projects.
 
+- [Workspace Canvas](https://varianykdanil.github.io/Atlas-Downloads/#demo-48) lets you arrange four panels, zoom into one and fit the whole project back on screen.
 - [Fix & Verify](https://varianykdanil.github.io/Atlas-Downloads/#demo-47) lets you fix a weekend opening hours bug, check the new schedule against three tests and undo your edit.
 - [Pipeline Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-46) shows how one failed test can block a build while independent work continues.
 - [Atlas Home](https://varianykdanil.github.io/Atlas-Downloads/#demo-45) lets you choose a profile, pin and reorder tools, restore a saved setup and undo a change.
@@ -41,8 +42,16 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-f84bb8e9f7a55602e3ca6b68633914c21207cad81fdd21941f94d9d09838d278  Atlas.zip
+7097b9bc9b15d2a486194d7e8fa04831e5468e8ed0220f787994b8147d4ac1be  Atlas.zip
 ```
+
+## Workspace Canvas
+
+Choose **Canvas** on Home to try the local Constellation example. From a project, choose **Pane → Workspace Canvas** (⌃⇧⌘W). Place `sky/catalog.py`, a local Orion chart, a terminal and the code diagram side by side. Copy the test command and choose **Start Shell** to run it yourself. The chart reads your star data without executing Python.
+
+Move and resize panels, use the minimap to find them again and choose Fit to see the full arrangement. Pinch or Command-scroll to zoom. Option-scroll to pan. Toggle grid snapping and undo or redo layout changes. Atlas remembers panel geometry and the view for each folder.
+
+[See the Mac canvas](Canvas.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-48). The simulation uses sample panels and runs no commands. In the demo, focus a panel and use the arrow keys to move it. Hold Shift with the arrows to resize it. Press Enter to zoom in or 0 to fit all panels.
 
 ## Fix & Verify
 
@@ -193,8 +202,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.3` accompanies the Mac preview `v2.0.0-rc.3`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.4` accompanies the Mac preview `v2.0.0-rc.4`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Fix & Verify demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-47) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [the Workspace Canvas demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-48) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
