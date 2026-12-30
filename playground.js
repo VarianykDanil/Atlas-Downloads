@@ -12,7 +12,19 @@ const ids=groups.flatMap(([, ,ids])=>ids)
 const icons={db:'db','37':'db','35':'fork','36':'zoom','38':'network','40':'reset-icon','41':'intelligence','42':'engine','43':'multiplayer','44':'infra','45':'home-tools','46':'pipeline','47':'fix-check','48':'canvas-work','49':'intelligence','50':'app-builder','51':'debugger','52':'git-studio','53':'merge-studio'}
 const styles=new Map()
 
+// A single transient CDN error should not require a manual reload of the
+// whole catalogue. Retry only that bundle, with a fresh module URL because
+// a failed dynamic import can stay cached for the lifetime of the document.
 async function fetchExamples(name,attempt){
+  try{return await fetchBundle(name,attempt)}
+  catch(error){
+    if(!navigator.onLine)throw error
+    await new Promise(resolve=>setTimeout(resolve,350))
+    return fetchBundle(name,'auto-'+attempt)
+  }
+}
+
+async function fetchBundle(name,attempt){
   const query=new URLSearchParams()
   if(name==='merge-studio')query.set('v','53')
   if(name==='git-studio')query.set('v','52')
