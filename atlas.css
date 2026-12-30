@@ -295,10 +295,15 @@ dialog::backdrop{background:#040613e8}
 @media(min-width:1550px){
   .hero-layout{min-height:760px}
 }
+@media(min-width:1171px){
+  .chooser{display:grid;grid-auto-flow:column;width:100%;justify-content:stretch}
+  .chooser button{padding:13px 6px;gap:6px;font-size:clamp(13px,1vw,14px)}
+}
 @media(max-width:1170px){
   :root{--pad:5vw}
   .horizon{height:790px}
   .mast nav{margin:0;gap:26px}
+  .chooser{max-width:640px}
   .chooser button{padding:12px 13px;font-size:13px}
   .pathways{gap:15px}.pathways article{padding:23px}
 }
@@ -313,7 +318,6 @@ dialog::backdrop{background:#040613e8}
   .actions .cta{font-size:15px;padding:0 17px;min-height:49px}
   .intro{width:56%}
   .sculpture{width:45%;right:0}
-  .chooser{max-width:640px}
   .heading p{max-width:40ch}
   .stage{padding:24px 22px 14px}
   .story{width:96%}
@@ -370,8 +374,8 @@ dialog::backdrop{background:#040613e8}
   .screen{padding:5px;border-radius:15px}
   .inspect{border-radius:10px}
   .magnify{height:31px;width:31px;bottom:9px;right:9px}
-  .chooser{border-radius:19px;gap:2px;margin-top:18px;background:none;box-shadow:none;border:none;padding:0}
-  .chooser button{padding:11px 12px;gap:6px}
+  .chooser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(460px,100%);border-radius:19px;gap:2px;margin-top:18px;background:none;box-shadow:none;border:none;padding:0}
+  .chooser button{padding:11px 5px;gap:6px}
   .chooser svg{width:15px}
   .story{width:100%;display:block;text-align:center;margin-top:28px}
   .story p{margin:10px auto 16px;font-size:15px}
@@ -403,7 +407,7 @@ dialog::backdrop{background:#040613e8}
   .actions .cta{font-size:14px;padding:0 13px;min-height:47px;gap:6px}
   .actions .cta svg{width:17px}
   .intro p{font-size:16px;max-width:22em}
-  .chooser button{font-size:12px;padding:11px 9px}
+  .chooser button{font-size:12px}
   .chooser svg{display:none}
   #get{padding:28px 21px}
   .image-bar{gap:6px}
