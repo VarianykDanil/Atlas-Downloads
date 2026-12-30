@@ -297,7 +297,7 @@ dialog::backdrop{background:#040613e8}
 }
 @media(min-width:1320px){
   .chooser{display:grid;grid-auto-flow:column;width:100%;justify-content:stretch}
-  .chooser button{padding:13px 3px;gap:5px;font-size:13px}
+  .chooser button{padding:13px 2px;gap:4px;font-size:12.5px}
 }
 @media(min-width:711px) and (max-width:1319px){
   .chooser{width:min(830px,100%);border-radius:25px}
@@ -381,7 +381,6 @@ dialog::backdrop{background:#040613e8}
   .magnify{height:31px;width:31px;bottom:9px;right:9px}
   .chooser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(460px,100%);border-radius:19px;gap:2px;margin-top:18px;background:none;box-shadow:none;border:none;padding:0}
   .chooser button{padding:11px 5px;gap:6px}
-  .chooser button:last-child{grid-column:1/-1}
   .chooser svg{width:15px}
   .story{width:100%;display:block;text-align:center;margin-top:28px}
   .story p{margin:10px auto 16px;font-size:15px}
