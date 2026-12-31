@@ -1,5 +1,5 @@
 import {crystal} from './crystal.js?v=33.1.2'
-import {startPlayground} from './playground.js?v=58.0'
+import {startPlayground} from './playground.js?v=59.0'
 
 const one = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -101,6 +101,7 @@ one('#check-link').onclick=()=>{
 // Native captures, paired with the interactive examples below.
 const photos=[
   ['Editor','Summit','code','33','One edit. Seven places.','Select matching words in Summit, type once and undo the entire change in a single step.','Seven selections in Summit with IDE Core tools open'],
+  ['Large files','LargeViewer','performance-editor','59','Find the line that matters.','Jump by byte or line, scan a log page by page and change how much text you see at once.','Atlas read-only viewer for a large text file on Mac'],
   ['Workbench','Workbench','workbench','58','Keep the failure in view.','Dock a log beside your editor and follow a failed check to its source. Change layouts without losing your draft.','Atlas Unified Workbench with the source editor and docked tools'],
   ['Releases','ReleaseStudio','release-studio','57','Does this build match?','Check a download for Orbit Desktop, inspect the changes between tags and prepare your next release.','GitHub Release Studio showing downloads for Orbit Desktop'],
   ['Actions','ActionsStudio','actions-studio','56','Why did checkout fail?','Open the failed test at the £50 shipping threshold. Retry the same commit, then compare it with the fix.','GitHub Actions Studio investigating a failed test in Orbit Checkout'],
@@ -120,7 +121,7 @@ const capture=one('#capture'),lightbox=one('#image-modal')
 function choose(n){
   slide=(n+photos.length)%photos.length
   const [label,file,,id,title,description,alt]=photos[slide]
-  const source=['GitStudio','MergeStudio','ReviewStudio','PullStudio','ActionsStudio','ReleaseStudio','Workbench'].includes(file)?'./'+file+'.png':'./media/'+file+'.jpg'
+  const source=['GitStudio','MergeStudio','ReviewStudio','PullStudio','ActionsStudio','ReleaseStudio','Workbench','LargeViewer'].includes(file)?'./'+file+'.png':'./media/'+file+'.jpg'
   capture.classList.remove('changing')
   capture.alt=alt
   const small='./media/tour-small.webp 990w, ./media/tour.webp 2200w'
