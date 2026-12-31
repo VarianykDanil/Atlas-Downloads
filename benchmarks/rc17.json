@@ -1,0 +1,294 @@
+{
+  "machine": {
+    "cpu": "Apple M3 Pro",
+    "macos": "27.3.1",
+    "python": "Python 3.13.7",
+    "code": "1.148.0",
+    "swift": "Apple Swift version 6.3.1 (swiftlang-6.3.1.1.2 clang-2100.0.123.102)"
+  },
+  "tasks": {
+    "method": "Atlas production runner compiled with -O, measured through a probe. VS Code ProcessExecution through onDidEndTaskProcess. Same three tests using python3 -B -m unittest discover -v. Warm-up and intentional failure excluded. Milliseconds.",
+    "warmup": {
+      "first": "code",
+      "exit": 0,
+      "code": 774.29175,
+      "atlas": 79.623583
+    },
+    "trials": [
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 76.741833,
+        "code": 384.131917
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 477.830375,
+        "atlas": 131.210125
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 133.486458,
+        "code": 379.822
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 382.317208,
+        "atlas": 82.0855
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 77.038709,
+        "code": 377.562375
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 377.452666,
+        "atlas": 79.570459
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 78.672792,
+        "code": 374.157542
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 376.322375,
+        "atlas": 80.867833
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 79.553166,
+        "code": 371.404291
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 376.516416,
+        "atlas": 81.087
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 77.623375,
+        "code": 371.85725
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 374.426958,
+        "atlas": 80.454958
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 76.902708,
+        "code": 367.926875
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 372.572208,
+        "atlas": 78.45175
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 75.575917,
+        "code": 373.491916
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 367.233667,
+        "atlas": 77.260625
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 77.492791,
+        "code": 372.292417
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 376.972708,
+        "atlas": 79.764375
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 80.57775,
+        "code": 376.946375
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 370.440708,
+        "atlas": 81.084875
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 79.677958,
+        "code": 370.757167
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 376.027541,
+        "atlas": 80.866334
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 77.317583,
+        "code": 372.245875
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 375.890625,
+        "atlas": 81.707125
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 78.637417,
+        "code": 370.143917
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 372.617167,
+        "atlas": 78.805458
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 77.906459,
+        "code": 369.989583
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 372.933333,
+        "atlas": 78.129458
+      },
+      {
+        "first": "atlas",
+        "exit": 0,
+        "atlas": 78.888583,
+        "code": 370.248583
+      },
+      {
+        "first": "code",
+        "exit": 0,
+        "code": 373.987791,
+        "atlas": 79.951667
+      }
+    ],
+    "failure": {
+      "first": "atlas",
+      "exit": 1,
+      "atlas": 80.46,
+      "code": 372.306042
+    },
+    "version": "1.148.0",
+    "summary": {
+      "n": 30,
+      "atlas_faster_pairs": 30,
+      "atlas": {
+        "median_ms": 79.2209,
+        "p95_ms": 131.2101
+      },
+      "code": {
+        "median_ms": 373.7399,
+        "p95_ms": 384.1319
+      }
+    }
+  },
+  "editor": {
+    "method": "One-character substitutions at varying positions. Rebuild line starts and calculate the incremental change in 1 MiB of ASCII text. One warm-up discarded. Atlas RC 16 first, then RC 17.",
+    "rc16": {
+      "raw_ms": [
+        13.073625,
+        14.628541,
+        16.432208,
+        11.679333,
+        13.903583,
+        16.040292,
+        10.915875,
+        12.787292,
+        15.80775,
+        17.491042,
+        12.027084,
+        14.841291,
+        16.4545,
+        11.463208,
+        13.165333,
+        15.349,
+        17.480459,
+        12.3785,
+        15.135959,
+        16.688875,
+        11.446958,
+        13.396875,
+        15.942,
+        10.659958,
+        12.531125,
+        14.731292,
+        17.207833,
+        11.854417,
+        14.411875,
+        16.162375
+      ],
+      "median_ms": 14.5202,
+      "p95_ms": 17.4805
+    },
+    "rc17": {
+      "raw_ms": [
+        0.876791,
+        0.839917,
+        0.819833,
+        0.884166,
+        0.851708,
+        0.81825,
+        0.891083,
+        0.92075,
+        1.048959,
+        0.836083,
+        0.898417,
+        0.850083,
+        0.817917,
+        0.887416,
+        0.863209,
+        0.826459,
+        0.7985,
+        0.873708,
+        0.842916,
+        0.817834,
+        0.885209,
+        0.853667,
+        0.827292,
+        0.895459,
+        0.89775,
+        0.858792,
+        0.811125,
+        0.886208,
+        0.848125,
+        0.820792
+      ],
+      "median_ms": 0.8527,
+      "p95_ms": 0.9207
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import {crystal} from './crystal.js?v=33.1.2'
-import {startPlayground} from './playground.js?v=60.0'
+import {startPlayground} from './playground.js?v=61.0'
 
 const one = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -101,6 +101,7 @@ one('#check-link').onclick=()=>{
 // Native captures, paired with the interactive examples below.
 const photos=[
   ['Editor','Summit','code','33','One edit. Seven places.','Select matching words in Summit, type once and undo the entire change in a single step.','Seven selections in Summit with IDE Core tools open'],
+  ['Languages','LanguagePacks','language-packs','61','Which tools does this project use?','Check the runtime, choose a server and run a sample test for TypeScript, React, Python or Swift.','Atlas Language Packs on Mac'],
   ['Replace','ProjectEngine','project-engine','60','Choose the changes to keep.','Check the code before and after each replacement. Apply selected matches to unsaved buffers and undo the batch together.','Atlas reviewing selected replacements across project files'],
   ['Symbols','ProjectSymbols','code','60','Where is this defined?','Look for a declaration across your workspace, preview the surrounding code and jump to its source.','Workspace symbols in the Atlas project search panel'],
   ['Large files','LargeViewer','performance-editor','59','Find the line that matters.','Jump by byte or line, scan a log page by page and change how much text you see at once.','Atlas read-only viewer for a large text file on Mac'],
@@ -123,7 +124,7 @@ const capture=one('#capture'),lightbox=one('#image-modal')
 function choose(n){
   slide=(n+photos.length)%photos.length
   const [label,file,,id,title,description,alt]=photos[slide]
-  const source=['GitStudio','MergeStudio','ReviewStudio','PullStudio','ActionsStudio','ReleaseStudio','Workbench','LargeViewer','ProjectEngine','ProjectSymbols'].includes(file)?'./'+file+'.png':'./media/'+file+'.jpg'
+  const source=['GitStudio','MergeStudio','ReviewStudio','PullStudio','ActionsStudio','ReleaseStudio','Workbench','LargeViewer','ProjectEngine','ProjectSymbols','LanguagePacks'].includes(file)?'./'+file+'.png':'./media/'+file+'.jpg'
   capture.classList.remove('changing')
   capture.alt=alt
   const small='./media/tour-small.webp 990w, ./media/tour.webp 2200w'
