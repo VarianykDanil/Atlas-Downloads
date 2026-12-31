@@ -2,26 +2,27 @@
 
 [**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Developer tools](https://varianykdanil.github.io/Atlas-Downloads/#tools) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.15/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.15) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.15/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.16/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.16) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.16/Atlas.zip.sha256)
 
-**Developer preview 2.0 RC 15 (build 60)** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 16 (build 61)** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
-Share edits across split views. Search large projects with a reusable index and step through large logs a page at a time. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
+Jump to declarations across a workspace, choose the changes you want and undo a replacement across files. Search large projects with a reusable index and step through large logs a page at a time. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
 ![Atlas Home with a customizable set of developer tools](Home.png)
 
 ## Try it in your browser
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes fifteen screenshots and 61 interactive examples. Start with one of these projects.
+The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes seventeen screenshots and 62 interactive examples. Start with one of these projects.
 
-- [Editor & Search](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-59) lets you edit a route across three views, tune search and find a timeout in a sample log.
-- [Unified Workbench](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-58) lets you rearrange two tools, follow a failing test and rehearse recovering an edit in Orbit Checkout.
-- [GitHub Release Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-57) lets you check a sample download, compare versions of Orbit Desktop and rehearse a draft release.
-- [GitHub Actions Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-56) lets you trace the £50 shipping failure in Orbit Checkout, simulate a rerun and compare the fix.
-- [Pull Request Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-55) lets you investigate a failing check in Beacon Maps and rehearse a review.
-- [Review Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-54) lets you check a shipping rule, add a line note and review three files in Harbor Cart.
-- [Merge Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-53) lets you combine changes from two branches of Aurora Mail and preview the result.
-- [Git Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-52) lets you trace a change across a merge in Firefly, compare revisions and stage a single hunk.
+- [Project Engine](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-60) lets you change a map function across files, try nested ignore rules and undo your edits in one step.
+- [Editor & Search](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-59) lets you edit a route across three views, tune search and find a timeout in a sample log.
+- [Unified Workbench](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-58) lets you rearrange two tools, follow a failing test and rehearse recovering an edit in Orbit Checkout.
+- [GitHub Release Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-57) lets you check a sample download, compare versions of Orbit Desktop and rehearse a draft release.
+- [GitHub Actions Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-56) lets you trace the £50 shipping failure in Orbit Checkout, simulate a rerun and compare the fix.
+- [Pull Request Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-55) lets you investigate a failing check in Beacon Maps and rehearse a review.
+- [Review Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-54) lets you check a shipping rule, add a line note and review three files in Harbor Cart.
+- [Merge Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-53) lets you combine changes from two branches of Aurora Mail and preview the result.
+- [Git Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-52) lets you trace a change across a merge in Firefly, compare revisions and stage a single hunk.
 - [Universal Debugger](https://varianykdanil.github.io/Atlas-Downloads/#demo-51) lets you step through a simulated C checkout, change breakpoints and test the discount at its exact threshold.
 - [Visual App Builder](https://varianykdanil.github.io/Atlas-Downloads/#demo-50) lets you restyle the Orbit habit tracker, inspect code changes and try the controls in Play.
 - [Atlas Intelligence 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-49) lets you plan a change across two files, review the edits and undo them.
@@ -53,20 +54,73 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-257ab952d0c4e78d7510f5fc592cf5ba9c45b72caf5b5ed9810a6c64544a05d3  Atlas.zip
+7f017a3706ca71caca2a57cb3b6f3670306a509a909bbaa9c60129dfa397c821  Atlas.zip
 ```
+
+## Project Engine
+
+Use **Navigate → Go to Symbol in Project** to find a declaration across files. You can also open **Search Project** and select **Workspace**. Use the sliders and choose **Engine** to set the declaration cache size, files per batch and refresh delay after a file changes. **Respect nested .gitignore files** applies to project searches by default, including tracked files. Use **Open files** to search your tabs explicitly.
+
+Choose **Navigate → Replace in Project**. Enter the original and replacement text, then click **Preview**. For a literal search you can preserve case. For a regular expression you can expand capture groups. Switch between **Before & after** and **Inline**, select the matches you want and apply them to editor buffers. Review the results before saving. Use **Undo batch** while the affected tabs remain open, unchanged and unsaved.
+
+[Workspace symbols](ProjectSymbols.png) · [Replace preview](ProjectEngine.png) · [Try Relay Maps](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-60)
+
+In the demo, open **Engine** and toggle **Git ignores**. The root rule hides `vendor/`. A rule inside `src/` hides generated files with one exception. Choose **Workspace** and click a declaration to find its uses, then change the replacement text. The simulation uses small TypeScript samples in your tab. It never reads or writes your files.
+
+### RC 16 measurements on large projects
+
+We used 30 paired trials on an M3 Pro Mac with 100,000 small generated Python files. Each fresh trial started a new process with a warm macOS filesystem cache. The timings exclude UI, typing delay, startup of either IDE and cold storage. They measure these search components on this workload.
+
+Apple M3 Pro, macOS 27.3.1, VS Code 1.148.0. Atlas used 6 readers and 128 files per batch. Each timing cell shows median / p95 milliseconds from 30 rounds.
+
+| Fresh query | Atlas | VS Code bundled ripgrep | rg / Atlas median | Faster Atlas trials |
+| --- | ---: | ---: | ---: | ---: |
+| Complete, last-file marker | 728.48/1,767.44 | 712.43/1,167.54 | 0.98× | 15 / 30 |
+| Complete, varied literals | 724.44/1,405.61 | 702.34/1,134.10 | 0.97× | 17 / 30 |
+| First line, early word match | 22.41/32.38 | 303.87/849.49 | 13.56× | 30 / 30 |
+
+With its index ready, Atlas completed varied literal searches in 0.87/3.42 ms, exact filename lookups in 2.33/4.93 ms and delivered the early first line in 0.68/1.51 ms. The retained worker’s first full search took 2,022.25 ms before the warm-up.
+
+With an empty Atlas index, the median time to finish varied one-hit searches was 724.44 ms in Atlas and 702.34 ms in VS Code’s bundled ripgrep. At the 95th percentile the times were 1405.61 ms and 1134.10 ms respectively. A whole-word hit near the start of Atlas’s traversal arrived in 22.41 ms at the median. The first hit depends on where the file appears in each tool’s traversal.
+
+The release run began on AC power. Other activity on the machine included video encoding during sampling. We kept every measured trial, including slower ones. The earlier battery run used the same fixture and parameters before a fix to recognize mixed-case .gitignore changes on case-insensitive volumes. There were no ignore files or writes in this fixture. These were separate runs under different loads, so the timing difference cannot be attributed to the code change or power source alone.
+
+#### Earlier run before the watcher fix
+
+Apple M3 Pro, macOS 27.3.1, VS Code 1.148.0. Atlas used 6 readers and 128 files per batch. Each timing cell shows median / p95 milliseconds from 30 rounds.
+
+| Fresh query | Atlas | VS Code bundled ripgrep | rg / Atlas median | Faster Atlas trials |
+| --- | ---: | ---: | ---: | ---: |
+| Complete, last-file marker | 499.16/739.11 | 627.36/695.39 | 1.26× | 24 / 30 |
+| Complete, varied literals | 504.55/801.48 | 627.80/712.18 | 1.24× | 27 / 30 |
+| First line, early word match | 15.91/21.40 | 167.36/454.30 | 10.52× | 30 / 30 |
+
+With its index ready, Atlas completed varied literal searches in 0.53/1.17 ms, exact filename lookups in 2.05/2.68 ms and delivered the early first line in 0.55/0.75 ms. The retained worker’s first full search took 1,913.51 ms before the warm-up.
+
+### RC 16 workspace API comparison
+
+A second test sent 30 different whole-word queries to VS Code’s workspace search API and Atlas on the same 100,000 generated files. A test extension measured time to the first result and completion. Each pair looked for exactly one known match in a different file. Both engines had to return the correct file, line and preview.
+
+Atlas started a new process with an empty index for every query, including process launch, output delivery and exit in the complete time. VS Code stayed open in a temporary profile. The test timed its proposed `workspace.findTextInFiles` API through the first callback and promise resolution. It includes the provider and extension communication costs. Neither test measured a rendered row, keyboard input or cold storage.
+
+Each cell shows median / p95 milliseconds. The pair order alternated after an excluded warm-up.
+
+| Workspace request | Atlas | VS Code API | Faster Atlas trials |
+| --- | ---: | ---: | ---: |
+| First result | 523.53 / 936.00 | 938.52 / 2,072.34 | 30 / 30 |
+| Complete | 857.09 / 1,186.24 | 938.64 / 2,072.66 | 26 / 30 |
 
 ## Editor & Search
 
 Open **Editor Settings → Core → Speed** and choose Large files, Balanced or Detailed. Adjust the analysis limit, delay and outline size for your project. Each split can color the visible part of a large document independently.
 
-Open the **Speed** tab in search to tune indexing, capacity, 1–8 workers, typing delay, streaming and timing details. Choose On demand, File names or Names & text under Prepare on open. Preparing text reads eligible files in the background. Building a content index takes time and memory up front. Subsequent literal searches can skip files that cannot contain the query.
+Open the **Speed** tab in search to tune indexing, capacity, 1–12 workers, typing delay, streaming and timing details. Under **Prepare on open**, choose **On demand**, **File names**, **Names & text** or **Text & symbols**. Preparing content reads eligible files in the background. Building a content index takes time and memory up front. Subsequent literal searches can skip files that cannot contain the query.
 
 Text files over 2 MiB open in a read-only viewer. Start with Find or jump to a line or byte offset. Change the page size from 16 to 128 KiB, wrap long lines and choose Glass, Graphite or Paper.
 
-[See project search](ProjectSearch.png) · [See the viewer on Mac](LargeViewer.png) · [Try Beacon Relay](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-59). The simulation uses in-memory files and a generated log. Reset or switch demos to clear edits. Its controls illustrate the workflow and do not measure Mac performance.
+[See project search](ProjectSearch.png) · [See the viewer on Mac](LargeViewer.png) · [Try Beacon Relay](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-59). The simulation uses in-memory files and a generated log. Reset or switch demos to clear edits. Its controls illustrate the workflow and do not measure Mac performance.
 
-### What changed on large projects
+### RC 15 measurements on large projects
 
 On a single M3 Pro Mac, we tested 100,000 small generated Python files with one expected match per query. These are medians across 30 trials with the filesystem cache warm. The Atlas probe uses six readers. The comparison uses the ripgrep executable bundled with VS Code 1.148.0 for text and its workspace.findFiles extension API for filenames.
 
@@ -88,7 +142,7 @@ Follow a failure in the Actions log. Check the path and source revision before e
 
 Open **Editor Recovery** (⌃⌥K) to turn on local checkpoints for the project. Recovery starts off. Drafts are unencrypted local files outside the project. Exclude sensitive paths in Settings. Atlas waits 750 ms by default to checkpoint an edit and keeps interrupted drafts for seven days. Both settings are adjustable. Review the status before relying on a checkpoint. After an interruption, reopen the project to compare your draft with disk, restore unsaved changes or save a separate copy.
 
-[See the Mac workbench](Workbench.png) · [Try Orbit Checkout](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-58). This browser simulation uses two panels and in-memory sample files. Resetting or leaving the demo clears every draft and checkpoint.
+[See the Mac workbench](Workbench.png) · [Try Orbit Checkout](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-58). This browser simulation uses two panels and in-memory sample files. Resetting or leaving the demo clears every draft and checkpoint.
 
 ## GitHub Release Studio
 
@@ -98,7 +152,7 @@ Sign in to GitHub.com with GitHub CLI to connect your own repository. Inspect a 
 
 Review the target repository, existing tag, commit and release notes before confirming a draft. Publish separately on GitHub.
 
-[See GitHub Release Studio on Mac](ReleaseStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-57). The simulation only uses sample data in your tab. It never reads files or contacts GitHub’s API. Resetting or changing demos discards your edits.
+[See GitHub Release Studio on Mac](ReleaseStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-57). The simulation only uses sample data in your tab. It never reads files or contacts GitHub’s API. Resetting or changing demos discards your edits.
 
 ## GitHub Actions Studio
 
@@ -106,7 +160,7 @@ Choose **Git → GitHub Actions Studio** (⌃⌥A). Start with **Orbit Checkout*
 
 For live runs, use the GitHub CLI (`gh`) signed in to github.com and connect to an `owner/repository`. Search runs, follow active jobs, inspect steps and artifacts, and investigate failures. Customize the layout, display and refresh settings. Treat logs as sensitive even when common secrets are masked. Review the account, repository, commit, attempt and scope before confirming a rerun. Rerunning jobs may trigger deployments and use billable minutes.
 
-[See GitHub Actions Studio on Mac](ActionsStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-56). It uses sample data in this tab and never runs a workflow on GitHub.
+[See GitHub Actions Studio on Mac](ActionsStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-56). It uses sample data in this tab and never runs a workflow on GitHub.
 
 ## Pull Request Studio
 
@@ -114,7 +168,7 @@ Choose **Git → Pull Request Studio** (⌃⌥P). Try Beacon Maps offline. Open 
 
 For a real repository, sign in to GitHub.com using the GitHub CLI (`gh`). Connect to an `owner/repository`, select a pull request and inspect the files, checks and conversation. Adjust text size, density and glass appearance. Choose a comment, approval or request for changes. Check the account, destination, revision and message in the preview. Confirm only when you want to submit the review on GitHub.
 
-[See Pull Request Studio on Mac](PullStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-55). The browser example works with sample data in this tab. Test what happens when another commit arrives before confirmation. Switching demos or resetting clears the example.
+[See Pull Request Studio on Mac](PullStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-55). The browser example works with sample data in this tab. Test what happens when another commit arrives before confirmation. Switching demos or resetting clears the example.
 
 ## Review Studio
 
@@ -122,7 +176,7 @@ Choose **Git → Review Studio** (⌃⌥V) from Home to open Harbor Cart. Compar
 
 In your own project, compare the two branch tips or start from their common ancestor to isolate the incoming changes. Switch between split and unified diffs. Follow a thread, reply and resolve or reopen it. Mark each file reviewed. Approval requires every file to be reviewed with no open blockers. You can also request changes. A change to your notes or reviewed files returns the decision to Draft. Atlas keeps your reviews locally for the exact revisions you compared. Export Markdown to share your findings. The verdict never posts to GitHub.
 
-[See Review Studio on Mac](ReviewStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-54). The simulation uses sample changes in this tab. Switching demos or resetting the example clears your notes.
+[See Review Studio on Mac](ReviewStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-54). The simulation uses sample changes in this tab. Switching demos or resetting the example clears your notes.
 
 ## Merge Studio
 
@@ -130,7 +184,7 @@ Choose **Git → Merge Studio** (⌃⌥M) from Home to open Aurora Mail in a tem
 
 In your own project, open a UTF-8 text file that Git marks as unmerged. Search the conflicts, adjust the panels and compare the two branches. Choose either side, combine both sides in either order or edit a block by hand. A diff3 conflict also includes the common base. Apply choices in batches or undo and redo individual decisions before saving.
 
-[See Merge Studio on Mac](MergeStudio.png) · [Try the simulation in your browser](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-53). The simulation works with one example file in memory. It never reads your files or runs Git.
+[See Merge Studio on Mac](MergeStudio.png) · [Try the simulation in your browser](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-53). The simulation works with one example file in memory. It never reads your files or runs Git.
 
 ## Git Studio
 
@@ -138,7 +192,7 @@ Choose **Git → Git Studio** (⌃⌥G) from Home to open the temporary Firefly 
 
 The working copy of `fare.py` increases the airport fare from £12 to £14 and the night surcharge from £3 to £4. Stage only the airport change, check the staged patch, then unstage it. Both edits stay in the file. You can also create a local branch at a selected commit without switching branches.
 
-[See Git Studio on Mac](GitStudio.png) · [Simulate the review in your browser](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-52). The simulation uses five example commits. It never reads your files or runs Git.
+[See Git Studio on Mac](GitStudio.png) · [Simulate the review in your browser](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-52). The simulation uses five example commits. It never reads your files or runs Git.
 
 ## Universal Debugger
 
@@ -338,8 +392,8 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.15` accompanies the Mac preview `v2.0.0-rc.15`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.16` accompanies the Mac preview `v2.0.0-rc.16`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [Editor & Search](https://varianykdanil.github.io/Atlas-Downloads/?v=59.0#demo-59) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [Project Engine](https://varianykdanil.github.io/Atlas-Downloads/?v=60.0#demo-60) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.

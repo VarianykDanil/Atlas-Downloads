@@ -1,5 +1,5 @@
 import {crystal} from './crystal.js?v=33.1.2'
-import {startPlayground} from './playground.js?v=59.0'
+import {startPlayground} from './playground.js?v=60.0'
 
 const one = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -37,7 +37,7 @@ crystal(one('.sculpture'),motion)
 
 // Browser-managed crossings instead of measuring and tilting the page on scroll.
 if('IntersectionObserver' in window){
-  new IntersectionObserver(([e])=>mast.classList.toggle('solid',!e.isIntersecting))
+  new IntersectionObserver(entries=>mast.classList.toggle('solid',!entries.at(-1).isIntersecting))
     .observe(one('.top-marker'))
   const links=all('#navigation a')
   const sections=links.map(link=>link.hash==='#overview'?one('.hero'):one(link.hash))
@@ -101,6 +101,8 @@ one('#check-link').onclick=()=>{
 // Native captures, paired with the interactive examples below.
 const photos=[
   ['Editor','Summit','code','33','One edit. Seven places.','Select matching words in Summit, type once and undo the entire change in a single step.','Seven selections in Summit with IDE Core tools open'],
+  ['Replace','ProjectEngine','project-engine','60','Choose the changes to keep.','Check the code before and after each replacement. Apply selected matches to unsaved buffers and undo the batch together.','Atlas reviewing selected replacements across project files'],
+  ['Symbols','ProjectSymbols','code','60','Where is this defined?','Look for a declaration across your workspace, preview the surrounding code and jump to its source.','Workspace symbols in the Atlas project search panel'],
   ['Large files','LargeViewer','performance-editor','59','Find the line that matters.','Jump by byte or line, scan a log page by page and change how much text you see at once.','Atlas read-only viewer for a large text file on Mac'],
   ['Workbench','Workbench','workbench','58','Keep the failure in view.','Dock a log beside your editor and follow a failed check to its source. Change layouts without losing your draft.','Atlas Unified Workbench with the source editor and docked tools'],
   ['Releases','ReleaseStudio','release-studio','57','Does this build match?','Check a download for Orbit Desktop, inspect the changes between tags and prepare your next release.','GitHub Release Studio showing downloads for Orbit Desktop'],
@@ -121,7 +123,7 @@ const capture=one('#capture'),lightbox=one('#image-modal')
 function choose(n){
   slide=(n+photos.length)%photos.length
   const [label,file,,id,title,description,alt]=photos[slide]
-  const source=['GitStudio','MergeStudio','ReviewStudio','PullStudio','ActionsStudio','ReleaseStudio','Workbench','LargeViewer'].includes(file)?'./'+file+'.png':'./media/'+file+'.jpg'
+  const source=['GitStudio','MergeStudio','ReviewStudio','PullStudio','ActionsStudio','ReleaseStudio','Workbench','LargeViewer','ProjectEngine','ProjectSymbols'].includes(file)?'./'+file+'.png':'./media/'+file+'.jpg'
   capture.classList.remove('changing')
   capture.alt=alt
   const small='./media/tour-small.webp 990w, ./media/tour.webp 2200w'
@@ -179,3 +181,5 @@ for(const container of [one('#expand'),one('#original')]){
 choose(0)
 
 startPlayground({one,all,icon,toast})
+// A direct demo link can move the page before the first observer delivery.
+if(location.hash.startsWith('#demo-') && window.scrollY>30)mast.classList.add('solid')

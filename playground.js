@@ -1,7 +1,7 @@
 // The landing page can scroll and react to the pointer without loading the
 // example code, styles or assets. A failed request can be retried in place.
 const groups=[
-  ['Editor','code',['33','59','55','54','53','52','51','03','50','35','36','05','09.5','06','04','07']],
+  ['Editor','code',['33','60','59','55','54','53','52','51','03','50','35','36','05','09.5','06','04','07']],
   ['Workspace','network',['58','48','45','43','42','34','01','02','08','09','10','11','12','18']],
   ['Data & agents','fork',['49','41','38','37','db','14','15','16','17']],
   ['Delivery','trace',['57','56','47','46','44','40','39','24','25','26','27']],
@@ -9,7 +9,7 @@ const groups=[
   ['Linux & remote','speed',['13','19','20','21','22','23']]
 ]
 const ids=groups.flatMap(([, ,ids])=>ids)
-const icons={db:'db','37':'db','35':'fork','36':'zoom','38':'network','40':'reset-icon','41':'intelligence','42':'engine','43':'multiplayer','44':'infra','45':'home-tools','46':'pipeline','47':'fix-check','48':'canvas-work','49':'intelligence','50':'app-builder','51':'debugger','52':'git-studio','53':'merge-studio','54':'review-studio','55':'pull-studio','56':'actions-studio','57':'release-studio','58':'workbench','59':'performance-editor'}
+const icons={db:'db','37':'db','35':'fork','36':'zoom','38':'network','40':'reset-icon','41':'intelligence','42':'engine','43':'multiplayer','44':'infra','45':'home-tools','46':'pipeline','47':'fix-check','48':'canvas-work','49':'intelligence','50':'app-builder','51':'debugger','52':'git-studio','53':'merge-studio','54':'review-studio','55':'pull-studio','56':'actions-studio','57':'release-studio','58':'workbench','59':'performance-editor','60':'project-engine'}
 const styles=new Map()
 
 // A single transient CDN error should not require a manual reload of the
@@ -26,6 +26,7 @@ async function fetchExamples(name,attempt){
 
 async function fetchBundle(name,attempt){
   const query=new URLSearchParams()
+  if(name==='project-engine')query.set('v','60')
   if(name==='performance-editor')query.set('v','59')
   if(name==='workbench')query.set('v','58')
   if(name==='release-studio')query.set('v','57')
@@ -102,6 +103,8 @@ function onDemand(id,name,description,project){
 }
 const actions=onDemand('56','GitHub Actions Studio',
   'Trace a failed test in Orbit Checkout. Search the logs, preview a rerun and compare the fix in this CI simulation.','Orbit Checkout')
+const projectEngine=onDemand('60','Project Engine',
+  'Preview replacements in Relay Maps. Select matches, apply changes and undo the batch. This simulation uses sample files in your tab.','Relay Maps')
 const performanceEditor=onDemand('59','Editor & Search',
   'Edit a route across three views, tune project search and find a timeout in a large log. This simulation runs entirely in your tab.','Beacon Relay')
 const workbench=onDemand('58','Unified Workbench',
@@ -218,6 +221,7 @@ export function startPlayground({one,all,icon,toast}){
       features.set(releases.id,releases)
       features.set(workbench.id,workbench)
       features.set(performanceEditor.id,performanceEditor)
+      features.set(projectEngine.id,projectEngine)
       catalogue=groups.flatMap(([group,symbol,ids])=>ids.map(id=>({
         ...features.get(id),group,symbol:icons[id]||symbol
       })))
