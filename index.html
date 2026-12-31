@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<script>
+// Shared demos use virtual fragments. Restoring an old pixel offset before
+// the dashboard arrives would move the requested demo out of the viewport.
+if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) && 'scrollRestoration' in history) {
+  history.scrollRestoration = 'manual'
+  addEventListener('pageshow', () => requestAnimationFrame(() => { history.scrollRestoration = 'auto' }), {once:true})
+}
+</script>
 <meta name="theme-color" content="#070a16">
-<title>Atlas IDE 2.0 RC 19 for Mac · GitHub Workflow &amp; Inline Reviews</title>
-<meta name="description" content="Review commits, verify changes before pushing and leave comments on individual lines. Try 65 interactive demos and download Atlas IDE for Apple silicon.">
+<title>Atlas IDE for Mac · Noryn System Ltd</title>
+<meta name="description" content="Code, test and review changes in Atlas IDE for Mac. Try 65 interactive demos, explore 38 performance benchmarks and download the Apple silicon preview by Noryn System Ltd.">
 <link rel="canonical" href="https://varianykdanil.github.io/Atlas-Downloads/">
 <meta property="og:title" content="Atlas IDE 2.0 RC 19 for Mac">
 <meta property="og:description" content="Code, test and review in one Mac workspace. Check the exact commit before you push it.">
@@ -16,11 +24,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./media/icon.webp">
 <link rel="preload" href="./media/dawn.webp" as="image">
-<link rel="stylesheet" href="./atlas.css?v=63.0">
+<link rel="stylesheet" href="./atlas.css?v=63.1">
+<link rel="stylesheet" href="./tour.css?v=63.1">
+<link rel="stylesheet" href="./performance.css?v=63.1">
 <link rel="modulepreload" href="./crystal.js?v=33.1.2">
 <link rel="modulepreload" href="./playground.js?v=63.0">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Atlas IDE","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 26 or later on Apple silicon","softwareVersion":"2.0.0-rc.19","url":"https://varianykdanil.github.io/Atlas-Downloads/","image":"https://varianykdanil.github.io/Atlas-Downloads/atlas.png","screenshot":"https://varianykdanil.github.io/Atlas-Downloads/media/Summit.jpg","downloadUrl":"https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.19/Atlas.zip","releaseNotes":"https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.19","description":"Native macOS development workspace with Git branch switching, worktree creation, reviewed commits, pushes and inline pull request comments, member completion, Test Loop, Python unittest coverage and debugging, language packs for TypeScript, React, Python and Swift, project symbols, selective replacement across files, nested Git ignores, indexed search, a paged viewer for large files, Unified Workbench, dockable tools, optional local editor recovery, GitHub Release Studio, GitHub Actions Studio, Pull Request Studio, Review Studio, Merge Studio, Git Studio, Universal Debugger, Visual App Builder, standalone HTML export, Atlas Intelligence 2.0, downloadable project tools, a zoomable canvas, visual task pipelines, customizable Home profiles, an editor, terminals, local Docker deployments, a multiplayer workspace, sandboxed JavaScript extensions, local test analysis, time travel debugging, runtime tracing, API testing, SQLite migration tools and a live UI inspector. Developer preview."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Atlas IDE","author":{"@type":"Organization","name":"Noryn System Ltd","url":"https://norynsystem.com/"},"applicationCategory":"DeveloperApplication","operatingSystem":"macOS 26 or later on Apple silicon","softwareVersion":"2.0.0-rc.19","url":"https://varianykdanil.github.io/Atlas-Downloads/","image":"https://varianykdanil.github.io/Atlas-Downloads/atlas.png","screenshot":"https://varianykdanil.github.io/Atlas-Downloads/media/Summit.jpg","downloadUrl":"https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.19/Atlas.zip","releaseNotes":"https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.19","description":"Native macOS development workspace with Git branch switching, worktree creation, reviewed commits, pushes and inline pull request comments, member completion, Test Loop, Python unittest coverage and debugging, language packs for TypeScript, React, Python and Swift, project symbols, selective replacement across files, nested Git ignores, indexed search, a paged viewer for large files, Unified Workbench, dockable tools, optional local editor recovery, GitHub Release Studio, GitHub Actions Studio, Pull Request Studio, Review Studio, Merge Studio, Git Studio, Universal Debugger, Visual App Builder, standalone HTML export, Atlas Intelligence 2.0, downloadable project tools, a zoomable canvas, visual task pipelines, customizable Home profiles, an editor, terminals, local Docker deployments, a multiplayer workspace, sandboxed JavaScript extensions, local test analysis, time travel debugging, runtime tracing, API testing, SQLite migration tools and a live UI inspector. Developer preview."}
 </script>
 </head>
 <body id="overview">
@@ -79,7 +89,7 @@
 <div class="wrap mast">
 <a href="#overview" class="brand" aria-label="Atlas home"><svg aria-hidden="true" class="icon "><use href="#logo"/></svg>Atlas</a>
 <nav id="navigation" aria-label="Main">
-<a href="#overview">Overview</a><a href="#showcase">Showcase</a><a href="#playground">Playground</a><a href="#tools">Tools</a><a href="#guide">Get started</a><a href="#faq">FAQ</a>
+<a href="#tour">Tour</a><a href="#performance">Performance</a><a href="#playground">Playground</a><a href="#showcase">Gallery</a><a href="#tools">Tools</a><a href="#faq">FAQ</a>
 </nav>
 <div class="utilities">
 <a class="repo" href="https://github.com/VarianykDanil/Atlas-Downloads" aria-label="Atlas downloads on GitHub"><svg aria-hidden="true" class="icon "><use href="#gh"/></svg></a>
@@ -95,14 +105,15 @@
 </div>
 <div class="wrap hero-layout">
 <div class="intro">
-<a class="frost release" href="#demo-63"><span class="spark"></span>Try GitHub Workflow <svg aria-hidden="true" class="icon "><use href="#next"/></svg></a>
+<a class="frost release" href="#performance" aria-label="Benchmark results. Atlas RC 19 looked up and filtered 20,001 local branch names in 33 milliseconds at the median."><span class="spark"></span>Branch lookup · 33 ms median <svg aria-hidden="true" class="icon "><use href="#next"/></svg></a>
 <h1 id="hero-title">Atlas IDE</h1>
-<p>Code, test and review in one Mac workspace. Check the exact commit before you push it.</p>
+<p><a href="#write">Code</a>, <a href="#test">test</a>, <a href="#review">review</a> and <a href="#push">push</a> from one native Mac workspace.</p>
 <div class="actions">
 <a href="#installation" class="cta shine" data-download><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download for Mac</a>
 <a href="#playground" class="cta frost"><svg aria-hidden="true" class="icon "><use href="#play"/></svg>Try the demos</a>
 </div>
 <div class="compat">Apple silicon <span></span> macOS 26+ <span></span> 2.0 RC 19 preview</div>
+<div class="hero-credit">Built by the team at <a href="https://norynsystem.com/">Noryn System Ltd</a></div>
 </div>
 <div class="sculpture" aria-hidden="true">
 <img class="piece left" src="media/left.webp" width="569" height="792" alt="" draggable="false" fetchpriority="high">
@@ -114,22 +125,186 @@
 </div>
 </section>
 
-<section id="showcase" aria-label="Atlas screenshots" class="wrap showcase">
-<div class="gallery">
-<div class="screen" id="screen">
-<button class="inspect" id="expand" aria-label="Open full-size screenshot">
-<img src="./media/tour.webp" srcset="./media/tour-small.webp 990w, ./media/tour.webp 2200w" sizes="(max-width:710px) 94vw, (max-width:1370px) 86vw, 1180px" decoding="async" fetchpriority="low" width="2200" height="1377" id="capture" alt="Seven selections in Summit with IDE Core tools open">
-<span class="lamps" aria-hidden="true"><b></b><b></b><b></b></span>
-<span class="round frost magnify"><svg aria-hidden="true" class="icon "><use href="#zoom"/></svg></span>
-</button>
-</div>
-</div>
-<div id="scenes" class="chooser" role="group" aria-label="Choose an Atlas screenshot"></div>
-<div class="story" aria-live="polite">
-<div><h2 id="story-title">One edit. Seven places.</h2>
-<p id="story-detail">Select matching words in Summit, type once and undo the entire change in a single step.</p></div>
-<a id="story-try" href="#demo-33" class="textlink">Try the editor <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
-</div>
+<section id="tour" aria-label="Parcels project tour" class="tour wrap">
+  <div class="tour-pin">
+    <div class="tour-frame">
+      <div class="tour-window" aria-hidden="true">
+        <div class="tour-bar">
+          <i class="traffic"></i><svg class="icon"><use href="#workbench"/></svg>
+          <b>Parcels</b><span class="tour-ref"><svg class="icon"><use href="#github-workflow"/></svg>fix/free-shipping</span>
+          <span class="tour-run"><svg class="icon"><use href="#play"/></svg> Run tests</span>
+          <svg class="icon"><use href="#gh"/></svg>
+        </div>
+        <div class="tour-workspace">
+          <div class="tour-files">
+            <strong>Explorer</strong>
+            <div><svg class="icon"><use href="#next"/></svg> Parcels</div>
+            <span class="file-now"><i>py</i> delivery.py</span>
+            <span><i>py</i> cart.py</span>
+            <span><i>py</i> test_fees.py</span>
+            <span><i>#</i> README.md</span>
+            <div class="tour-git"><svg class="icon"><use href="#github-workflow"/></svg> Source control</div>
+            <span><i>py</i> delivery.py <em>M</em></span>
+          </div>
+          <div class="tour-pane">
+            <div class="tour-tabs"><span><i>py</i> delivery.py <svg class="icon"><use href="#close"/></svg></span><span><i>py</i> test_fees.py</span><svg class="icon"><use href="#workbench"/></svg></div>
+            <div class="tour-crumbs">Parcels　/　delivery.py　/　<span>delivery_fee</span></div>
+            <div class="tour-code">
+              <div><b>def</b> <strong>delivery_fee</strong>(subtotal):</div>
+              <div class="old">    <b>return</b> <em>0</em> <b>if</b> subtotal <mark>&gt;</mark> <em>5000</em> <b>else</b> <em>500</em></div>
+              <div class="line-now">    <b>return</b> <em>0</em> <b>if</b> subtotal <mark>&gt;<span class="equals">=</span></mark> <em>5000</em> <b>else</b> <em>500</em></div>
+              <div></div>
+              <div class="comment"># Free delivery from £50</div>
+              <div>cart = <em>5000</em></div>
+              <div>fee = <strong class="typing">delivery_fee</strong>(cart)</div>
+            </div>
+            <div class="tour-log">
+              <div class="console-tabs"><span>Terminal</span><span>Tests</span><span>GitHub</span></div>
+              <div class="console-step" data-screen="0">
+                <div><em>❯</em> python3 -m unittest test_fees</div>
+                <div class="bad">FAIL　 test_free_at_threshold</div>
+                <div>Expected £0.00　 ·　 Received £5.00</div>
+              </div>
+              <div class="console-step" data-screen="1">
+                <div><em>✓</em>　£49.99　　delivery fee　 £5.00</div>
+                <div><em>✓</em>　£50.00　　delivery fee　 £0.00</div>
+                <div><em>✓</em>　£50.01　　delivery fee　 £0.00</div>
+              </div>
+              <div class="console-step" data-screen="2">
+                <div><em>+</em> 1 addition　 <span class="bad">−</span> 1 deletion</div>
+                <div>Include £50 orders in free delivery</div>
+                <div><em>✓</em> Committed　 bc51d27</div>
+              </div>
+              <div class="console-step" data-screen="3">
+                <div><em>✓</em> Verified bc51d27　 ·　 3 tests passed</div>
+                <div>❯ git push origin fix/free-shipping</div>
+                <div><em>✓</em> Remote matches bc51d27</div>
+              </div>
+            </div>
+            <div class="tour-verification">
+              <svg class="icon"><use href="#gh"/></svg>
+              <div><strong>GitHub Workflow</strong><span>fix/free-shipping</span></div>
+              <div class="tour-track"><i></i><i></i><i></i></div>
+              <small>Commit</small><small>Verify</small><small>Push</small>
+            </div>
+          </div>
+        </div>
+        <div class="tour-status"><svg class="icon"><use href="#github-workflow"/></svg> fix/free-shipping <span>Ln 2, Col 29　　 UTF-8　　 Python</span></div>
+      </div>
+      <div class="tour-controls">
+        <div role="group" aria-label="Tour chapters"><button>Code</button><button>Test</button><button>Review</button><button>Push</button></div>
+        <button class="round frost" id="tour-replay" aria-label="Replay chapter"><svg class="icon" aria-hidden="true"><use href="#reset-icon"/></svg></button>
+        <button class="round frost" id="tour-prev" aria-label="Previous chapter"><svg class="icon flip" aria-hidden="true"><use href="#next"/></svg></button>
+        <button class="round frost" id="tour-next" aria-label="Next chapter"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="tour-steps">
+    <article id="write"><div><div class="eyebrow">01　/　Code</div>
+      <h2>Find the extra £5.</h2>
+      <p>Parcels promises free delivery from £50. At exactly £50 the checkout still adds a fee. Follow the failing test straight to the line that decides the price.</p>
+      <a class="textlink" href="#demo-58">Explore the workbench <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div></article>
+    <article id="test"><div><div class="eyebrow">02　/　Test</div>
+      <h2>Fix it with one character.</h2>
+      <p>Change <code>&gt;</code> to <code>&gt;=</code>. Run the tests again on save. See what happens a penny below the limit, right on it and a penny above.</p>
+      <a class="textlink" href="#demo-62">Try Test Loop <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div></article>
+    <article id="review"><div><div class="eyebrow">03　/　Review</div>
+      <h2>Read the diff.</h2>
+      <p>Compare both versions of the rule. Stage the line you changed, check the commit message and leave unrelated edits in your working copy.</p>
+      <a class="textlink" href="#demo-52">Open Git Studio <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div></article>
+    <article id="push"><div><div class="eyebrow">04　/　Push</div>
+      <h2>Ship what passed.</h2>
+      <p>Atlas checks the exact commit before you push. If the branch moves, verification expires. After the push, Atlas checks the remote revision too.</p>
+      <a class="textlink" href="#demo-63">Try GitHub Workflow <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div></article>
+  </div>
+</section>
+
+<section id="performance" class="wrap" aria-labelledby="perf-title">
+  <div class="eyebrow">Performance　/　Apple M3 Pro</div>
+  <div class="heading">
+    <h2 id="perf-title">Atlas on the clock.</h2>
+    <p>Compare 38 timings across Atlas releases. Each test ran 30 times on one Mac. Results apply to the selected task.</p>
+  </div>
+  <div class="instruments" hidden>
+    <div class="bench-modes" role="group" aria-label="Featured benchmarks">
+      <button data-test="branch">Git branches</button><button data-test="completion">Completion</button><button data-test="python">Python tests</button><button data-test="workspace-first">Workspace search</button><button data-test="insert-bitmap">Editor</button><button data-test="viewer">Large files</button>
+    </div>
+    <div class="cluster">
+      <div class="tach" aria-hidden="true">
+        <svg viewBox="0 0 500 414" fill="none">
+          <defs>
+            <linearGradient id="spectrum" x1="0" x2="1" y1=".8" y2=".6">
+              <stop stop-color="#58efff"/><stop offset=".4" stop-color="#599dff"/><stop offset=".72" stop-color="#ac93ff"/><stop offset="1" stop-color="#ff89b7"/>
+            </linearGradient>
+            <linearGradient id="pointer-tip" x2="0" y2="1">
+              <stop stop-color="#ffeada"/><stop offset=".16" stop-color="#ff8a62"/><stop offset="1" stop-color="#ff415e"/>
+            </linearGradient>
+            <radialGradient id="pin-light" cx=".38" cy=".3" r=".72">
+              <stop stop-color="#586580"/><stop offset=".75" stop-color="#191e30"/><stop offset="1" stop-color="#0f1220"/>
+            </radialGradient>
+          </defs>
+          <path class="scale-base" d="M56.01 342 A224 224 0 1 1 443.99 342" stroke-width="7" stroke-linecap="round" stroke="#ffffff13"/>
+          <path class="lit-arc" d="M56.01 342 A224 224 0 1 1 443.99 342" stroke-width="7" stroke-linecap="round" stroke="url(#spectrum)" pathLength="1" stroke-dasharray="1"/>
+          <g class="tick-marks"></g>
+          <g class="gauge-labels"></g>
+          <g class="needle">
+            <path d="M249 34h2l5 193-3 17h-6l-3-17Z" fill="url(#pointer-tip)"/>
+            <path d="M250 35v187h-5Z" fill="#ffdab2" opacity=".44"/>
+          </g>
+          <circle cx="250" cy="230" r="19" fill="#090e19" stroke="#8f9eb9" stroke-width="1.5"/>
+          <circle cx="250" cy="230" r="13" fill="url(#pin-light)"/>
+          <text id="readout" x="250" y="332"></text>
+          <text id="gauge-unit" x="250" y="366"></text>
+        </svg>
+      </div>
+      <div class="instrument-panel">
+        <div class="metric-title"><span id="build"></span><div role="group" aria-label="Timing statistic"><button aria-pressed="true">Median</button><button aria-pressed="false" title="95th percentile">P95</button></div></div>
+        <div class="bench-select"><select id="bench-choice" aria-label="Select a benchmark"></select><svg class="icon" aria-hidden="true"><use href="#next"/></svg></div>
+        <div id="measurements" aria-live="polite" aria-atomic="true">
+          <div class="timing"><span>Atlas</span><strong></strong><i></i></div>
+          <div class="timing"><span></span><strong></strong><i></i></div>
+          <p id="summary-time"></p><span class="sr-bench"></span>
+        </div>
+        <p id="context"></p>
+        <div class="sources"><a id="bench-source">Source</a><a href="https://github.com/VarianykDanil/Atlas-Downloads/blob/main/benchmarks/README.md">Methodology</a><button id="bench-copy"><svg class="icon" aria-hidden="true"><use href="#link"/></svg> Share</button></div>
+      </div>
+    </div>
+    <details id="bench-all">
+      <summary>All benchmark results <span>38</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></summary>
+      <p>Lower times are faster. Median is the middle time. P95 is the time at or below which 95% of runs finished. Select a test for the full setup. A dash marks an Atlas-only result.</p>
+      <table>
+        <thead><tr><th scope="col">Test</th><th scope="col">Atlas (ms)</th><th scope="col">Comparison</th><th scope="col">Time (ms)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+  </div>
+  <p class="bench-fallback">Median branch lookup took 33.32 ms in Atlas RC 19 and 495.90 ms via the VS Code Git API, which also returns commit metadata. <a class="textlink" href="https://github.com/VarianykDanil/Atlas-Downloads/blob/main/benchmarks/README.md">See every result and test setup →</a></p>
+</section>
+
+<section id="languages" class="wrap section language-lab" aria-labelledby="language-title">
+  <div class="language-copy">
+    <div class="eyebrow">Member completion</div>
+    <h2 id="language-title">What comes after the dot?</h2>
+    <p>Switch languages and choose a suggestion to see how the same string changes. This example uses four of Atlas’s 25 language modes.</p>
+    <a class="textlink" href="#demo-62">Try the completion demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="language-stage">
+    <div class="code-sheet">
+      <div id="language-tabs" role="group" aria-label="Example language">
+        <button aria-pressed="true">Python</button><button aria-pressed="false">TypeScript</button><button aria-pressed="false">Swift</button><button aria-pressed="false">Rust</button>
+      </div>
+      <div class="sample-lines" aria-hidden="true">
+        <div><span id="declaration"></span>title = <b>"Atlas"</b><span id="punctuation"></span></div>
+        <div><span class="sample-expression">title.<span id="method"></span></span></div>
+      </div>
+      <div class="sample-result"><span>Result</span><output aria-live="polite" id="sample-output">Choose a suggestion</output></div>
+    </div>
+    <div id="completions" role="group" aria-label="String suggestions"></div>
+  </div>
 </section>
 
 <section class="wrap section enter" id="playground">
@@ -156,6 +331,30 @@
 </div>
 </div>
 <noscript>Enable JavaScript to use the interactive demos. The Atlas ZIP and installation guide are available below.</noscript>
+</section>
+
+<section id="showcase" aria-label="Atlas screenshots" class="wrap showcase section">
+<div class="eyebrow">Gallery　/　21 screenshots</div>
+<div class="heading"><h2>Inside Atlas.</h2><p>Browse real screenshots from the Mac app. Select an image to see the details at full size.</p></div>
+<div class="gallery">
+<div class="screen" id="screen">
+<button class="inspect" id="expand" aria-label="Open full-size screenshot">
+<img src="./media/tour.webp" srcset="./media/tour-small.webp 990w, ./media/tour.webp 2200w" sizes="(max-width:710px) 94vw, (max-width:1370px) 86vw, 1180px" loading="lazy" decoding="async" fetchpriority="low" width="2200" height="1377" id="capture" alt="Seven selections in Summit with IDE Core tools open">
+<span class="lamps" aria-hidden="true"><b></b><b></b><b></b></span>
+<span class="round frost magnify"><svg aria-hidden="true" class="icon "><use href="#zoom"/></svg></span>
+</button>
+</div>
+</div>
+<div class="gallery-nav">
+<button class="frost round" id="gallery-prev" aria-label="Previous gallery image"><svg class="icon flip" aria-hidden="true"><use href="#next"/></svg></button>
+<div id="scenes" class="chooser" role="group" aria-label="Choose an Atlas screenshot"></div>
+<button class="frost round" id="gallery-next" aria-label="Next gallery image"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+</div>
+<div class="story" aria-live="polite">
+<div><h2 id="story-title">One edit. Seven places.</h2>
+<p id="story-detail">Select matching words in Summit, type once and undo the entire change in a single step.</p></div>
+<a id="story-try" href="#demo-33" class="textlink">Try the editor <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
+</div>
 </section>
 
 <section class="section wrap" id="tools" aria-labelledby="tools-title">
@@ -200,7 +399,7 @@
 </section>
 
 <section class="section wrap more enter" id="faq">
-<div><div class="eyebrow">FAQ</div><h2>Before you install.</h2></div>
+<div><div class="eyebrow">FAQ</div><h2>Before you install.</h2><label class="lookup" hidden><svg aria-hidden="true" class="icon"><use href="#search"/></svg><input type="search" id="faq-search" aria-label="Search questions and answers" placeholder="Search questions" autocomplete="off"></label></div>
 <div class="questions">
 <details open><summary>Which Macs can run Atlas?</summary><p>The 2.0 RC 19 preview runs on Apple silicon Macs with macOS 26 or later. Intel Macs aren’t supported by this build.</p></details>
 <details><summary>Why might macOS block Atlas?</summary><p>This preview is ad hoc signed. It has no Developer ID signature or Apple notarization. Gatekeeper may block it. Read <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> and open software only if you trust its source.</p></details>
@@ -258,7 +457,7 @@
 </div>
 </section>
 </main>
-<footer><div class="wrap"><a href="#overview" class="brand"><svg aria-hidden="true" class="icon "><use href="#logo"/></svg>Atlas</a><a href="https://github.com/VarianykDanil/Atlas-Downloads">GitHub <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases">Releases <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a><a href="#tools">Project tools</a><a href="#overview">Back to top <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></div></footer>
+<footer><div class="wrap"><a href="#overview" class="brand"><svg aria-hidden="true" class="icon "><use href="#logo"/></svg>Atlas</a><a href="https://github.com/VarianykDanil/Atlas-Downloads">GitHub <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases">Releases <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a><a href="#guide">Get started</a><a href="#overview">Back to top <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></div><div class="maker wrap"><span>Atlas IDE</span>Designed and built by the team at <a href="https://norynsystem.com/">Noryn System Ltd <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div></footer>
 <dialog id="image-modal" aria-label="Screenshot viewer">
 <div class="image-bar"><button class="round frost" id="prev-img" aria-label="Previous screenshot"><svg aria-hidden="true" class="icon flip"><use href="#next"/></svg></button><strong id="image-name"></strong><button class="round frost" id="next-img" aria-label="Next screenshot"><svg aria-hidden="true" class="icon "><use href="#next"/></svg></button><button class="round frost" data-close aria-label="Close screenshot"><svg aria-hidden="true" class="icon "><use href="#close"/></svg></button></div>
 <a id="original" href="./Summit.png" target="_blank" rel="noopener" aria-label="Open original image in new tab"><img id="detail-image" alt=""></a>
@@ -274,6 +473,6 @@
 <a href="#verify" id="check-link">Checksum and installation steps <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
 </dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="./preview.js?v=63.0"></script>
+<script type="module" src="./preview.js?v=63.1"></script>
 </body>
 </html>

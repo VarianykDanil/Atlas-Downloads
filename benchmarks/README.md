@@ -1,0 +1,109 @@
+# Atlas performance measurements
+
+[Explore the timings on the website](https://varianykdanil.github.io/Atlas-Downloads/#performance) · [Download the chart data](results.json)
+
+The Atlas team at Noryn System Ltd measured individual operations on one Apple M3 Pro Mac with 18 GiB of memory, macOS 27.3.1 and VS Code 1.148.0. These results describe specific release candidates. They cannot establish overall IDE speed, speed on other hardware or the time from a physical keypress to a visible change.
+
+Each row gives the **median / 95th percentile in milliseconds** after an excluded warm-up. Lower times mean less waiting. The median averages samples 15 and 16 in sorted order. The 95th percentile is sample 29 of 30. A dash indicates a standalone Atlas timing. The website uses the recorded precision before rounding for display.
+
+## Git, completion and language tools
+
+| Test | Atlas median / p95 | Comparison | Median / p95 |
+| --- | ---: | --- | ---: |
+| Branch lookup | 33.32 / 61.93 | VS Code Git API | 495.90 / 619.47 |
+| Cached branch filter | 0.039 / 0.077 | JavaScript filter | 0.250 / 0.276 |
+| TypeScript completion | 0.32 / 0.63 | VS Code TypeScript | 4.55 / 8.16 |
+| TypeScript with 107 routes | 1.69 / 1.82 | VS Code TypeScript | 5.08 / 5.64 |
+| Python test run | 79.22 / 131.21 | VS Code Tasks API | 373.74 / 384.13 |
+| Edit preparation | 0.85 / 0.92 | Atlas RC 16 | 14.52 / 17.48 |
+
+- **RC 19** · [Git samples](rc19.json). We alternated request order in an open repository with 20,001 packed local branches. Each fresh query reads Git. Atlas indexes names. The VS Code Git API also returns commit metadata, and our script filters the names. In the cached test, a linear JavaScript scan of preloaded names serves as the baseline. All 60 ordered answers matched. The timer excludes GitHub network requests, startup and the branch menu.
+- **RC 18** · [TypeScript samples](rc18.json). Both providers returned four correct names and insertion edits in each warm request. The first file was 177–178 bytes. The second added 107 route records for a total of 8,222–8,223 bytes. Atlas scans nearby text, while VS Code can resolve project types. Timing ends before later Atlas language server results, drawing or insertion. More complex types may need server analysis.
+- **RC 17** · [Task and edit samples](rc17.json). We used Python 3.13.7 with the same working directory, interpreter and three tests, alternating the order. Both tools caught an intentional failure outside timing. The clock ran until exit status arrived. The separate edit test compared two Atlas versions, RC 16 first. It measured line indexing and computing one character change in 1 MiB of ASCII text. It excluded transmission, server analysis and drawing.
+
+## Workspace search
+
+| Test | Atlas median / p95 | Comparison | Median / p95 |
+| --- | ---: | --- | ---: |
+| First workspace result | 523.53 / 936.00 | VS Code Search API | 938.52 / 2,072.34 |
+| Full workspace search | 857.09 / 1,186.24 | VS Code Search API | 938.64 / 2,072.66 |
+
+RC 16 ran 30 different whole-word queries on 100,000 generated two-line Python files with one expected match each. The test checked the file, line and preview. Atlas started a new process with an empty index each time. VS Code stayed open and ran the proposed workspace text search API. First result measures arrival of the first line or callback. The full search includes process exit or API completion.
+
+## Search engines
+
+| Test | Atlas median / p95 | Comparison | Median / p95 |
+| --- | ---: | --- | ---: |
+| Fresh text search | 724.44 / 1,405.61 | VS Code’s ripgrep | 702.34 / 1,134.10 |
+| Fresh marker search | 728.48 / 1,767.44 | VS Code’s ripgrep | 712.43 / 1,167.54 |
+| Early match | 22.41 / 32.38 | VS Code’s ripgrep | 303.87 / 849.49 |
+| Indexed text search | 0.87 / 3.42 | — | — |
+| Indexed filename | 2.33 / 4.93 | — | — |
+| Indexed early match | 0.68 / 1.51 | — | — |
+
+RC 16 used six readers and 128 files per batch on the same 100,000 files. The first three rows compare fresh processes with a warm macOS filesystem cache. VS Code’s bundled ripgrep 15.0.0 ran directly. We paired identical queries and alternated which process ran first. Both engines had to return the right line. The early match falls in the second directory by name, so traversal order affects the first line.
+
+The final three rows cover a retained Atlas process. Its initial scan and index build took 2,022.25 ms in one observation before warm-up. Video encoding ran during some of the release test. The run began on AC power.
+
+## Earlier search run
+
+| Test | Atlas median / p95 | Comparison | Median / p95 |
+| --- | ---: | --- | ---: |
+| Fresh text search | 504.55 / 801.48 | VS Code’s ripgrep | 627.80 / 712.18 |
+| Fresh marker search | 499.16 / 739.11 | VS Code’s ripgrep | 627.36 / 695.39 |
+| Early match | 15.91 / 21.40 | VS Code’s ripgrep | 167.36 / 454.30 |
+| Indexed text search | 0.53 / 1.17 | — | — |
+| Indexed filename | 2.05 / 2.68 | — | — |
+| Indexed early match | 0.55 / 0.75 | — | — |
+
+This earlier RC 16 run used battery power before a file watcher fix. The retained process took 1,913.51 ms on its first search. There were no ignore files or edits during either search run. Background activity and power conditions differed, so neither change alone explains the timing differences.
+
+## Earlier index
+
+| Test | Atlas median / p95 | Comparison | Median / p95 |
+| --- | ---: | --- | ---: |
+| Fresh marker | 815.55 / 1,520.36 | VS Code’s ripgrep | 615.22 / 729.86 |
+| Indexed search | 0.47 / 1.70 | VS Code’s ripgrep | 625.08 / 721.25 |
+| Indexed filename | 1.56 / 6.09 | VS Code Files API | 73.79 / 116.26 |
+| Repeated marker | 0.42 / 0.99 | — | — |
+
+RC 15 used the 100,000-file project with six readers and warm filesystem caches. Building the retained index and finding its first marker took 2,387.44 ms once before warm-up. The indexed rows exclude that cost and favor selective searches. The text comparison launches ripgrep for each scan. The filename comparison uses VS Code’s workspace file API with a filename pattern. Measurements exclude results rendering, ranking and preview loading. In a separate fresh marker run, peak resident memory was 32.31 MiB for Atlas and 8.94 MiB for ripgrep, one observation each.
+
+## Three editor panes
+
+| Test | Atlas median / p95 | Comparison | Median / p95 |
+| --- | ---: | --- | ---: |
+| Insert and redraw | 3.81 / 4.35 | Atlas RC 14 | 95.85 / 98.52 |
+| Delete and redraw | 3.49 / 3.95 | Atlas RC 14 | 82.78 / 84.11 |
+| Insert action | 0.46 / 0.56 | Atlas RC 14 | 92.39 / 95.07 |
+| Delete action | 0.43 / 0.55 | Atlas RC 14 | 79.50 / 80.50 |
+| Paced insert and redraw | 5.63 / 6.02 | — | — |
+| Paced delete and redraw | 5.58 / 5.74 | — | — |
+| Paced insert action | 0.82 / 0.89 | — | — |
+| Paced delete action | 0.76 / 0.89 | — | — |
+
+The native debug test opened the same 1 MiB ASCII Python file in three views. It inserted a character on line 10 and then removed it. The action timer covers the synchronous edit. The redraw timer includes drawing to an offscreen bitmap. The RC 14 and RC 15 comparison used back-to-back edits. The paced RC 15 run waited 40 ms before each edit.
+
+A separate VS Code extension measured acknowledgement across its extension boundary, with an insert median / p95 of 1.87 / 2.93 ms and a delete median / p95 of 2.09 / 3.02 ms. Those timings include extension communication and omit rendering. They have no equivalent Atlas timer here, so they appear separately.
+
+## Large file preview
+
+| Test | Atlas median / p95 | Comparison | Median / p95 |
+| --- | ---: | --- | ---: |
+| Open a 100 MiB log | 47.08 / 50.11 | — | — |
+
+The RC 15 debug viewer mounted a generated log and rendered its first 32 KiB page to an 800 × 380 offscreen image. The first mount took 289.86 ms. The row above covers the next 30 mounts with a warm filesystem cache.
+
+## Original workbench
+
+These exploratory RC 13 timings predate the search index and editor upgrades. Other work was running on the Mac. They establish the original baseline and do not measure the current release.
+
+| Test | Atlas median / p95 | Comparison | Median / p95 |
+| --- | ---: | --- | ---: |
+| Small project · RC 13 | 9.76 / 12.35 | VS Code’s ripgrep | 6.74 / 8.67 |
+| Large project · RC 13 | 4467.12 / 6494.67 | VS Code’s ripgrep | 640.50 / 705.59 |
+| First editable view | 267.78 / 320.19 | — | — |
+| Insert in checkout | 10.71 / 15.17 | — | — |
+| Switch to Problems | 14.90 / 18.41 | — | — |
+
+Each search launched a new process, looked for one exact case-sensitive match in generated Python files and waited for the result and exit. The filesystem cache was warm. Both tools found the expected match. The editor probe used a 720 × 480 point offscreen panel. It verified changed pixels and the unsaved text after switching tools. Its peak memory including temporary images was 90.12 MiB at the median and 91.33 MiB at p95. It did not measure the full application.

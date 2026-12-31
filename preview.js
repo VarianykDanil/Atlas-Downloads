@@ -1,3 +1,4 @@
+import {tour,languages} from './tour.js?v=63.1'
 import {crystal} from './crystal.js?v=33.1.2'
 import {startPlayground} from './playground.js?v=63.0'
 
@@ -26,13 +27,15 @@ function setMotion(paused){
   motionKey.setAttribute('aria-label',motionKey.title)
   document.dispatchEvent(new Event('atlas-motion'))
 }
+let userPaused=false
 motionKey.onclick=()=>{
-  setMotion(!motion.paused)
+  userPaused=!motion.paused
+  setMotion(userPaused)
   try{localStorage.setItem('atlas-web-motion',motion.paused?'pause':'play')}catch{}
 }
-try{if(localStorage.getItem('atlas-web-motion')==='pause')motion.paused=true}catch{}
-setMotion(motion.paused)
-reduce.addEventListener('change',()=>setMotion(reduce.matches))
+try{userPaused=localStorage.getItem('atlas-web-motion')==='pause'}catch{}
+setMotion(userPaused || reduce.matches)
+reduce.addEventListener('change',()=>setMotion(userPaused || reduce.matches))
 crystal(one('.sculpture'),motion)
 
 // Browser-managed crossings instead of measuring and tilting the page on scroll.
@@ -55,7 +58,7 @@ if('IntersectionObserver' in window){
         else inBand.delete(e.target)
       }
       // Below FAQ the installation footer has no dedicated navigation link.
-      const current=inBand.size?sections.findLastIndex(s=>inBand.has(s)):sections.length-1
+      const current=inBand.size?sections.findLastIndex(s=>inBand.has(s)):-1
       links.forEach((link,i)=>{
         if(i===current)link.setAttribute('aria-current','location')
         else link.removeAttribute('aria-current')
@@ -137,6 +140,7 @@ function choose(n){
       capture.src='./media/tour.webp'
     }
   }else{
+    capture.loading='eager'
     capture.removeAttribute('srcset')
     capture.src=source
     const current=slide
@@ -148,6 +152,10 @@ function choose(n){
   one('#story-try').href='#demo-'+id
   one('#story-try').innerHTML=(slide===0?'Try the editor':'Try this demo')+icon('arrow')
   all('#scenes button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===slide)))
+  const active=all('#scenes button')[slide]
+  const strip=one('#scenes')
+  if(active.offsetLeft<strip.scrollLeft || active.offsetLeft+active.offsetWidth>strip.scrollLeft+strip.clientWidth)
+    strip.scrollTo({left:active.offsetLeft+(active.offsetWidth-strip.clientWidth)/2,behavior:motion.paused?'instant':'smooth'})
   if(lightbox.open){
     one('#detail-image').src=source
     one('#detail-image').alt=alt
@@ -161,6 +169,8 @@ photos.forEach(([label,,symbol],index)=>{
   b.addEventListener('click',()=>choose(index))
   one('#scenes').append(b)
 })
+one('#gallery-prev').onclick=()=>choose(slide-1)
+one('#gallery-next').onclick=()=>choose(slide+1)
 one('#expand').onclick=()=>{lightbox.showModal();choose(slide)}
 one('#next-img').onclick=()=>choose(slide+1)
 one('#prev-img').onclick=()=>choose(slide-1)
@@ -187,3 +197,42 @@ choose(0)
 startPlayground({one,all,icon,toast})
 // A direct demo link can move the page before the first observer delivery.
 if(location.hash.startsWith('#demo-') && window.scrollY>30)mast.classList.add('solid')
+
+// Keep all answers in the document for search engines and non-scripted visits.
+const answers=all('#faq details')
+const query=one('#faq-search')
+const more=document.createElement('button')
+more.className='textlink'
+const none=document.createElement('p')
+none.textContent='No matching questions. Try a different search.'
+one('.questions').append(none,more)
+let expanded=false
+function questions(){
+  const term=query.value.trim().toLowerCase()
+  let count=0
+  for(const answer of answers){
+    const match=!term || answer.textContent.toLowerCase().includes(term)
+    answer.hidden=!match || (!term && !expanded && count>=6)
+    if(match)count++
+  }
+  none.hidden=!!count
+  more.hidden=!!term
+  more.setAttribute('aria-expanded',String(expanded))
+  more.textContent=expanded?'Show fewer questions':'Show all '+count+' questions'
+}
+query.closest('label').hidden=false
+query.oninput=questions
+more.onclick=()=>{
+  expanded=!expanded
+  questions()
+  if(!expanded)one('#faq').scrollIntoView()
+}
+questions()
+
+tour(motion)
+languages(motion)
+import('./performance.js?v=63.1').then(module=>module.dashboard({motion,toast})).catch(()=>{
+  // The static benchmark and full methods link remain available offline.
+  one('.instruments').hidden=true
+  one('.bench-fallback').hidden=false
+})
