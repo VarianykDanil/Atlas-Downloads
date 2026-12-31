@@ -4,12 +4,12 @@ const groups=[
   ['Editor','code',['33','62','61','60','59','55','54','53','52','51','03','50','35','36','05','09.5','06','04','07']],
   ['Workspace','network',['58','48','45','43','42','34','01','02','08','09','10','11','12','18']],
   ['Data & agents','fork',['49','41','38','37','db','14','15','16','17']],
-  ['Delivery','trace',['57','56','47','46','44','40','39','24','25','26','27']],
+  ['Delivery','trace',['63','57','56','47','46','44','40','39','24','25','26','27']],
   ['Monitoring','pulse',['28','29','30','31','32']],
   ['Linux & remote','speed',['13','19','20','21','22','23']]
 ]
 const ids=groups.flatMap(([, ,ids])=>ids)
-const icons={db:'db','37':'db','35':'fork','36':'zoom','38':'network','40':'reset-icon','41':'intelligence','42':'engine','43':'multiplayer','44':'infra','45':'home-tools','46':'pipeline','47':'fix-check','48':'canvas-work','49':'intelligence','50':'app-builder','51':'debugger','52':'git-studio','53':'merge-studio','54':'review-studio','55':'pull-studio','56':'actions-studio','57':'release-studio','58':'workbench','59':'performance-editor','60':'project-engine','61':'language-packs','62':'test-loop'}
+const icons={db:'db','37':'db','35':'fork','36':'zoom','38':'network','40':'reset-icon','41':'intelligence','42':'engine','43':'multiplayer','44':'infra','45':'home-tools','46':'pipeline','47':'fix-check','48':'canvas-work','49':'intelligence','50':'app-builder','51':'debugger','52':'git-studio','53':'merge-studio','54':'review-studio','55':'pull-studio','56':'actions-studio','57':'release-studio','58':'workbench','59':'performance-editor','60':'project-engine','61':'language-packs','62':'test-loop','63':'github-workflow'}
 const styles=new Map()
 
 // A single transient CDN error should not require a manual reload of the
@@ -26,6 +26,7 @@ async function fetchExamples(name,attempt){
 
 async function fetchBundle(name,attempt){
   const query=new URLSearchParams()
+  if(name==='github-workflow')query.set('v','63')
   if(name==='test-loop')query.set('v','62')
   if(name==='language-packs')query.set('v','61')
   if(name==='project-engine')query.set('v','60')
@@ -105,6 +106,8 @@ function onDemand(id,name,description,project){
 }
 const actions=onDemand('56','GitHub Actions Studio',
   'Trace a failed test in Orbit Checkout. Search the logs, preview a rerun and compare the fix in this CI simulation.','Orbit Checkout')
+const githubWorkflow=onDemand('63','GitHub Workflow',
+  'An order worth £50 still costs £5 to ship. Review the staged fix, verify the commit and push it to a simulated local remote. Try branch switching, worktrees and inline review.','Parcels')
 const testLoop=onDemand('62','Test Loop',
   'Why is Saturday a workday? Debug a Python test, inspect the date and try member completion after a dot to fix the weekend rule. This simulation stays in your tab.','Weekend Pass')
 const languagePacks=onDemand('61','Language Packs',
@@ -229,6 +232,7 @@ export function startPlayground({one,all,icon,toast}){
       features.set(performanceEditor.id,performanceEditor)
       features.set(projectEngine.id,projectEngine)
       features.set(languagePacks.id,languagePacks)
+      features.set(githubWorkflow.id,githubWorkflow)
       features.set(testLoop.id,testLoop)
       catalogue=groups.flatMap(([group,symbol,ids])=>ids.map(id=>({
         ...features.get(id),group,symbol:icons[id]||symbol

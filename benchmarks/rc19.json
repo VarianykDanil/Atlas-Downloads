@@ -1,0 +1,1287 @@
+{
+  "version": "1.148.0",
+  "provider": "vscode.git",
+  "cases": {
+    "fresh": {
+      "warmup": {
+        "index": 0,
+        "first": "code",
+        "query": "ORDER-00000",
+        "code": 862.498708,
+        "atlas": 79.350792,
+        "matches": [
+          "team-000/fix-order-00000"
+        ]
+      },
+      "trials": [
+        {
+          "index": 1,
+          "first": "atlas",
+          "query": "TEAM-193",
+          "atlas": 78.842167,
+          "code": 537.415209,
+          "matches": [
+            "team-193/fix-order-00193",
+            "team-193/fix-order-01193",
+            "team-193/fix-order-02193",
+            "team-193/fix-order-03193",
+            "team-193/fix-order-04193",
+            "team-193/fix-order-05193",
+            "team-193/fix-order-06193",
+            "team-193/fix-order-07193",
+            "team-193/fix-order-08193",
+            "team-193/fix-order-09193",
+            "team-193/fix-order-10193",
+            "team-193/fix-order-11193",
+            "team-193/fix-order-12193",
+            "team-193/fix-order-13193",
+            "team-193/fix-order-14193",
+            "team-193/fix-order-15193",
+            "team-193/fix-order-16193",
+            "team-193/fix-order-17193",
+            "team-193/fix-order-18193",
+            "team-193/fix-order-19193"
+          ]
+        },
+        {
+          "index": 2,
+          "first": "code",
+          "query": "TEAM-386",
+          "code": 583.542875,
+          "atlas": 40.032209,
+          "matches": [
+            "team-386/fix-order-00386",
+            "team-386/fix-order-01386",
+            "team-386/fix-order-02386",
+            "team-386/fix-order-03386",
+            "team-386/fix-order-04386",
+            "team-386/fix-order-05386",
+            "team-386/fix-order-06386",
+            "team-386/fix-order-07386",
+            "team-386/fix-order-08386",
+            "team-386/fix-order-09386",
+            "team-386/fix-order-10386",
+            "team-386/fix-order-11386",
+            "team-386/fix-order-12386",
+            "team-386/fix-order-13386",
+            "team-386/fix-order-14386",
+            "team-386/fix-order-15386",
+            "team-386/fix-order-16386",
+            "team-386/fix-order-17386",
+            "team-386/fix-order-18386",
+            "team-386/fix-order-19386"
+          ]
+        },
+        {
+          "index": 3,
+          "first": "atlas",
+          "query": "ORDER-02463",
+          "atlas": 42.236333,
+          "code": 585.079792,
+          "matches": [
+            "team-463/fix-order-02463"
+          ]
+        },
+        {
+          "index": 4,
+          "first": "code",
+          "query": "ORDER-03284",
+          "code": 660.226584,
+          "atlas": 60.92575,
+          "matches": [
+            "team-284/fix-order-03284"
+          ]
+        },
+        {
+          "index": 5,
+          "first": "atlas",
+          "query": "TEAM-965",
+          "atlas": 61.934625,
+          "code": 619.469375,
+          "matches": [
+            "team-965/fix-order-00965",
+            "team-965/fix-order-01965",
+            "team-965/fix-order-02965",
+            "team-965/fix-order-03965",
+            "team-965/fix-order-04965",
+            "team-965/fix-order-05965",
+            "team-965/fix-order-06965",
+            "team-965/fix-order-07965",
+            "team-965/fix-order-08965",
+            "team-965/fix-order-09965",
+            "team-965/fix-order-10965",
+            "team-965/fix-order-11965",
+            "team-965/fix-order-12965",
+            "team-965/fix-order-13965",
+            "team-965/fix-order-14965",
+            "team-965/fix-order-15965",
+            "team-965/fix-order-16965",
+            "team-965/fix-order-17965",
+            "team-965/fix-order-18965",
+            "team-965/fix-order-19965"
+          ]
+        },
+        {
+          "index": 6,
+          "first": "code",
+          "query": "TEAM-158",
+          "code": 603.070708,
+          "atlas": 41.93025,
+          "matches": [
+            "team-158/fix-order-00158",
+            "team-158/fix-order-01158",
+            "team-158/fix-order-02158",
+            "team-158/fix-order-03158",
+            "team-158/fix-order-04158",
+            "team-158/fix-order-05158",
+            "team-158/fix-order-06158",
+            "team-158/fix-order-07158",
+            "team-158/fix-order-08158",
+            "team-158/fix-order-09158",
+            "team-158/fix-order-10158",
+            "team-158/fix-order-11158",
+            "team-158/fix-order-12158",
+            "team-158/fix-order-13158",
+            "team-158/fix-order-14158",
+            "team-158/fix-order-15158",
+            "team-158/fix-order-16158",
+            "team-158/fix-order-17158",
+            "team-158/fix-order-18158",
+            "team-158/fix-order-19158"
+          ]
+        },
+        {
+          "index": 7,
+          "first": "atlas",
+          "query": "ORDER-05747",
+          "atlas": 36.078167,
+          "code": 507.355542,
+          "matches": [
+            "team-747/fix-order-05747"
+          ]
+        },
+        {
+          "index": 8,
+          "first": "code",
+          "query": "ORDER-06568",
+          "code": 520.275,
+          "atlas": 36.042291,
+          "matches": [
+            "team-568/fix-order-06568"
+          ]
+        },
+        {
+          "index": 9,
+          "first": "atlas",
+          "query": "TEAM-737",
+          "atlas": 34.733417,
+          "code": 527.883875,
+          "matches": [
+            "team-737/fix-order-00737",
+            "team-737/fix-order-01737",
+            "team-737/fix-order-02737",
+            "team-737/fix-order-03737",
+            "team-737/fix-order-04737",
+            "team-737/fix-order-05737",
+            "team-737/fix-order-06737",
+            "team-737/fix-order-07737",
+            "team-737/fix-order-08737",
+            "team-737/fix-order-09737",
+            "team-737/fix-order-10737",
+            "team-737/fix-order-11737",
+            "team-737/fix-order-12737",
+            "team-737/fix-order-13737",
+            "team-737/fix-order-14737",
+            "team-737/fix-order-15737",
+            "team-737/fix-order-16737",
+            "team-737/fix-order-17737",
+            "team-737/fix-order-18737",
+            "team-737/fix-order-19737"
+          ]
+        },
+        {
+          "index": 10,
+          "first": "code",
+          "query": "TEAM-930",
+          "code": 525.612375,
+          "atlas": 40.789709,
+          "matches": [
+            "team-930/fix-order-00930",
+            "team-930/fix-order-01930",
+            "team-930/fix-order-02930",
+            "team-930/fix-order-03930",
+            "team-930/fix-order-04930",
+            "team-930/fix-order-05930",
+            "team-930/fix-order-06930",
+            "team-930/fix-order-07930",
+            "team-930/fix-order-08930",
+            "team-930/fix-order-09930",
+            "team-930/fix-order-10930",
+            "team-930/fix-order-11930",
+            "team-930/fix-order-12930",
+            "team-930/fix-order-13930",
+            "team-930/fix-order-14930",
+            "team-930/fix-order-15930",
+            "team-930/fix-order-16930",
+            "team-930/fix-order-17930",
+            "team-930/fix-order-18930",
+            "team-930/fix-order-19930"
+          ]
+        },
+        {
+          "index": 11,
+          "first": "atlas",
+          "query": "ORDER-09031",
+          "atlas": 33.110292,
+          "code": 534.48725,
+          "matches": [
+            "team-031/fix-order-09031"
+          ]
+        },
+        {
+          "index": 12,
+          "first": "code",
+          "query": "ORDER-09852",
+          "code": 503.39575,
+          "atlas": 32.97225,
+          "matches": [
+            "team-852/fix-order-09852"
+          ]
+        },
+        {
+          "index": 13,
+          "first": "atlas",
+          "query": "TEAM-509",
+          "atlas": 36.119041,
+          "code": 492.615541,
+          "matches": [
+            "team-509/fix-order-00509",
+            "team-509/fix-order-01509",
+            "team-509/fix-order-02509",
+            "team-509/fix-order-03509",
+            "team-509/fix-order-04509",
+            "team-509/fix-order-05509",
+            "team-509/fix-order-06509",
+            "team-509/fix-order-07509",
+            "team-509/fix-order-08509",
+            "team-509/fix-order-09509",
+            "team-509/fix-order-10509",
+            "team-509/fix-order-11509",
+            "team-509/fix-order-12509",
+            "team-509/fix-order-13509",
+            "team-509/fix-order-14509",
+            "team-509/fix-order-15509",
+            "team-509/fix-order-16509",
+            "team-509/fix-order-17509",
+            "team-509/fix-order-18509",
+            "team-509/fix-order-19509"
+          ]
+        },
+        {
+          "index": 14,
+          "first": "code",
+          "query": "TEAM-702",
+          "code": 528.458583,
+          "atlas": 36.798834,
+          "matches": [
+            "team-702/fix-order-00702",
+            "team-702/fix-order-01702",
+            "team-702/fix-order-02702",
+            "team-702/fix-order-03702",
+            "team-702/fix-order-04702",
+            "team-702/fix-order-05702",
+            "team-702/fix-order-06702",
+            "team-702/fix-order-07702",
+            "team-702/fix-order-08702",
+            "team-702/fix-order-09702",
+            "team-702/fix-order-10702",
+            "team-702/fix-order-11702",
+            "team-702/fix-order-12702",
+            "team-702/fix-order-13702",
+            "team-702/fix-order-14702",
+            "team-702/fix-order-15702",
+            "team-702/fix-order-16702",
+            "team-702/fix-order-17702",
+            "team-702/fix-order-18702",
+            "team-702/fix-order-19702"
+          ]
+        },
+        {
+          "index": 15,
+          "first": "atlas",
+          "query": "ORDER-12315",
+          "atlas": 37.179541,
+          "code": 525.458708,
+          "matches": [
+            "team-315/fix-order-12315"
+          ]
+        },
+        {
+          "index": 16,
+          "first": "code",
+          "query": "ORDER-13136",
+          "code": 495.709625,
+          "atlas": 34.757375,
+          "matches": [
+            "team-136/fix-order-13136"
+          ]
+        },
+        {
+          "index": 17,
+          "first": "atlas",
+          "query": "TEAM-281",
+          "atlas": 29.595667,
+          "code": 470.646792,
+          "matches": [
+            "team-281/fix-order-00281",
+            "team-281/fix-order-01281",
+            "team-281/fix-order-02281",
+            "team-281/fix-order-03281",
+            "team-281/fix-order-04281",
+            "team-281/fix-order-05281",
+            "team-281/fix-order-06281",
+            "team-281/fix-order-07281",
+            "team-281/fix-order-08281",
+            "team-281/fix-order-09281",
+            "team-281/fix-order-10281",
+            "team-281/fix-order-11281",
+            "team-281/fix-order-12281",
+            "team-281/fix-order-13281",
+            "team-281/fix-order-14281",
+            "team-281/fix-order-15281",
+            "team-281/fix-order-16281",
+            "team-281/fix-order-17281",
+            "team-281/fix-order-18281",
+            "team-281/fix-order-19281"
+          ]
+        },
+        {
+          "index": 18,
+          "first": "code",
+          "query": "TEAM-474",
+          "code": 453.463542,
+          "atlas": 29.061125,
+          "matches": [
+            "team-474/fix-order-00474",
+            "team-474/fix-order-01474",
+            "team-474/fix-order-02474",
+            "team-474/fix-order-03474",
+            "team-474/fix-order-04474",
+            "team-474/fix-order-05474",
+            "team-474/fix-order-06474",
+            "team-474/fix-order-07474",
+            "team-474/fix-order-08474",
+            "team-474/fix-order-09474",
+            "team-474/fix-order-10474",
+            "team-474/fix-order-11474",
+            "team-474/fix-order-12474",
+            "team-474/fix-order-13474",
+            "team-474/fix-order-14474",
+            "team-474/fix-order-15474",
+            "team-474/fix-order-16474",
+            "team-474/fix-order-17474",
+            "team-474/fix-order-18474",
+            "team-474/fix-order-19474"
+          ]
+        },
+        {
+          "index": 19,
+          "first": "atlas",
+          "query": "ORDER-15599",
+          "atlas": 29.01325,
+          "code": 452.4555,
+          "matches": [
+            "team-599/fix-order-15599"
+          ]
+        },
+        {
+          "index": 20,
+          "first": "code",
+          "query": "ORDER-16420",
+          "code": 466.939625,
+          "atlas": 31.710417,
+          "matches": [
+            "team-420/fix-order-16420"
+          ]
+        },
+        {
+          "index": 21,
+          "first": "atlas",
+          "query": "TEAM-053",
+          "atlas": 30.708333,
+          "code": 477.609167,
+          "matches": [
+            "team-053/fix-order-00053",
+            "team-053/fix-order-01053",
+            "team-053/fix-order-02053",
+            "team-053/fix-order-03053",
+            "team-053/fix-order-04053",
+            "team-053/fix-order-05053",
+            "team-053/fix-order-06053",
+            "team-053/fix-order-07053",
+            "team-053/fix-order-08053",
+            "team-053/fix-order-09053",
+            "team-053/fix-order-10053",
+            "team-053/fix-order-11053",
+            "team-053/fix-order-12053",
+            "team-053/fix-order-13053",
+            "team-053/fix-order-14053",
+            "team-053/fix-order-15053",
+            "team-053/fix-order-16053",
+            "team-053/fix-order-17053",
+            "team-053/fix-order-18053",
+            "team-053/fix-order-19053"
+          ]
+        },
+        {
+          "index": 22,
+          "first": "code",
+          "query": "TEAM-246",
+          "code": 450.0955,
+          "atlas": 28.665167,
+          "matches": [
+            "team-246/fix-order-00246",
+            "team-246/fix-order-01246",
+            "team-246/fix-order-02246",
+            "team-246/fix-order-03246",
+            "team-246/fix-order-04246",
+            "team-246/fix-order-05246",
+            "team-246/fix-order-06246",
+            "team-246/fix-order-07246",
+            "team-246/fix-order-08246",
+            "team-246/fix-order-09246",
+            "team-246/fix-order-10246",
+            "team-246/fix-order-11246",
+            "team-246/fix-order-12246",
+            "team-246/fix-order-13246",
+            "team-246/fix-order-14246",
+            "team-246/fix-order-15246",
+            "team-246/fix-order-16246",
+            "team-246/fix-order-17246",
+            "team-246/fix-order-18246",
+            "team-246/fix-order-19246"
+          ]
+        },
+        {
+          "index": 23,
+          "first": "atlas",
+          "query": "ORDER-18883",
+          "atlas": 28.559542,
+          "code": 481.204917,
+          "matches": [
+            "team-883/fix-order-18883"
+          ]
+        },
+        {
+          "index": 24,
+          "first": "code",
+          "query": "ORDER-19704",
+          "code": 496.080708,
+          "atlas": 30.319458,
+          "matches": [
+            "team-704/fix-order-19704"
+          ]
+        },
+        {
+          "index": 25,
+          "first": "atlas",
+          "query": "TEAM-825",
+          "atlas": 29.526625,
+          "code": 457.118584,
+          "matches": [
+            "team-825/fix-order-00825",
+            "team-825/fix-order-01825",
+            "team-825/fix-order-02825",
+            "team-825/fix-order-03825",
+            "team-825/fix-order-04825",
+            "team-825/fix-order-05825",
+            "team-825/fix-order-06825",
+            "team-825/fix-order-07825",
+            "team-825/fix-order-08825",
+            "team-825/fix-order-09825",
+            "team-825/fix-order-10825",
+            "team-825/fix-order-11825",
+            "team-825/fix-order-12825",
+            "team-825/fix-order-13825",
+            "team-825/fix-order-14825",
+            "team-825/fix-order-15825",
+            "team-825/fix-order-16825",
+            "team-825/fix-order-17825",
+            "team-825/fix-order-18825",
+            "team-825/fix-order-19825"
+          ]
+        },
+        {
+          "index": 26,
+          "first": "code",
+          "query": "TEAM-018",
+          "code": 449.486208,
+          "atlas": 30.428417,
+          "matches": [
+            "team-018/fix-order-00018",
+            "team-018/fix-order-01018",
+            "team-018/fix-order-02018",
+            "team-018/fix-order-03018",
+            "team-018/fix-order-04018",
+            "team-018/fix-order-05018",
+            "team-018/fix-order-06018",
+            "team-018/fix-order-07018",
+            "team-018/fix-order-08018",
+            "team-018/fix-order-09018",
+            "team-018/fix-order-10018",
+            "team-018/fix-order-11018",
+            "team-018/fix-order-12018",
+            "team-018/fix-order-13018",
+            "team-018/fix-order-14018",
+            "team-018/fix-order-15018",
+            "team-018/fix-order-16018",
+            "team-018/fix-order-17018",
+            "team-018/fix-order-18018",
+            "team-018/fix-order-19018"
+          ]
+        },
+        {
+          "index": 27,
+          "first": "atlas",
+          "query": "ORDER-02167",
+          "atlas": 29.972292,
+          "code": 454.571584,
+          "matches": [
+            "team-167/fix-order-02167"
+          ]
+        },
+        {
+          "index": 28,
+          "first": "code",
+          "query": "ORDER-02988",
+          "code": 475.857209,
+          "atlas": 33.5275,
+          "matches": [
+            "team-988/fix-order-02988"
+          ]
+        },
+        {
+          "index": 29,
+          "first": "atlas",
+          "query": "TEAM-597",
+          "atlas": 29.513333,
+          "code": 447.527958,
+          "matches": [
+            "team-597/fix-order-00597",
+            "team-597/fix-order-01597",
+            "team-597/fix-order-02597",
+            "team-597/fix-order-03597",
+            "team-597/fix-order-04597",
+            "team-597/fix-order-05597",
+            "team-597/fix-order-06597",
+            "team-597/fix-order-07597",
+            "team-597/fix-order-08597",
+            "team-597/fix-order-09597",
+            "team-597/fix-order-10597",
+            "team-597/fix-order-11597",
+            "team-597/fix-order-12597",
+            "team-597/fix-order-13597",
+            "team-597/fix-order-14597",
+            "team-597/fix-order-15597",
+            "team-597/fix-order-16597",
+            "team-597/fix-order-17597",
+            "team-597/fix-order-18597",
+            "team-597/fix-order-19597"
+          ]
+        },
+        {
+          "index": 30,
+          "first": "code",
+          "query": "TEAM-790",
+          "code": 447.304458,
+          "atlas": 28.278125,
+          "matches": [
+            "team-790/fix-order-00790",
+            "team-790/fix-order-01790",
+            "team-790/fix-order-02790",
+            "team-790/fix-order-03790",
+            "team-790/fix-order-04790",
+            "team-790/fix-order-05790",
+            "team-790/fix-order-06790",
+            "team-790/fix-order-07790",
+            "team-790/fix-order-08790",
+            "team-790/fix-order-09790",
+            "team-790/fix-order-10790",
+            "team-790/fix-order-11790",
+            "team-790/fix-order-12790",
+            "team-790/fix-order-13790",
+            "team-790/fix-order-14790",
+            "team-790/fix-order-15790",
+            "team-790/fix-order-16790",
+            "team-790/fix-order-17790",
+            "team-790/fix-order-18790",
+            "team-790/fix-order-19790"
+          ]
+        }
+      ]
+    },
+    "cached": {
+      "warmup": {
+        "index": 0,
+        "first": "code",
+        "query": "ORDER-00000",
+        "code": 0.253417,
+        "atlas": 0.134167,
+        "matches": [
+          "team-000/fix-order-00000"
+        ]
+      },
+      "trials": [
+        {
+          "index": 1,
+          "first": "atlas",
+          "query": "TEAM-193",
+          "atlas": 0.077,
+          "code": 0.251583,
+          "matches": [
+            "team-193/fix-order-00193",
+            "team-193/fix-order-01193",
+            "team-193/fix-order-02193",
+            "team-193/fix-order-03193",
+            "team-193/fix-order-04193",
+            "team-193/fix-order-05193",
+            "team-193/fix-order-06193",
+            "team-193/fix-order-07193",
+            "team-193/fix-order-08193",
+            "team-193/fix-order-09193",
+            "team-193/fix-order-10193",
+            "team-193/fix-order-11193",
+            "team-193/fix-order-12193",
+            "team-193/fix-order-13193",
+            "team-193/fix-order-14193",
+            "team-193/fix-order-15193",
+            "team-193/fix-order-16193",
+            "team-193/fix-order-17193",
+            "team-193/fix-order-18193",
+            "team-193/fix-order-19193"
+          ]
+        },
+        {
+          "index": 2,
+          "first": "code",
+          "query": "TEAM-386",
+          "code": 0.256541,
+          "atlas": 0.081166,
+          "matches": [
+            "team-386/fix-order-00386",
+            "team-386/fix-order-01386",
+            "team-386/fix-order-02386",
+            "team-386/fix-order-03386",
+            "team-386/fix-order-04386",
+            "team-386/fix-order-05386",
+            "team-386/fix-order-06386",
+            "team-386/fix-order-07386",
+            "team-386/fix-order-08386",
+            "team-386/fix-order-09386",
+            "team-386/fix-order-10386",
+            "team-386/fix-order-11386",
+            "team-386/fix-order-12386",
+            "team-386/fix-order-13386",
+            "team-386/fix-order-14386",
+            "team-386/fix-order-15386",
+            "team-386/fix-order-16386",
+            "team-386/fix-order-17386",
+            "team-386/fix-order-18386",
+            "team-386/fix-order-19386"
+          ]
+        },
+        {
+          "index": 3,
+          "first": "atlas",
+          "query": "ORDER-02463",
+          "atlas": 0.05875,
+          "code": 0.231667,
+          "matches": [
+            "team-463/fix-order-02463"
+          ]
+        },
+        {
+          "index": 4,
+          "first": "code",
+          "query": "ORDER-03284",
+          "code": 0.23425,
+          "atlas": 0.049792,
+          "matches": [
+            "team-284/fix-order-03284"
+          ]
+        },
+        {
+          "index": 5,
+          "first": "atlas",
+          "query": "TEAM-965",
+          "atlas": 0.054542,
+          "code": 0.264375,
+          "matches": [
+            "team-965/fix-order-00965",
+            "team-965/fix-order-01965",
+            "team-965/fix-order-02965",
+            "team-965/fix-order-03965",
+            "team-965/fix-order-04965",
+            "team-965/fix-order-05965",
+            "team-965/fix-order-06965",
+            "team-965/fix-order-07965",
+            "team-965/fix-order-08965",
+            "team-965/fix-order-09965",
+            "team-965/fix-order-10965",
+            "team-965/fix-order-11965",
+            "team-965/fix-order-12965",
+            "team-965/fix-order-13965",
+            "team-965/fix-order-14965",
+            "team-965/fix-order-15965",
+            "team-965/fix-order-16965",
+            "team-965/fix-order-17965",
+            "team-965/fix-order-18965",
+            "team-965/fix-order-19965"
+          ]
+        },
+        {
+          "index": 6,
+          "first": "code",
+          "query": "TEAM-158",
+          "code": 0.252291,
+          "atlas": 0.061791,
+          "matches": [
+            "team-158/fix-order-00158",
+            "team-158/fix-order-01158",
+            "team-158/fix-order-02158",
+            "team-158/fix-order-03158",
+            "team-158/fix-order-04158",
+            "team-158/fix-order-05158",
+            "team-158/fix-order-06158",
+            "team-158/fix-order-07158",
+            "team-158/fix-order-08158",
+            "team-158/fix-order-09158",
+            "team-158/fix-order-10158",
+            "team-158/fix-order-11158",
+            "team-158/fix-order-12158",
+            "team-158/fix-order-13158",
+            "team-158/fix-order-14158",
+            "team-158/fix-order-15158",
+            "team-158/fix-order-16158",
+            "team-158/fix-order-17158",
+            "team-158/fix-order-18158",
+            "team-158/fix-order-19158"
+          ]
+        },
+        {
+          "index": 7,
+          "first": "atlas",
+          "query": "ORDER-05747",
+          "atlas": 0.040125,
+          "code": 0.233042,
+          "matches": [
+            "team-747/fix-order-05747"
+          ]
+        },
+        {
+          "index": 8,
+          "first": "code",
+          "query": "ORDER-06568",
+          "code": 0.231667,
+          "atlas": 0.05375,
+          "matches": [
+            "team-568/fix-order-06568"
+          ]
+        },
+        {
+          "index": 9,
+          "first": "atlas",
+          "query": "TEAM-737",
+          "atlas": 0.040792,
+          "code": 0.262583,
+          "matches": [
+            "team-737/fix-order-00737",
+            "team-737/fix-order-01737",
+            "team-737/fix-order-02737",
+            "team-737/fix-order-03737",
+            "team-737/fix-order-04737",
+            "team-737/fix-order-05737",
+            "team-737/fix-order-06737",
+            "team-737/fix-order-07737",
+            "team-737/fix-order-08737",
+            "team-737/fix-order-09737",
+            "team-737/fix-order-10737",
+            "team-737/fix-order-11737",
+            "team-737/fix-order-12737",
+            "team-737/fix-order-13737",
+            "team-737/fix-order-14737",
+            "team-737/fix-order-15737",
+            "team-737/fix-order-16737",
+            "team-737/fix-order-17737",
+            "team-737/fix-order-18737",
+            "team-737/fix-order-19737"
+          ]
+        },
+        {
+          "index": 10,
+          "first": "code",
+          "query": "TEAM-930",
+          "code": 0.285708,
+          "atlas": 0.045667,
+          "matches": [
+            "team-930/fix-order-00930",
+            "team-930/fix-order-01930",
+            "team-930/fix-order-02930",
+            "team-930/fix-order-03930",
+            "team-930/fix-order-04930",
+            "team-930/fix-order-05930",
+            "team-930/fix-order-06930",
+            "team-930/fix-order-07930",
+            "team-930/fix-order-08930",
+            "team-930/fix-order-09930",
+            "team-930/fix-order-10930",
+            "team-930/fix-order-11930",
+            "team-930/fix-order-12930",
+            "team-930/fix-order-13930",
+            "team-930/fix-order-14930",
+            "team-930/fix-order-15930",
+            "team-930/fix-order-16930",
+            "team-930/fix-order-17930",
+            "team-930/fix-order-18930",
+            "team-930/fix-order-19930"
+          ]
+        },
+        {
+          "index": 11,
+          "first": "atlas",
+          "query": "ORDER-09031",
+          "atlas": 0.03475,
+          "code": 0.250041,
+          "matches": [
+            "team-031/fix-order-09031"
+          ]
+        },
+        {
+          "index": 12,
+          "first": "code",
+          "query": "ORDER-09852",
+          "code": 0.246583,
+          "atlas": 0.046792,
+          "matches": [
+            "team-852/fix-order-09852"
+          ]
+        },
+        {
+          "index": 13,
+          "first": "atlas",
+          "query": "TEAM-509",
+          "atlas": 0.054208,
+          "code": 0.257,
+          "matches": [
+            "team-509/fix-order-00509",
+            "team-509/fix-order-01509",
+            "team-509/fix-order-02509",
+            "team-509/fix-order-03509",
+            "team-509/fix-order-04509",
+            "team-509/fix-order-05509",
+            "team-509/fix-order-06509",
+            "team-509/fix-order-07509",
+            "team-509/fix-order-08509",
+            "team-509/fix-order-09509",
+            "team-509/fix-order-10509",
+            "team-509/fix-order-11509",
+            "team-509/fix-order-12509",
+            "team-509/fix-order-13509",
+            "team-509/fix-order-14509",
+            "team-509/fix-order-15509",
+            "team-509/fix-order-16509",
+            "team-509/fix-order-17509",
+            "team-509/fix-order-18509",
+            "team-509/fix-order-19509"
+          ]
+        },
+        {
+          "index": 14,
+          "first": "code",
+          "query": "TEAM-702",
+          "code": 0.247958,
+          "atlas": 0.049084,
+          "matches": [
+            "team-702/fix-order-00702",
+            "team-702/fix-order-01702",
+            "team-702/fix-order-02702",
+            "team-702/fix-order-03702",
+            "team-702/fix-order-04702",
+            "team-702/fix-order-05702",
+            "team-702/fix-order-06702",
+            "team-702/fix-order-07702",
+            "team-702/fix-order-08702",
+            "team-702/fix-order-09702",
+            "team-702/fix-order-10702",
+            "team-702/fix-order-11702",
+            "team-702/fix-order-12702",
+            "team-702/fix-order-13702",
+            "team-702/fix-order-14702",
+            "team-702/fix-order-15702",
+            "team-702/fix-order-16702",
+            "team-702/fix-order-17702",
+            "team-702/fix-order-18702",
+            "team-702/fix-order-19702"
+          ]
+        },
+        {
+          "index": 15,
+          "first": "atlas",
+          "query": "ORDER-12315",
+          "atlas": 0.047458,
+          "code": 0.233375,
+          "matches": [
+            "team-315/fix-order-12315"
+          ]
+        },
+        {
+          "index": 16,
+          "first": "code",
+          "query": "ORDER-13136",
+          "code": 0.231875,
+          "atlas": 0.031666,
+          "matches": [
+            "team-136/fix-order-13136"
+          ]
+        },
+        {
+          "index": 17,
+          "first": "atlas",
+          "query": "TEAM-281",
+          "atlas": 0.035875,
+          "code": 0.271958,
+          "matches": [
+            "team-281/fix-order-00281",
+            "team-281/fix-order-01281",
+            "team-281/fix-order-02281",
+            "team-281/fix-order-03281",
+            "team-281/fix-order-04281",
+            "team-281/fix-order-05281",
+            "team-281/fix-order-06281",
+            "team-281/fix-order-07281",
+            "team-281/fix-order-08281",
+            "team-281/fix-order-09281",
+            "team-281/fix-order-10281",
+            "team-281/fix-order-11281",
+            "team-281/fix-order-12281",
+            "team-281/fix-order-13281",
+            "team-281/fix-order-14281",
+            "team-281/fix-order-15281",
+            "team-281/fix-order-16281",
+            "team-281/fix-order-17281",
+            "team-281/fix-order-18281",
+            "team-281/fix-order-19281"
+          ]
+        },
+        {
+          "index": 18,
+          "first": "code",
+          "query": "TEAM-474",
+          "code": 0.275708,
+          "atlas": 0.035084,
+          "matches": [
+            "team-474/fix-order-00474",
+            "team-474/fix-order-01474",
+            "team-474/fix-order-02474",
+            "team-474/fix-order-03474",
+            "team-474/fix-order-04474",
+            "team-474/fix-order-05474",
+            "team-474/fix-order-06474",
+            "team-474/fix-order-07474",
+            "team-474/fix-order-08474",
+            "team-474/fix-order-09474",
+            "team-474/fix-order-10474",
+            "team-474/fix-order-11474",
+            "team-474/fix-order-12474",
+            "team-474/fix-order-13474",
+            "team-474/fix-order-14474",
+            "team-474/fix-order-15474",
+            "team-474/fix-order-16474",
+            "team-474/fix-order-17474",
+            "team-474/fix-order-18474",
+            "team-474/fix-order-19474"
+          ]
+        },
+        {
+          "index": 19,
+          "first": "atlas",
+          "query": "ORDER-15599",
+          "atlas": 0.028833,
+          "code": 0.233417,
+          "matches": [
+            "team-599/fix-order-15599"
+          ]
+        },
+        {
+          "index": 20,
+          "first": "code",
+          "query": "ORDER-16420",
+          "code": 0.2325,
+          "atlas": 0.029791,
+          "matches": [
+            "team-420/fix-order-16420"
+          ]
+        },
+        {
+          "index": 21,
+          "first": "atlas",
+          "query": "TEAM-053",
+          "atlas": 0.037375,
+          "code": 0.257958,
+          "matches": [
+            "team-053/fix-order-00053",
+            "team-053/fix-order-01053",
+            "team-053/fix-order-02053",
+            "team-053/fix-order-03053",
+            "team-053/fix-order-04053",
+            "team-053/fix-order-05053",
+            "team-053/fix-order-06053",
+            "team-053/fix-order-07053",
+            "team-053/fix-order-08053",
+            "team-053/fix-order-09053",
+            "team-053/fix-order-10053",
+            "team-053/fix-order-11053",
+            "team-053/fix-order-12053",
+            "team-053/fix-order-13053",
+            "team-053/fix-order-14053",
+            "team-053/fix-order-15053",
+            "team-053/fix-order-16053",
+            "team-053/fix-order-17053",
+            "team-053/fix-order-18053",
+            "team-053/fix-order-19053"
+          ]
+        },
+        {
+          "index": 22,
+          "first": "code",
+          "query": "TEAM-246",
+          "code": 0.254833,
+          "atlas": 0.033416,
+          "matches": [
+            "team-246/fix-order-00246",
+            "team-246/fix-order-01246",
+            "team-246/fix-order-02246",
+            "team-246/fix-order-03246",
+            "team-246/fix-order-04246",
+            "team-246/fix-order-05246",
+            "team-246/fix-order-06246",
+            "team-246/fix-order-07246",
+            "team-246/fix-order-08246",
+            "team-246/fix-order-09246",
+            "team-246/fix-order-10246",
+            "team-246/fix-order-11246",
+            "team-246/fix-order-12246",
+            "team-246/fix-order-13246",
+            "team-246/fix-order-14246",
+            "team-246/fix-order-15246",
+            "team-246/fix-order-16246",
+            "team-246/fix-order-17246",
+            "team-246/fix-order-18246",
+            "team-246/fix-order-19246"
+          ]
+        },
+        {
+          "index": 23,
+          "first": "atlas",
+          "query": "ORDER-18883",
+          "atlas": 0.026541,
+          "code": 0.242459,
+          "matches": [
+            "team-883/fix-order-18883"
+          ]
+        },
+        {
+          "index": 24,
+          "first": "code",
+          "query": "ORDER-19704",
+          "code": 0.242458,
+          "atlas": 0.027917,
+          "matches": [
+            "team-704/fix-order-19704"
+          ]
+        },
+        {
+          "index": 25,
+          "first": "atlas",
+          "query": "TEAM-825",
+          "atlas": 0.037125,
+          "code": 0.269458,
+          "matches": [
+            "team-825/fix-order-00825",
+            "team-825/fix-order-01825",
+            "team-825/fix-order-02825",
+            "team-825/fix-order-03825",
+            "team-825/fix-order-04825",
+            "team-825/fix-order-05825",
+            "team-825/fix-order-06825",
+            "team-825/fix-order-07825",
+            "team-825/fix-order-08825",
+            "team-825/fix-order-09825",
+            "team-825/fix-order-10825",
+            "team-825/fix-order-11825",
+            "team-825/fix-order-12825",
+            "team-825/fix-order-13825",
+            "team-825/fix-order-14825",
+            "team-825/fix-order-15825",
+            "team-825/fix-order-16825",
+            "team-825/fix-order-17825",
+            "team-825/fix-order-18825",
+            "team-825/fix-order-19825"
+          ]
+        },
+        {
+          "index": 26,
+          "first": "code",
+          "query": "TEAM-018",
+          "code": 0.249625,
+          "atlas": 0.035416,
+          "matches": [
+            "team-018/fix-order-00018",
+            "team-018/fix-order-01018",
+            "team-018/fix-order-02018",
+            "team-018/fix-order-03018",
+            "team-018/fix-order-04018",
+            "team-018/fix-order-05018",
+            "team-018/fix-order-06018",
+            "team-018/fix-order-07018",
+            "team-018/fix-order-08018",
+            "team-018/fix-order-09018",
+            "team-018/fix-order-10018",
+            "team-018/fix-order-11018",
+            "team-018/fix-order-12018",
+            "team-018/fix-order-13018",
+            "team-018/fix-order-14018",
+            "team-018/fix-order-15018",
+            "team-018/fix-order-16018",
+            "team-018/fix-order-17018",
+            "team-018/fix-order-18018",
+            "team-018/fix-order-19018"
+          ]
+        },
+        {
+          "index": 27,
+          "first": "atlas",
+          "query": "ORDER-02167",
+          "atlas": 0.027042,
+          "code": 0.242042,
+          "matches": [
+            "team-167/fix-order-02167"
+          ]
+        },
+        {
+          "index": 28,
+          "first": "code",
+          "query": "ORDER-02988",
+          "code": 0.237667,
+          "atlas": 0.037458,
+          "matches": [
+            "team-988/fix-order-02988"
+          ]
+        },
+        {
+          "index": 29,
+          "first": "atlas",
+          "query": "TEAM-597",
+          "atlas": 0.031708,
+          "code": 0.25325,
+          "matches": [
+            "team-597/fix-order-00597",
+            "team-597/fix-order-01597",
+            "team-597/fix-order-02597",
+            "team-597/fix-order-03597",
+            "team-597/fix-order-04597",
+            "team-597/fix-order-05597",
+            "team-597/fix-order-06597",
+            "team-597/fix-order-07597",
+            "team-597/fix-order-08597",
+            "team-597/fix-order-09597",
+            "team-597/fix-order-10597",
+            "team-597/fix-order-11597",
+            "team-597/fix-order-12597",
+            "team-597/fix-order-13597",
+            "team-597/fix-order-14597",
+            "team-597/fix-order-15597",
+            "team-597/fix-order-16597",
+            "team-597/fix-order-17597",
+            "team-597/fix-order-18597",
+            "team-597/fix-order-19597"
+          ]
+        },
+        {
+          "index": 30,
+          "first": "code",
+          "query": "TEAM-790",
+          "code": 0.264208,
+          "atlas": 0.041041,
+          "matches": [
+            "team-790/fix-order-00790",
+            "team-790/fix-order-01790",
+            "team-790/fix-order-02790",
+            "team-790/fix-order-03790",
+            "team-790/fix-order-04790",
+            "team-790/fix-order-05790",
+            "team-790/fix-order-06790",
+            "team-790/fix-order-07790",
+            "team-790/fix-order-08790",
+            "team-790/fix-order-09790",
+            "team-790/fix-order-10790",
+            "team-790/fix-order-11790",
+            "team-790/fix-order-12790",
+            "team-790/fix-order-13790",
+            "team-790/fix-order-14790",
+            "team-790/fix-order-15790",
+            "team-790/fix-order-16790",
+            "team-790/fix-order-17790",
+            "team-790/fix-order-18790",
+            "team-790/fix-order-19790"
+          ]
+        }
+      ]
+    }
+  },
+  "total": 20001,
+  "limit": 40,
+  "summary": {
+    "fresh": {
+      "pairs": 30,
+      "atlas_faster_pairs": 30,
+      "atlas": {
+        "median_ms": 33.3189,
+        "p95_ms": 61.93462
+      },
+      "code": {
+        "median_ms": 495.89517,
+        "p95_ms": 619.46938
+      }
+    },
+    "cached": {
+      "pairs": 30,
+      "atlas_faster_pairs": 30,
+      "atlas": {
+        "median_ms": 0.03879,
+        "p95_ms": 0.077
+      },
+      "code": {
+        "median_ms": 0.24983,
+        "p95_ms": 0.27571
+      }
+    }
+  },
+  "environment": {
+    "cpu": "Apple M3 Pro",
+    "macos": "27.3.1",
+    "memory_bytes": 19327352832,
+    "swift": "Apple Swift version 6.3.1 (swiftlang-6.3.1.1.2 clang-2100.0.123.102)",
+    "code": "1.148.0",
+    "code_commit": "661626d0e72f97806550790a98fb87116c9db825",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "inputs_sha256": {
+      "GitRepository.swift": "19f721f18a08bd2eebdccfe4f15415547ff176b49a327050d84410c2210a074d",
+      "BranchLookup.swift": "851ca9922b3440d9e23c75442b486d9bd0807e641d545361b37411a9ddb28941",
+      "Probe.swift": "56a2ee6217865bb33ccda7b35ebf752fd52d808452590973199f92d4919135cc",
+      "compare.cjs": "b7dba43f7a4f199dd8795d8f42cc006aae7c9cf91aec25174575a232477141e1",
+      "run.py": "c3382e93e6902680d1fa2c141f283c51f346455f6eedc73dfda06a42427034a8"
+    }
+  },
+  "units": "milliseconds"
+}

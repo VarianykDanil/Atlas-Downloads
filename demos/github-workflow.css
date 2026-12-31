@@ -1,0 +1,82 @@
+.gw63{
+  container-type:inline-size;
+  --mint:#7ae4c6;--ice:#afd5ff;--edge:1px solid #c3daff26;
+  color:#f3f7ff
+}
+.gw63 .gw-card{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:16px;
+  border:var(--edge);border-radius:22px;padding:18px;
+  background:radial-gradient(90% 105% at 0 0,#4489ce38,transparent 86%),
+    linear-gradient(130deg,#15233fd1,#10182ecf 74%,#414f8b40);
+  box-shadow:inset 0 1px #ffffff20,0 8px 32px #01051332
+}
+.gw63 .gw-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.gw63 .gw-body,.gw63 .gw-confirm{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.gw63 .gw-row>*{min-width:0}
+.gw63 .gw-top .icon{
+  width:40px;height:40px;padding:9px;border-radius:14px;color:var(--mint);
+  background:linear-gradient(145deg,#7de9d12b,#78a3ed0f);border:1px solid #9cfaf734
+}
+.gw63 .gw-top strong{font-size:17px;letter-spacing:-.015em}
+.gw63 small{display:block;font:12px/1.45 var(--sans,system-ui);color:#c0cce8}
+.gw63 code{font:13px/1.5 var(--mono);color:var(--ice);white-space:pre-wrap}
+.gw63 .gw-ref{text-align:right;margin-left:auto}
+.gw63 button{border-radius:18px;transition:background-color .18s,border-color .18s,transform .18s}
+.gw63 button:active:not(:disabled){transform:scale(.98)}
+.gw63 button.primary{background:linear-gradient(#eef6ff,#b8d5fa)}
+.gw63 button:disabled{opacity:.52;cursor:default}
+.gw63 .gw-tabs{padding:4px;background:#02081c54;border:var(--edge);border-radius:18px;gap:3px}
+.gw63 .gw-tabs button{background:transparent;border-color:transparent;flex:1;padding:7px 6px;font-weight:550}
+.gw63 .gw-tabs button[aria-pressed=true]{background:#94bdff25;border-color:#dbeaff38;box-shadow:inset 0 1px #ffffff1c}
+.gw63 .gw-diff,.gw63 .gw-refs,.gw63 .gw-confirm{
+  background:#0208176e;border:var(--edge);border-radius:15px;overflow:hidden
+}
+.gw63 .gw-diff{padding-bottom:10px}
+.gw63 .gw-diff .gw-row,.gw63 .gw-refs .gw-row{justify-content:space-between;padding:10px 14px}
+.gw63 .gw-diff .gw-row{border-bottom:var(--edge);margin-bottom:8px}
+.gw63 .gw-diff code{display:block;padding:5px 14px;line-height:1.65}
+.gw63 .gw-diff b{font-weight:750;padding:1px 3px;border-radius:4px;background:#ffffff18}
+.gw63 .gw-remove{background:#fc65731b;color:#ffb4ba}
+.gw63 .gw-add{background:#42db9e1d;color:#a2ffdb}
+.gw63 .gw-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.gw63 .gw-checks>div{border:var(--edge);padding:10px 12px;border-radius:14px;background:#bed3ff07}
+.gw63 .gw-checks strong{display:block;font:600 17px/1.6 var(--mono)}
+.gw63 .gw-good{color:var(--mint)}
+.gw63 .gw-warn{color:#ffb4ba}
+.gw63 .gw-confirm{padding:16px}
+.gw63 .gw-confirm strong{font-size:17px}
+.gw63 .gw-refs .gw-row+.gw-row{border-top:var(--edge)}
+.gw63 p{margin:0}
+.gw63 .gw-status{
+  display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#bed4f7;
+  padding-top:13px;border-top:var(--edge)
+}
+.gw63 .gw-status .icon{width:17px;height:17px;color:var(--mint);flex-shrink:0}
+.gw63 .gw-status:focus{outline:0}
+.gw63 label{display:grid;gap:5px;flex:auto;font-size:13px;color:#c2d4f1;grid-template-columns:minmax(0,1fr)}
+.gw63 :is(textarea,input){width:100%;resize:vertical;color:#fff}
+.gw63 blockquote{margin:0;white-space:pre-wrap;border-left:2px solid var(--mint);padding:7px 12px}
+.gw63 blockquote small{color:var(--mint);margin-bottom:6px}
+.gw63 .gw-controls{align-items:flex-end}
+.gw63 .gw-controls button{margin-bottom:1px}
+@container (max-width:460px){
+  .gw63 .gw-card{gap:12px;padding:12px}
+  .gw63 .gw-checks{gap:4px}
+  .gw63 .gw-checks>div{text-align:center;padding:6px 2px}
+  .gw63 .gw-diff code{padding:5px 7px;font-size:12px}
+  .gw63 .gw-tabs button{font-size:12px;padding-inline:2px}
+  .gw63 .gw-controls label{flex-basis:100%}
+  .gw63 .gw-ref{flex-basis:100%;display:flex;justify-content:space-between}
+}
+@container (max-width:300px){
+  .gw63 .gw-card{padding:8px}
+  .gw63 .gw-tabs button{flex-basis:100%}
+  .gw63 .gw-checks{grid-template-columns:minmax(0,1fr)}
+  .gw63 .gw-checks>div{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 6px}
+  .gw63 .gw-checks strong{font-size:13px}
+  .gw63 .gw-checks small{font-size:11px}
+}
+@media (prefers-reduced-motion: reduce){
+  .gw63 button{transition:none}
+  .gw63 button:active:not(:disabled){transform:none}
+}

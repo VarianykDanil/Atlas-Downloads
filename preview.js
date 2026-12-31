@@ -1,5 +1,5 @@
 import {crystal} from './crystal.js?v=33.1.2'
-import {startPlayground} from './playground.js?v=62.0'
+import {startPlayground} from './playground.js?v=63.0'
 
 const one = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -101,6 +101,8 @@ one('#check-link').onclick=()=>{
 // Native captures, paired with the interactive examples below.
 const photos=[
   ['Editor','Summit','code','33','One edit. Seven places.','Select matching words in Summit, type once and undo the entire change in a single step.','Seven selections in Summit with IDE Core tools open'],
+  ['GitHub Workflow','GitWorkflow','github-workflow','63','Which commit passed?','Review the staged shipping fix, check the commit and confirm the branch before pushing.','Atlas GitHub Workflow with the Parcels shipping example'],
+  ['Line comments','InlineReview','pull-studio','63','Point to the exact line.','Leave a question beside a change in Beacon Maps. Preview your comments together before posting a review.','A review draft beside an added line in Pull Request Studio'],
   ['Test Loop','TestLoop','test-loop','62','Why did this test fail?','Pause a Python unittest at a breakpoint, inspect its variables and run the same test after your edit.','Test Loop in the native Atlas editor'],
   ['Languages','LanguagePacks','language-packs','61','Which tools does this project use?','Check the runtime, choose a server and run a sample test for TypeScript, React, Python or Swift.','Atlas Language Packs on Mac'],
   ['Replace','ProjectEngine','project-engine','60','Choose the changes to keep.','Check the code before and after each replacement. Apply selected matches to unsaved buffers and undo the batch together.','Atlas reviewing selected replacements across project files'],
@@ -125,7 +127,7 @@ const capture=one('#capture'),lightbox=one('#image-modal')
 function choose(n){
   slide=(n+photos.length)%photos.length
   const [label,file,,id,title,description,alt]=photos[slide]
-  const source=['GitStudio','MergeStudio','ReviewStudio','PullStudio','ActionsStudio','ReleaseStudio','Workbench','LargeViewer','ProjectEngine','ProjectSymbols','LanguagePacks','TestLoop'].includes(file)?'./'+file+'.png':'./media/'+file+'.jpg'
+  const source=['GitStudio','MergeStudio','ReviewStudio','PullStudio','ActionsStudio','ReleaseStudio','Workbench','LargeViewer','ProjectEngine','ProjectSymbols','LanguagePacks','TestLoop','GitWorkflow','InlineReview'].includes(file)?'./'+file+'.png':'./media/'+file+'.jpg'
   capture.classList.remove('changing')
   capture.alt=alt
   const small='./media/tour-small.webp 990w, ./media/tour.webp 2200w'
