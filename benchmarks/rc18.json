@@ -1,0 +1,864 @@
+{
+  "version": "1.148.0",
+  "provider": "vscode.typescript-language-features",
+  "cases": {
+    "small": {
+      "warmup": {
+        "index": 0,
+        "first": "code",
+        "offset": 175,
+        "code": 10.770834,
+        "atlas": 7.51025,
+        "members": [
+          "cost",
+          "insured",
+          "recipient",
+          "tracking000"
+        ]
+      },
+      "trials": [
+        {
+          "index": 1,
+          "first": "atlas",
+          "offset": 175,
+          "atlas": 0.412083,
+          "code": 7.972958,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking001"
+          ]
+        },
+        {
+          "index": 2,
+          "first": "code",
+          "offset": 174,
+          "code": 3.689917,
+          "atlas": 0.2815,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone002"
+          ]
+        },
+        {
+          "index": 3,
+          "first": "atlas",
+          "offset": 174,
+          "atlas": 0.356417,
+          "code": 5.850667,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone003"
+          ]
+        },
+        {
+          "index": 4,
+          "first": "code",
+          "offset": 175,
+          "code": 5.61525,
+          "atlas": 0.317,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking004"
+          ]
+        },
+        {
+          "index": 5,
+          "first": "atlas",
+          "offset": 175,
+          "atlas": 0.313708,
+          "code": 7.454958,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking005"
+          ]
+        },
+        {
+          "index": 6,
+          "first": "code",
+          "offset": 174,
+          "code": 3.558375,
+          "atlas": 0.289833,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone006"
+          ]
+        },
+        {
+          "index": 7,
+          "first": "atlas",
+          "offset": 174,
+          "atlas": 0.6405,
+          "code": 8.163583,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone007"
+          ]
+        },
+        {
+          "index": 8,
+          "first": "code",
+          "offset": 175,
+          "code": 6.054709,
+          "atlas": 0.515833,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking008"
+          ]
+        },
+        {
+          "index": 9,
+          "first": "atlas",
+          "offset": 175,
+          "atlas": 0.40775,
+          "code": 40.552458,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking009"
+          ]
+        },
+        {
+          "index": 10,
+          "first": "code",
+          "offset": 174,
+          "code": 6.125958,
+          "atlas": 0.299875,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone010"
+          ]
+        },
+        {
+          "index": 11,
+          "first": "atlas",
+          "offset": 174,
+          "atlas": 0.633709,
+          "code": 4.849083,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone011"
+          ]
+        },
+        {
+          "index": 12,
+          "first": "code",
+          "offset": 175,
+          "code": 4.279459,
+          "atlas": 0.296333,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking012"
+          ]
+        },
+        {
+          "index": 13,
+          "first": "atlas",
+          "offset": 175,
+          "atlas": 0.401167,
+          "code": 4.2745,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking013"
+          ]
+        },
+        {
+          "index": 14,
+          "first": "code",
+          "offset": 174,
+          "code": 4.683292,
+          "atlas": 0.284542,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone014"
+          ]
+        },
+        {
+          "index": 15,
+          "first": "atlas",
+          "offset": 174,
+          "atlas": 0.378792,
+          "code": 4.447875,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone015"
+          ]
+        },
+        {
+          "index": 16,
+          "first": "code",
+          "offset": 175,
+          "code": 4.667875,
+          "atlas": 0.348416,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking016"
+          ]
+        },
+        {
+          "index": 17,
+          "first": "atlas",
+          "offset": 175,
+          "atlas": 0.458917,
+          "code": 6.614666,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking017"
+          ]
+        },
+        {
+          "index": 18,
+          "first": "code",
+          "offset": 174,
+          "code": 4.288584,
+          "atlas": 0.320791,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone018"
+          ]
+        },
+        {
+          "index": 19,
+          "first": "atlas",
+          "offset": 174,
+          "atlas": 0.366792,
+          "code": 4.502292,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone019"
+          ]
+        },
+        {
+          "index": 20,
+          "first": "code",
+          "offset": 175,
+          "code": 4.60225,
+          "atlas": 0.268958,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking020"
+          ]
+        },
+        {
+          "index": 21,
+          "first": "atlas",
+          "offset": 175,
+          "atlas": 0.31175,
+          "code": 4.258708,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking021"
+          ]
+        },
+        {
+          "index": 22,
+          "first": "code",
+          "offset": 174,
+          "code": 4.494208,
+          "atlas": 0.278792,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone022"
+          ]
+        },
+        {
+          "index": 23,
+          "first": "atlas",
+          "offset": 174,
+          "atlas": 0.303459,
+          "code": 4.405209,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone023"
+          ]
+        },
+        {
+          "index": 24,
+          "first": "code",
+          "offset": 175,
+          "code": 4.651917,
+          "atlas": 0.255541,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking024"
+          ]
+        },
+        {
+          "index": 25,
+          "first": "atlas",
+          "offset": 175,
+          "atlas": 0.296333,
+          "code": 4.135833,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking025"
+          ]
+        },
+        {
+          "index": 26,
+          "first": "code",
+          "offset": 174,
+          "code": 4.231334,
+          "atlas": 0.257875,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone026"
+          ]
+        },
+        {
+          "index": 27,
+          "first": "atlas",
+          "offset": 174,
+          "atlas": 0.359375,
+          "code": 5.036792,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone027"
+          ]
+        },
+        {
+          "index": 28,
+          "first": "code",
+          "offset": 175,
+          "code": 4.259667,
+          "atlas": 0.296667,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking028"
+          ]
+        },
+        {
+          "index": 29,
+          "first": "atlas",
+          "offset": 175,
+          "atlas": 0.325792,
+          "code": 4.390583,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking029"
+          ]
+        },
+        {
+          "index": 30,
+          "first": "code",
+          "offset": 174,
+          "code": 4.307709,
+          "atlas": 0.261083,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone030"
+          ]
+        }
+      ]
+    },
+    "routes": {
+      "warmup": {
+        "index": 0,
+        "first": "code",
+        "offset": 8220,
+        "code": 6.024875,
+        "atlas": 1.683958,
+        "members": [
+          "cost",
+          "insured",
+          "recipient",
+          "tracking000"
+        ]
+      },
+      "trials": [
+        {
+          "index": 1,
+          "first": "atlas",
+          "offset": 8220,
+          "atlas": 1.796208,
+          "code": 5.515834,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking001"
+          ]
+        },
+        {
+          "index": 2,
+          "first": "code",
+          "offset": 8219,
+          "code": 5.172625,
+          "atlas": 1.654792,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone002"
+          ]
+        },
+        {
+          "index": 3,
+          "first": "atlas",
+          "offset": 8219,
+          "atlas": 1.636709,
+          "code": 5.534875,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone003"
+          ]
+        },
+        {
+          "index": 4,
+          "first": "code",
+          "offset": 8220,
+          "code": 5.650292,
+          "atlas": 1.689208,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking004"
+          ]
+        },
+        {
+          "index": 5,
+          "first": "atlas",
+          "offset": 8220,
+          "atlas": 1.657375,
+          "code": 5.643792,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking005"
+          ]
+        },
+        {
+          "index": 6,
+          "first": "code",
+          "offset": 8219,
+          "code": 5.310292,
+          "atlas": 1.722625,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone006"
+          ]
+        },
+        {
+          "index": 7,
+          "first": "atlas",
+          "offset": 8219,
+          "atlas": 1.650084,
+          "code": 4.950625,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone007"
+          ]
+        },
+        {
+          "index": 8,
+          "first": "code",
+          "offset": 8220,
+          "code": 5.625292,
+          "atlas": 1.820875,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking008"
+          ]
+        },
+        {
+          "index": 9,
+          "first": "atlas",
+          "offset": 8220,
+          "atlas": 1.723167,
+          "code": 5.623958,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking009"
+          ]
+        },
+        {
+          "index": 10,
+          "first": "code",
+          "offset": 8219,
+          "code": 5.101625,
+          "atlas": 1.71875,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone010"
+          ]
+        },
+        {
+          "index": 11,
+          "first": "atlas",
+          "offset": 8219,
+          "atlas": 1.676333,
+          "code": 5.219166,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone011"
+          ]
+        },
+        {
+          "index": 12,
+          "first": "code",
+          "offset": 8220,
+          "code": 5.019834,
+          "atlas": 1.713042,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking012"
+          ]
+        },
+        {
+          "index": 13,
+          "first": "atlas",
+          "offset": 8220,
+          "atlas": 1.664292,
+          "code": 5.066416,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking013"
+          ]
+        },
+        {
+          "index": 14,
+          "first": "code",
+          "offset": 8219,
+          "code": 5.525875,
+          "atlas": 1.679375,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone014"
+          ]
+        },
+        {
+          "index": 15,
+          "first": "atlas",
+          "offset": 8219,
+          "atlas": 1.67725,
+          "code": 4.734584,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone015"
+          ]
+        },
+        {
+          "index": 16,
+          "first": "code",
+          "offset": 8220,
+          "code": 4.86225,
+          "atlas": 1.659875,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking016"
+          ]
+        },
+        {
+          "index": 17,
+          "first": "atlas",
+          "offset": 8220,
+          "atlas": 1.733125,
+          "code": 4.896,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking017"
+          ]
+        },
+        {
+          "index": 18,
+          "first": "code",
+          "offset": 8219,
+          "code": 4.800584,
+          "atlas": 1.698708,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone018"
+          ]
+        },
+        {
+          "index": 19,
+          "first": "atlas",
+          "offset": 8219,
+          "atlas": 1.896791,
+          "code": 5.195583,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone019"
+          ]
+        },
+        {
+          "index": 20,
+          "first": "code",
+          "offset": 8220,
+          "code": 4.9605,
+          "atlas": 1.7075,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking020"
+          ]
+        },
+        {
+          "index": 21,
+          "first": "atlas",
+          "offset": 8220,
+          "atlas": 1.755666,
+          "code": 4.920208,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking021"
+          ]
+        },
+        {
+          "index": 22,
+          "first": "code",
+          "offset": 8219,
+          "code": 4.706125,
+          "atlas": 1.627209,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone022"
+          ]
+        },
+        {
+          "index": 23,
+          "first": "atlas",
+          "offset": 8219,
+          "atlas": 1.680291,
+          "code": 5.304209,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone023"
+          ]
+        },
+        {
+          "index": 24,
+          "first": "code",
+          "offset": 8220,
+          "code": 4.9525,
+          "atlas": 1.684791,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking024"
+          ]
+        },
+        {
+          "index": 25,
+          "first": "atlas",
+          "offset": 8220,
+          "atlas": 1.6835,
+          "code": 4.703625,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking025"
+          ]
+        },
+        {
+          "index": 26,
+          "first": "code",
+          "offset": 8219,
+          "code": 4.651584,
+          "atlas": 1.621,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone026"
+          ]
+        },
+        {
+          "index": 27,
+          "first": "atlas",
+          "offset": 8219,
+          "atlas": 1.748959,
+          "code": 4.639375,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone027"
+          ]
+        },
+        {
+          "index": 28,
+          "first": "code",
+          "offset": 8220,
+          "code": 5.341208,
+          "atlas": 1.691583,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking028"
+          ]
+        },
+        {
+          "index": 29,
+          "first": "atlas",
+          "offset": 8220,
+          "atlas": 1.757417,
+          "code": 4.718792,
+          "members": [
+            "cost",
+            "insured",
+            "recipient",
+            "tracking029"
+          ]
+        },
+        {
+          "index": 30,
+          "first": "code",
+          "offset": 8219,
+          "code": 5.145125,
+          "atlas": 1.7295,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone030"
+          ]
+        }
+      ]
+    }
+  },
+  "summary": {
+    "small": {
+      "pairs": 30,
+      "atlas_faster_pairs": 30,
+      "atlas": {
+        "median_ms": 0.31535,
+        "p95_ms": 0.63371
+      },
+      "code": {
+        "median_ms": 4.55227,
+        "p95_ms": 8.16358
+      }
+    },
+    "routes": {
+      "pairs": 30,
+      "atlas_faster_pairs": 30,
+      "atlas": {
+        "median_ms": 1.6904,
+        "p95_ms": 1.82088
+      },
+      "code": {
+        "median_ms": 5.08402,
+        "p95_ms": 5.64379
+      }
+    }
+  },
+  "environment": {
+    "cpu": "Apple M3 Pro",
+    "macos": "27.3.1",
+    "memory_bytes": 19327352832,
+    "swift": "Apple Swift version 6.3.1 (swiftlang-6.3.1.1.2 clang-2100.0.123.102)",
+    "code": "1.148.0",
+    "code_commit": "661626d0e72f97806550790a98fb87116c9db825",
+    "bundled_typescript": "6.0.3",
+    "inputs_sha256": {
+      "CodeTools.swift": "5ee24dcef191f1ec29780dba56b6a98e12ce8e8d3b9a362389ba96063566fe74",
+      "CodeIntelligence.swift": "2b6826cba813ee765eae4dc4bf28a6703e0c540c005b7df580ff403df6d8068f",
+      "MemberCompletion.swift": "d48c6f5a1c93afe272b69438e3c92d4a263e905cd8677cfb06ccf618ab067065",
+      "Probe.swift": "a7e896e7441fbd959bd7f88acdacd9a492af78a3a1fe047626467e9d78cf15e2",
+      "compare.cjs": "d50f7f21447b219cf2b77ae38202ff0966f25aa6f2c3bc44a6bf6b39c790ce6d",
+      "run.py": "8ab3308a376eefbcc2bb7fc1d01b514fd33aef21811d45991f831853cbcfec9b"
+    }
+  },
+  "units": "milliseconds"
+}
