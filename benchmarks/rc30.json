@@ -1,0 +1,861 @@
+{
+  "version": "1.148.0",
+  "provider": "vscode.typescript-language-features",
+  "cases": {
+    "import": {
+      "warmup": {
+        "index": 0,
+        "first": "code",
+        "offset": 135,
+        "code": 11.016333,
+        "atlas": 5.939583,
+        "members": [
+          "charge",
+          "code",
+          "region",
+          "weight"
+        ]
+      },
+      "trials": [
+        {
+          "index": 1,
+          "first": "atlas",
+          "offset": 135,
+          "atlas": 0.698167,
+          "code": 10.435958,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 2,
+          "first": "code",
+          "offset": 134,
+          "code": 8.772,
+          "atlas": 0.670666,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 3,
+          "first": "atlas",
+          "offset": 134,
+          "atlas": 0.622167,
+          "code": 10.042625,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 4,
+          "first": "code",
+          "offset": 135,
+          "code": 9.616041,
+          "atlas": 0.693042,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 5,
+          "first": "atlas",
+          "offset": 135,
+          "atlas": 0.856417,
+          "code": 31.3075,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 6,
+          "first": "code",
+          "offset": 134,
+          "code": 6.138416,
+          "atlas": 0.570083,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 7,
+          "first": "atlas",
+          "offset": 134,
+          "atlas": 0.791459,
+          "code": 9.09025,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 8,
+          "first": "code",
+          "offset": 135,
+          "code": 89.346167,
+          "atlas": 0.811834,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 9,
+          "first": "atlas",
+          "offset": 135,
+          "atlas": 0.46025,
+          "code": 4.066042,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 10,
+          "first": "code",
+          "offset": 139,
+          "code": 6.211208,
+          "atlas": 0.372791,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 11,
+          "first": "atlas",
+          "offset": 139,
+          "atlas": 0.63625,
+          "code": 11.057292,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 12,
+          "first": "code",
+          "offset": 140,
+          "code": 12.013333,
+          "atlas": 0.544583,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 13,
+          "first": "atlas",
+          "offset": 140,
+          "atlas": 0.661375,
+          "code": 8.40925,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 14,
+          "first": "code",
+          "offset": 139,
+          "code": 8.239542,
+          "atlas": 0.768875,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 15,
+          "first": "atlas",
+          "offset": 139,
+          "atlas": 0.714167,
+          "code": 8.120917,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 16,
+          "first": "code",
+          "offset": 140,
+          "code": 9.776625,
+          "atlas": 0.64825,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 17,
+          "first": "atlas",
+          "offset": 140,
+          "atlas": 1.212083,
+          "code": 9.193167,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 18,
+          "first": "code",
+          "offset": 139,
+          "code": 7.653917,
+          "atlas": 0.407542,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 19,
+          "first": "atlas",
+          "offset": 139,
+          "atlas": 0.776334,
+          "code": 9.825792,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 20,
+          "first": "code",
+          "offset": 140,
+          "code": 7.980667,
+          "atlas": 0.725958,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 21,
+          "first": "atlas",
+          "offset": 140,
+          "atlas": 0.760708,
+          "code": 11.480792,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 22,
+          "first": "code",
+          "offset": 139,
+          "code": 9.156541,
+          "atlas": 0.726834,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 23,
+          "first": "atlas",
+          "offset": 139,
+          "atlas": 0.627125,
+          "code": 6.652375,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 24,
+          "first": "code",
+          "offset": 140,
+          "code": 7.746167,
+          "atlas": 0.565917,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 25,
+          "first": "atlas",
+          "offset": 140,
+          "atlas": 0.599291,
+          "code": 7.206333,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 26,
+          "first": "code",
+          "offset": 139,
+          "code": 8.921542,
+          "atlas": 0.6405,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 27,
+          "first": "atlas",
+          "offset": 139,
+          "atlas": 0.653292,
+          "code": 8.007666,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 28,
+          "first": "code",
+          "offset": 140,
+          "code": 8.574459,
+          "atlas": 0.910458,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 29,
+          "first": "atlas",
+          "offset": 140,
+          "atlas": 0.663334,
+          "code": 5.855625,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 30,
+          "first": "code",
+          "offset": 139,
+          "code": 8.516459,
+          "atlas": 0.694292,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        }
+      ]
+    },
+    "catalog": {
+      "warmup": {
+        "index": 0,
+        "first": "code",
+        "offset": 8107,
+        "code": 26.2705,
+        "atlas": 3.834083,
+        "members": [
+          "charge",
+          "code",
+          "region",
+          "weight"
+        ]
+      },
+      "trials": [
+        {
+          "index": 1,
+          "first": "atlas",
+          "offset": 8107,
+          "atlas": 3.686792,
+          "code": 12.150458,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 2,
+          "first": "code",
+          "offset": 8106,
+          "code": 14.431541,
+          "atlas": 4.402625,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 3,
+          "first": "atlas",
+          "offset": 8106,
+          "atlas": 2.634583,
+          "code": 9.571042,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 4,
+          "first": "code",
+          "offset": 8107,
+          "code": 12.160708,
+          "atlas": 4.462834,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 5,
+          "first": "atlas",
+          "offset": 8107,
+          "atlas": 7.013083,
+          "code": 15.464375,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 6,
+          "first": "code",
+          "offset": 8106,
+          "code": 15.114042,
+          "atlas": 4.363959,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 7,
+          "first": "atlas",
+          "offset": 8106,
+          "atlas": 4.645083,
+          "code": 14.268792,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 8,
+          "first": "code",
+          "offset": 8107,
+          "code": 14.707666,
+          "atlas": 4.353917,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 9,
+          "first": "atlas",
+          "offset": 8107,
+          "atlas": 4.528792,
+          "code": 13.7295,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 10,
+          "first": "code",
+          "offset": 8111,
+          "code": 13.608792,
+          "atlas": 4.957708,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 11,
+          "first": "atlas",
+          "offset": 8111,
+          "atlas": 2.563917,
+          "code": 10.494875,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 12,
+          "first": "code",
+          "offset": 8112,
+          "code": 7.663584,
+          "atlas": 2.495875,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 13,
+          "first": "atlas",
+          "offset": 8112,
+          "atlas": 2.440042,
+          "code": 8.419416,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 14,
+          "first": "code",
+          "offset": 8111,
+          "code": 7.990625,
+          "atlas": 2.62475,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 15,
+          "first": "atlas",
+          "offset": 8111,
+          "atlas": 3.071125,
+          "code": 8.849,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 16,
+          "first": "code",
+          "offset": 8112,
+          "code": 12.5385,
+          "atlas": 3.211584,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 17,
+          "first": "atlas",
+          "offset": 8112,
+          "atlas": 2.596416,
+          "code": 9.378792,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 18,
+          "first": "code",
+          "offset": 8111,
+          "code": 8.968333,
+          "atlas": 2.813917,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 19,
+          "first": "atlas",
+          "offset": 8111,
+          "atlas": 2.480959,
+          "code": 7.778875,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 20,
+          "first": "code",
+          "offset": 8112,
+          "code": 7.910542,
+          "atlas": 2.7875,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 21,
+          "first": "atlas",
+          "offset": 8112,
+          "atlas": 3.401625,
+          "code": 9.026125,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 22,
+          "first": "code",
+          "offset": 8111,
+          "code": 8.800333,
+          "atlas": 2.564,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 23,
+          "first": "atlas",
+          "offset": 8111,
+          "atlas": 2.638375,
+          "code": 8.3805,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 24,
+          "first": "code",
+          "offset": 8112,
+          "code": 9.076291,
+          "atlas": 2.676083,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 25,
+          "first": "atlas",
+          "offset": 8112,
+          "atlas": 3.329417,
+          "code": 9.486125,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 26,
+          "first": "code",
+          "offset": 8111,
+          "code": 13.989542,
+          "atlas": 4.476667,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 27,
+          "first": "atlas",
+          "offset": 8111,
+          "atlas": 4.742542,
+          "code": 13.766667,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        },
+        {
+          "index": 28,
+          "first": "code",
+          "offset": 8112,
+          "code": 14.125417,
+          "atlas": 4.472042,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 29,
+          "first": "atlas",
+          "offset": 8112,
+          "atlas": 4.899833,
+          "code": 14.0165,
+          "members": [
+            "charge",
+            "code",
+            "region",
+            "weight"
+          ]
+        },
+        {
+          "index": 30,
+          "first": "code",
+          "offset": 8111,
+          "code": 13.782833,
+          "atlas": 3.787792,
+          "members": [
+            "address",
+            "capacity",
+            "open",
+            "zone"
+          ]
+        }
+      ]
+    }
+  },
+  "summary": {
+    "import": {
+      "pairs": 30,
+      "atlas_faster_pairs": 30,
+      "atlas": {
+        "median_ms": 0.667,
+        "p95_ms": 0.91046
+      },
+      "code": {
+        "median_ms": 8.67323,
+        "p95_ms": 31.3075
+      }
+    },
+    "catalog": {
+      "pairs": 30,
+      "atlas_faster_pairs": 30,
+      "atlas": {
+        "median_ms": 3.36552,
+        "p95_ms": 4.95771
+      },
+      "code": {
+        "median_ms": 11.32267,
+        "p95_ms": 15.11404
+      }
+    }
+  },
+  "environment": {
+    "cpu": "Apple M3 Pro",
+    "macos": "27.3.1",
+    "memory_bytes": 19327352832,
+    "python": "Python 3.9.6",
+    "code": "1.148.0",
+    "code_commit": "661626d0e72f97806550790a98fb87116c9db825",
+    "bundled_typescript": "6.0.3",
+    "inputs_sha256": {
+      "LanguageIntel.py": "5e6566136a84807b07cfdf7be89f1b17e150451e281c951431f02530bf6575b6",
+      "compare.cjs": "8b2553f714d1e61c1ea62a216b4f71f0acc467163c9d3ba0d4c037fb019e4a6d",
+      "run.py": "213d2248564feb7dbecc7b40a8d8fce2dacd66ceb745c495ed391ba0c008e5e1"
+    }
+  },
+  "units": "milliseconds"
+}

@@ -85,6 +85,34 @@
       "source": "./benchmarks/rc26-linux-mixed.json"
     },
     {
+      "id": "tsx-import",
+      "group": "Language Intelligence",
+      "name": "Mac · TSX imported object",
+      "version": "RC 30",
+      "atlas": 0.667,
+      "other": 8.6732295,
+      "p95": 0.910458,
+      "otherP95": 31.3075,
+      "baseline": "VS Code provider",
+      "unit": "ms",
+      "detail": "30 warm pairs on an M3 Pro with VS Code 1.148.0. Both providers returned all four expected members and edits after a dot. Each trial changed the alias. Timing ends at the response, before popup rendering. Excludes startup.",
+      "source": "./benchmarks/rc30.json"
+    },
+    {
+      "id": "tsx-catalog",
+      "group": "Language Intelligence",
+      "name": "Mac · TSX 128 extra declarations",
+      "version": "RC 30",
+      "atlas": 3.365521,
+      "other": 11.3226665,
+      "p95": 4.957708,
+      "otherP95": 15.114042,
+      "baseline": "VS Code provider",
+      "unit": "ms",
+      "detail": "30 warm pairs on an M3 Pro with VS Code 1.148.0. Both providers returned all four expected members and edits after a dot. Each trial changed the alias. Timing ends at the response, before popup rendering. Excludes startup.",
+      "source": "./benchmarks/rc30.json"
+    },
+    {
       "id": "first-mac-rc25",
       "group": "Fresh index",
       "name": "Mac · filename search",

@@ -289,7 +289,7 @@ function revealQuestion(answer) {
 }
 one('.me-privacy')?.addEventListener('click',()=>revealQuestion(one('#privacy')))
 function questionLink(){
-  if(!['#privacy','#portable-workspace','#safe-editing','#task-profiles','#desktop-features'].includes(location.hash))return
+  if(!['#privacy','#portable-workspace','#safe-editing','#task-profiles','#desktop-features','#language-intelligence'].includes(location.hash))return
   const answer=one(location.hash)
   revealQuestion(answer)
   answer.scrollIntoView({block:'center'})
@@ -299,7 +299,7 @@ questionLink()
 
 tour(motion)
 languages(motion)
-import('./performance.js?v=70.0').then(module=>module.dashboard({motion,toast})).catch(()=>{
+import('./performance.js?v=74.0').then(module=>module.dashboard({motion,toast})).catch(()=>{
   // The static benchmark and full methods link remain available offline.
   one('.instruments').hidden=true
   one('.bench-fallback').hidden=false
