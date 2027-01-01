@@ -1,0 +1,50 @@
+{
+  "atlasProfile": 1,
+  "workspace": {
+    "version": 1,
+    "activePane": 1,
+    "explorer": {
+      "visible": true,
+      "side": "left",
+      "width": 212
+    },
+    "layout": {
+      "split": "columns",
+      "ratio": 0.6,
+      "first": {
+        "files": [
+          "Sources/main.swift",
+          "README.md"
+        ],
+        "selectedFile": 1
+      },
+      "second": {
+        "files": [
+          "Package.swift"
+        ],
+        "terminals": 1
+      }
+    },
+    "style": {
+      "material": "clear",
+      "fontSize": 14,
+      "gap": 16,
+      "wrap": true,
+      "lineNumbers": true
+    }
+  },
+  "appearance": {
+    "theme": "ocean",
+    "highContrast": true,
+    "reduceMotion": true,
+    "fontFamily": "Menlo"
+  },
+  "shortcuts": {
+    "quickOpen": "Primary+P",
+    "search": "Primary+Shift+F",
+    "sidebar": "Primary+B"
+  },
+  "snippets": {
+    "summitlog": "print(\"Summit\")"
+  }
+}

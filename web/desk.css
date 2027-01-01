@@ -100,3 +100,20 @@ dialog #reset,#create .line{margin-top:15px}
 #filters input,#filters select{min-width:0;flex:1}
 #feedback:empty{display:none}
 @media(max-height:600px){aside section{display:none}aside{gap:6px}}
+body[data-theme=ocean]{--base:#062231;--shade:#103544;--text:#eefcff;--soft:#a9d8e9;--line:#a2e4ff40;--hover:#8defff1c}
+body.contrast{--line:color-mix(in srgb,var(--text) 62%,transparent);--soft:var(--text)}
+body.still *{transition:none!important;animation:none!important}
+@media(prefers-reduced-transparency:reduce){body{--opacity:100%!important}dialog::backdrop{backdrop-filter:none}}
+#prefs,#appearanceReview{width:min(424px,95vw)}
+#prefs label{padding:8px 0}
+.profiles{border-radius:12px;border:1px solid var(--line);background:var(--hover);padding:12px;margin:10px 0}
+.profiles .line{margin:7px 0;gap:3px}
+.profiles button{padding:6px 8px;font-size:13px;border-color:var(--line)}
+.profiles button:disabled{opacity:.48;cursor:default}
+.profiles small{display:block}
+#appearanceReview p{color:var(--soft);font-size:13px}
+#appearanceChanges label{justify-content:flex-start;cursor:pointer}
+#appearanceChanges input{flex:none}
+#appearanceChanges span{margin-left:auto;text-align:right;color:var(--soft);font-size:13px}
+#applyAppearance:disabled{opacity:.55;cursor:default}
+@media(max-width:375px){#prefs,#appearanceReview{padding:12px}.profiles{padding:8px}.profiles .line{flex-wrap:wrap}}

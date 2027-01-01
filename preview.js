@@ -254,13 +254,14 @@ more.className='textlink'
 const none=document.createElement('p')
 none.textContent='No matching questions. Try a different search.'
 one('.questions').append(none,more)
+const initialQuestionCount=7
 let expanded=false
 function questions(){
   const term=query.value.trim().toLowerCase()
   let count=0
   for(const answer of answers){
     const match=!term || answer.textContent.toLowerCase().includes(term)
-    answer.hidden=!match || (!term && !expanded && count>=7)
+    answer.hidden=!match || (!term && !expanded && count>=initialQuestionCount)
     if(match)count++
   }
   none.hidden=!!count
@@ -278,22 +279,23 @@ more.onclick=()=>{
 questions()
 
 // A filtered FAQ can hide the target. Restore it before the browser jumps.
-const privacy=one('#privacy')
-function revealPrivacy() {
-  if(privacy.hidden){
+function revealQuestion(answer) {
+  if(answer.hidden){
     query.value=''
+    if(answers.indexOf(answer)>=initialQuestionCount)expanded=true
     questions()
   }
-  privacy.open=true
+  answer.open=true
 }
-one('.me-privacy')?.addEventListener('click',revealPrivacy)
-function privacyLink(){
-  if(location.hash!=='#privacy')return
-  revealPrivacy()
-  privacy.scrollIntoView({block:'center'})
+one('.me-privacy')?.addEventListener('click',()=>revealQuestion(one('#privacy')))
+function questionLink(){
+  if(!['#privacy','#portable-workspace'].includes(location.hash))return
+  const answer=one(location.hash)
+  revealQuestion(answer)
+  answer.scrollIntoView({block:'center'})
 }
-window.addEventListener('hashchange',privacyLink)
-privacyLink()
+window.addEventListener('hashchange',questionLink)
+questionLink()
 
 tour(motion)
 languages(motion)
