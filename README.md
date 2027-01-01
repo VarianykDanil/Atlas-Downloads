@@ -1,6 +1,6 @@
 # Atlas IDE
 
-[Atlas IDE](https://atlas.norynsystem.com/) is a local development workspace by [Noryn System Ltd](https://norynsystem.com/). The Mac workbench, Windows editor preview and Linux desktop have different features. The tour and workflow guides below show the Mac edition.
+[Atlas IDE](https://atlas.norynsystem.com/) is a local code editor for macOS, Windows and Linux by [Noryn System Ltd](https://norynsystem.com/about#new-software). [Compare desktop features](https://atlas.norynsystem.com/#desktop-features) or [see Atlas vs VS Code benchmarks](https://atlas.norynsystem.com/#performance) for all three platforms. The tour and workflow guides below show the Mac edition.
 
 [**Open Atlas Web**](https://atlas.norynsystem.com/web/) · [**Choose your download**](https://atlas.norynsystem.com/#installation) · [Release files](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.30) · [Tour Atlas for Mac](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground)
 

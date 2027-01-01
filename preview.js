@@ -121,7 +121,8 @@ function selectSystem(name){
 }
 for(const button of systems)button.onclick=()=>selectSystem(button.dataset.system)
 const platform=navigator.userAgentData?.platform||navigator.platform
-selectSystem(/win/i.test(platform)?'win':/linux/i.test(platform)?'linux':'mac')
+const desktop=/^win/i.test(platform)?'win':/^linux/i.test(platform)?'linux':'mac'
+selectSystem(desktop)
 document.addEventListener('click',e=>{
   const link=e.target.closest('[data-download]')
   if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!one('#get').showModal)return
@@ -299,7 +300,7 @@ questionLink()
 
 tour(motion)
 languages(motion)
-import('./performance.js?v=74.1').then(module=>module.dashboard({motion,toast})).catch(()=>{
+import('./performance.js?v=74.2').then(module=>module.dashboard({motion,toast,desktop})).catch(()=>{
   // The static benchmark and full methods link remain available offline.
   one('.instruments').hidden=true
   one('.bench-fallback').hidden=false

@@ -1,10 +1,26 @@
 # Atlas performance measurements
 
-[Explore the timings on the website](https://atlas.norynsystem.com/#performance) · [Download the chart data](results.json?v=70.0)
+[Explore the timings on the website](https://atlas.norynsystem.com/#performance) · [Download the chart data](results.json?v=74.1)
 
 Noryn System Ltd measured individual Atlas operations. Each comparison uses the same machine for both tools. Hardware and load differ across platforms and runs, so these timings describe the named task on that system.
 
 Times are **median / 95th percentile in milliseconds** unless otherwise indicated. Lower is faster. We exclude warm-ups where used and take the nearest rank for p95. A dash indicates a standalone Atlas timing. The website calculates the dial from unrounded values.
+
+## RC 30 TSX completion
+
+Atlas returned suggestions faster than VS Code 1.148.0 in all 180 paired requests for members of imported objects. Both tools returned the four expected names and insertion edits each time.
+
+Each cell shows **median / p95 in milliseconds** for 30 warm requests. The larger file adds 128 declarations to the same TSX example. Select a system to see its raw samples.
+
+| System | Small file · Atlas | Small file · VS Code | Larger file · Atlas | Larger file · VS Code |
+|---|---:|---:|---:|---:|
+| [macOS 27.3.1 · M3 Pro](rc30.json) | 0.67 / 0.91 | 8.67 / 31.31 | 3.37 / 4.96 | 11.32 / 15.11 |
+| [Windows Server 2025 · x64](rc30-windows.json) | 0.81 / 2.55 | 17.21 / 68.87 | 5.38 / 7.78 | 25.05 / 173.70 |
+| [Ubuntu 24.04 · x64](rc30-linux.json) | 0.78 / 3.57 | 23.46 / 258.06 | 5.56 / 10.44 | 35.36 / 59.56 |
+
+We changed the import aliases, waited 120 ms after each edit and alternated which tool ran first. We timed the Atlas worker’s reply and the VS Code completion command using bundled TypeScript 6.0.3. We excluded one warm-up per case. Windows and Linux ran on separate GitHub-hosted machines.
+
+These timings cover two examples with the language services already running. They exclude startup, typing and drawing suggestions on screen. They cannot predict overall editor speed or performance in other languages.
 
 ## RC 26 first search
 

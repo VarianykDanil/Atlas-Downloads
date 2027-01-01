@@ -60,7 +60,7 @@ function gauge(panel) {
   }
 }
 
-export async function dashboard({motion,toast}){
+export async function dashboard({motion,toast,desktop}){
   const root=document.querySelector('#performance')
   const get=s=>root.querySelector(s)
   const panel=get('.instruments')
@@ -73,7 +73,8 @@ export async function dashboard({motion,toast}){
   const response=await fetch(new URL('./benchmarks/results.json?v=74.1',import.meta.url))
   if(!response.ok)throw new Error('Benchmark data unavailable')
   const {tests}=await response.json()
-  const featured=tests[0]
+  const featuredId={mac:'tsx-import',win:'tsx-import-windows',linux:'tsx-import-linux'}[desktop]
+  const featured=tests.find(item=>item.id===featuredId) || tests[0]
   const updateGauge=gauge(get('.tach'))
   let test=featured, tail=false
 
@@ -102,7 +103,8 @@ export async function dashboard({motion,toast}){
     const delta=Math.abs(a-b)
     get('#summary-time').textContent=b===null?
       metric+' time for Atlas alone. No paired comparison.':
-      metric+' time was '+ms(delta)+' ms '+(a<b?'shorter':'longer')+' in Atlas.'
+      a===b?metric+' times were equal.':
+      metric+' response took '+ms(delta)+' ms less in '+(a<b?'Atlas':test.baseline)+'.'
     get('#context').textContent=test.detail
     get('#bench-source').href=test.source
     get('#bench-source').textContent=test.source.endsWith('.json')?'Raw samples':'Test details'
@@ -162,6 +164,14 @@ export async function dashboard({motion,toast}){
     if(id)panel.scrollIntoView({behavior:'instant'})
   }
   window.addEventListener('hashchange',deepLink)
+  // Reopening the selected result doesn't cause another hashchange.
+  for(const card of root.querySelectorAll('.platform-time')){
+    card.addEventListener('click',event=>{
+      if(card.hash!==location.hash||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+      event.preventDefault()
+      deepLink()
+    })
+  }
   // If a visitor has already followed a link below the dashboard, preserve
   // their reading position even when benchmark data arrives after navigation.
   const next=document.querySelector('#playground')
