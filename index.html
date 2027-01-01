@@ -274,7 +274,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
   <div class="eyebrow">Performance　/　Mac · Windows · Linux</div>
   <div class="heading">
     <h2 id="perf-title">Atlas on the clock.</h2>
-    <p>Compare 62 timings across Atlas releases. Choose a desktop to see how long the first filename search took across 30 fresh processes. Switch to p95 to see slower runs.</p>
+    <p>Compare 66 timings across Atlas releases. Choose a desktop to see how long the first filename search took across 30 fresh processes. Switch to p95 to see slower runs.</p>
   </div>
   <div class="instruments" hidden>
     <div class="bench-modes" role="group" aria-label="Featured benchmarks">
@@ -321,7 +321,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
       </div>
     </div>
     <details id="bench-all">
-      <summary>All benchmark results <span>62</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></summary>
+      <summary>All benchmark results <span>66</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></summary>
       <p>Lower times are faster. Median is the middle time. P95 is the time at or below which 95% of runs finished. Select a test for the full setup. A dash marks an Atlas-only result.</p>
       <table>
         <thead><tr><th scope="col">Test</th><th scope="col">Atlas (ms)</th><th scope="col">Comparison</th><th scope="col">Time (ms)</th></tr></thead>
@@ -466,7 +466,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <p>Save all tabs and put the cursor on <code>shipment.charge()</code> in <code>client/order.py</code>. Use Code → Preview Project Rename on Mac, F2 on Windows or Ctrl+F2 on Linux. Review the two references before applying. Atlas writes the files and clears undo history in the reloaded tabs.</p>
 <p>Use Command Line Tools with Python on Mac, a trusted Python 3.9+ on PATH on Windows or Python 3.10+ on Linux. The local engine reads saved Python, TS, TSX, JS, JSX and Swift source up to 1 MiB per file. Checks are limited to basic syntax and inferred members. Swift module imports require separate tools.</p>
 <p><a href="./ImportedMembers.png">Mac suggestions</a> · <a href="./RenamePreview.png">Rename preview</a> · <a href="./LinuxLanguage.png">Linux editor</a></p>
-<p>On one M3 Pro Mac, Atlas and VS Code 1.148.0 returned the same four TSX members. Median warm response was 0.67 ms versus 8.67 ms on the small file and 3.37 ms versus 11.32 ms with 128 extra declarations. Each test used 30 pairs and excluded startup and popup rendering. <a href="#performance/tsx-import">Compare timings</a> · <a href="./benchmarks/rc30.json">Raw results</a></p>
+<p>We measured 30 warm completion requests per file on an M3 Pro Mac and on separate Windows Server 2025 and Ubuntu 24.04 runners. Atlas returned the four expected TSX members faster than VS Code 1.148.0 in all 180 pairs. The tests cover two files and exclude startup and popup rendering. Compare the median, p95 and raw samples for <a href="#performance/tsx-import">Mac</a>, <a href="#performance/tsx-import-windows">Windows</a> or <a href="#performance/tsx-import-linux">Linux</a>.</p>
 </details>
 <details id="desktop-features"><summary>Which tools work across all three desktops?</summary>
 <p><b>Mac, Windows and Linux</b> share project search, split editing, draft recovery, replacement previews, portable layouts, task profiles and language intelligence. Use the same folder and profile to run, test and debug from the terminal on each system.</p>
@@ -621,6 +621,6 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 </dialog>
 <div id="toast" role="status"></div>
 <script type="module" src="./mosaic.js?v=70.0"></script>
-<script type="module" src="./preview.js?v=74.0"></script>
+<script type="module" src="./preview.js?v=74.1"></script>
 </body>
 </html>

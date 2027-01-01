@@ -70,7 +70,7 @@ export async function dashboard({motion,toast}){
   const lines=[...panel.querySelectorAll('.timing')]
   const table=get('tbody')
   const all=get('#bench-all')
-  const response=await fetch(new URL('./benchmarks/results.json?v=74.0',import.meta.url))
+  const response=await fetch(new URL('./benchmarks/results.json?v=74.1',import.meta.url))
   if(!response.ok)throw new Error('Benchmark data unavailable')
   const {tests}=await response.json()
   const featured=tests[0]

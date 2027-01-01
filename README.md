@@ -48,7 +48,17 @@ Open the extracted folder. Replace `parcel.code` in `demo.tsx` with `parcel.` to
 
 Use Command Line Tools with Python on Mac, a trusted Python 3.9+ installation on PATH on Windows or Python 3.10+ on Linux. The local engine supports saved UTF-8 Python, JS, JSX, TS, TSX and Swift files up to 1 MiB. It uses basic source analysis. Check edits with your own compiler and tests. Swift module auto-import is unavailable.
 
-[Warm TSX measurements](benchmarks/rc30.json) cover 30 paired requests per case on one Mac. Median responses were 0.67 ms in Atlas and 8.67 ms in VS Code for a small file, then 3.37 ms and 11.32 ms with 128 more declarations. These measure the completion providers only.
+### Warm TSX completion
+
+We tested two files on each system, alternating which provider ran first. Both providers returned the four expected labels and edits in all 180 pairs. The table shows median response times in milliseconds, with 30 pairs per case. Follow the system links for raw samples.
+
+| System | Atlas | VS Code 1.148.0 | Atlas with 128 extra declarations | VS Code with 128 extra declarations |
+| --- | ---: | ---: | ---: | ---: |
+| [Mac M3 Pro](benchmarks/rc30.json) | 0.67 | 8.67 | 3.37 | 11.32 |
+| [Windows Server 2025 x64](benchmarks/rc30-windows.json) | 0.81 | 17.21 | 5.38 | 25.05 |
+| [Ubuntu 24.04 x64](benchmarks/rc30-linux.json) | 0.78 | 23.46 | 5.56 | 35.36 |
+
+Each request followed a dot on an imported object. We changed the alias, saved the file and let the TypeScript service settle for 120 ms before timing the two requests. We timed the Atlas worker response and the VS Code completion command. The tests exclude startup, typing and popup rendering. Windows and Linux ran on separate hosted machines. These results only apply to this workload.
 
 ## Run the same project on three desktops
 

@@ -299,7 +299,7 @@ questionLink()
 
 tour(motion)
 languages(motion)
-import('./performance.js?v=74.0').then(module=>module.dashboard({motion,toast})).catch(()=>{
+import('./performance.js?v=74.1').then(module=>module.dashboard({motion,toast})).catch(()=>{
   // The static benchmark and full methods link remain available offline.
   one('.instruments').hidden=true
   one('.bench-fallback').hidden=false
