@@ -106,11 +106,28 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&mast.classList.contains('open')){navigation(false);menu.focus()}
 })
-for(const a of all('[data-download]'))a.onclick=e=>{
-  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+// The visible platform cards also work without JavaScript. Only a link click
+// starts a transfer. The OS hint preselects an option in the dialog.
+const systems=all('[data-system]')
+function selectSystem(name){
+  const card=one('[data-os="'+name+'"]')
+  for(const button of systems)button.setAttribute('aria-pressed',String(button.dataset.system===name))
+  const info=['.need','.how','.warning'].map(selector=>card.querySelector(selector).cloneNode(true))
+  info[2].classList.add('caution')
+  one('#download-info').replaceChildren(...info)
+  const link=card.querySelector('.cta')
+  one('#get-file').href=link.href
+  one('#get-file span').textContent='Download '+link.textContent
+}
+for(const button of systems)button.onclick=()=>selectSystem(button.dataset.system)
+const platform=navigator.userAgentData?.platform||navigator.platform
+selectSystem(/win/i.test(platform)?'win':/linux/i.test(platform)?'linux':'mac')
+document.addEventListener('click',e=>{
+  const link=e.target.closest('[data-download]')
+  if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!one('#get').showModal)return
   e.preventDefault()
   one('#get').showModal()
-}
+})
 for(const b of all('[data-close]'))b.onclick=()=>b.closest('dialog').close()
 for(const dialog of all('dialog')){
   dialog.addEventListener('click',e=>{
@@ -280,7 +297,7 @@ privacyLink()
 
 tour(motion)
 languages(motion)
-import('./performance.js?v=67.0').then(module=>module.dashboard({motion,toast})).catch(()=>{
+import('./performance.js?v=68.0').then(module=>module.dashboard({motion,toast})).catch(()=>{
   // The static benchmark and full methods link remain available offline.
   one('.instruments').hidden=true
   one('.bench-fallback').hidden=false

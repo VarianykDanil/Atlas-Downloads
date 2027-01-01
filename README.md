@@ -1,14 +1,20 @@
-# Atlas IDE for Mac
+# Atlas IDE
 
-[Atlas IDE](https://atlas.norynsystem.com/) is a native code editor and integrated development environment for macOS, built by [Noryn System Ltd](https://norynsystem.com/). Edit, search and review code offline on Apple silicon Macs.
+[Atlas IDE](https://atlas.norynsystem.com/) is a local development workspace by [Noryn System Ltd](https://norynsystem.com/). The Mac workbench, Windows editor preview and Linux desktop have different features. The tour and workflow guides below show the Mac edition.
 
-[**Tour Atlas IDE for Mac**](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground) · [Developer tools](https://atlas.norynsystem.com/#tools) · [Installation FAQ](https://atlas.norynsystem.com/#faq)
+[**Choose your download**](https://atlas.norynsystem.com/#installation) · [Release files](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.24) · [Tour Atlas for Mac](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground)
 
-[**Download Atlas Launcher**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.23/Atlas-Launcher.dmg) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.23) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.23/Atlas-Launcher.dmg.sha256)
+**Developer preview 2.0 RC 24** · Each setup asks before downloading the app. Pick a single installation method for your system. GitHub’s automatic source archives contain this website.
 
-**Developer preview 2.0 RC 23 (build 68)** for **Apple silicon, macOS 26 or later**. The launcher and IDE are ad hoc signed. Neither has an Apple Developer ID signature or notarization, so macOS may block them. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+| Desktop | Setup | Other formats | SHA-256 |
+|---|---|---|---|
+| Apple silicon · macOS 26+ | [Mac Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Setup.dmg) | [Offline launcher](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Launcher.dmg) | [Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Setup.dmg.sha256) · [Offline](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Launcher.dmg.sha256) |
+| Windows 10/11 x64 · .NET Framework 4.8+ | [Windows Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Setup.exe) | [Portable ZIP](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Windows-x64.zip) | [Windows](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Windows.sha256) |
+| Linux · GTK 3 and Python 3.10+ | [Linux Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Setup-Linux.py) | [Debian / Ubuntu](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Linux.deb) · [Portable](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Linux.tar.gz) | [Linux](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Linux.sha256) |
 
-**New in RC 23** · In **Workspace → Remote Projects → This Mac**, type a filename filter before you open a folder. Choose full paths or names, case sensitivity, and contains, prefix, suffix or exact matching. [Compare first-search times](https://atlas.norynsystem.com/#performance/first-paths) on a 20,000-file project.
+**New on Mac** · Open **Runtime Explorer → Replay**. Calculate the total for a £50 Metro basket. Follow the extra £4.95 through a local request, Python and SQLite. **Test fix** replays the bundled checkout with the corrected threshold. [See the comparison](CheckoutReplay.png).
+
+In **Workspace → Remote Projects → This Mac**, set a filter before opening a folder. Choose extensions and one to six parallel readers under **File Types and Readers**. [Compare 240 first searches](https://atlas.norynsystem.com/#performance/first-local) on 20,000 local files.
 
 In **Workspace → Parallel Experiments**, compare your hand-written fix with a local script or on-device proposal. Match time and file limits, review test evidence and choose which edits to import. [See the Relay example](ReviewRules.png).
 
@@ -62,15 +68,23 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 
 ## Install
 
-1. Download **Atlas-Launcher.dmg** and open it. Double-click **Atlas Launcher**. The disk image includes the complete app and works offline. GitHub’s automatic source links contain website files.
-2. Choose **Install & Open**. The launcher installs one copy at `~/Applications/Atlas.app`. For an upgrade, quit Atlas and choose **Update & Open**. It backs up the previous app first. If you already have this version, choose **Open Atlas**.
-3. Eject **Atlas Installer** when Atlas opens. Try the Summit example. Some development tools require a separate language toolchain.
+Only run software you trust. Compare the file’s SHA-256 with the release checksum before opening it.
 
-Optional SHA-256 check for the disk image
+### Mac
+
+Open **Atlas-Setup.dmg**, double-click **Atlas Setup**, then choose **Download Atlas**. Choose **Install & Open** to install to `~/Applications/Atlas.app`. For an upgrade, quit Atlas first and choose **Update & Open**. Eject the disk image after opening the app. The offline launcher includes the app. Mac builds are ad hoc signed without Apple notarization and macOS may block them. [Apple’s guidance](https://support.apple.com/en-us/102445).
 
 ```text
-0f3ede340a55ac0d59776b8c1c6640c021e78d1df1ec6ccdf970f6aad701478e  Atlas-Launcher.dmg
+4e6dccd9352d431214a8582f2cb32d1fd136e324c3945c73a727a5418420f121  Atlas-Setup.dmg
 ```
+
+### Windows
+
+Run **Atlas-Setup.exe** and check the destination. Choose **Download & Install**, then **Open Atlas**. This first editor preview is unsigned and Windows may block it. Open a folder with Ctrl+Shift+O, search with Ctrl+P and change font, accent, indentation and wrapping with Ctrl+Comma. For portable use, extract the ZIP and open Atlas.exe.
+
+### Linux
+
+On Ubuntu or Debian open **Atlas-Linux.deb** with the package manager to install dependencies. For per-user setup on a compatible GTK desktop run `/usr/bin/python3 -I -B Atlas-Setup-Linux.py` from the download folder and choose **Download & Install**. This installs under `~/.local/opt/atlas-ide`. To use the portable edition, extract it and run `./Atlas-Linux/atlas-ide`. The launcher and portable edition require Python 3.10+, PyGObject, Cairo, GTK 3, GtkSourceView 4 and VTE. Use Ctrl+P for Quick Open and change matching in Preferences.
 
 ## Remote projects
 
@@ -525,11 +539,11 @@ Open Summit, then choose **Pane → Saved Layouts** with **⌃⇧⌘L**. Choose 
 - [Fold a block](Fold.png) with the gutter chevron or **⌃⌥F**. The same file can stay expanded in another pane.
 - Open [IDE Core tools → Customize](Cursors.png) for matching, folding, semantic colors, undo depth and analysis limits. Start a compatible language server under **Develop → Language Servers** for semantic colors.
 
-This repository hosts the download page and public Mac preview. The release includes bundled sample code, support tools and third-party notices in the app’s Resources folder. The optional Linux desktop image is separate.
+This repository hosts the download page and desktop previews. The Mac app includes bundled sample code, support tools and third-party notices in the app’s Resources folder. The optional Linux desktop image is separate.
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.23` accompanies the Mac preview `v2.0.0-rc.23`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.24` accompanies the desktop previews `v2.0.0-rc.24`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 

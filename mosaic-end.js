@@ -5,7 +5,7 @@ const actions = `<div class="me-cta">
   <p>It’s time to put <a class="me-privacy" href="#privacy">privacy first</a>.<br>Edit, search and review offline with Atlas IDE.</p>
   <div class="me-links">
     <div class="me-split">
-      <a href="#installation" data-download>${icon('apple')}Download for Mac</a>
+      <a href="#installation" data-download>${icon('download')}Download Atlas</a>
       <button type="button" aria-expanded="false" aria-label="More download options" aria-controls="me-options">${icon('next')}</button>
       <div id="me-options" hidden>
         <a href="#installation">Installation guide</a>

@@ -8,6 +8,12 @@ Each row gives the **median / 95th percentile in milliseconds** with warm-ups ex
 
 ## First filename search
 
+[RC 24 raw samples](rc24.json) · [Interactive comparison](https://atlas.norynsystem.com/#performance/first-local)
+
+On Mac, RC 24 searched the local 20,000-file folder with parallel readers. Median / p95 was 7.124 / 9.908 ms in Atlas and 17.705 / 21.476 ms in VS Code 1.148.0. Atlas rebuilt its inventory and index on every search. VS Code returned matching URIs via `workspace.findFiles`. Paths matched and Atlas finished sooner in all 240 pairs. The very first pair took 8.475 / 45.074 ms, Atlas first. We alternated order over 30 rounds of eight queries with no warm-up. Both processes were running and filesystem caches could be warm. These figures exclude startup, UI rendering, Quick Open, file contents, SSH and containers.
+
+### Previous release
+
 [RC 23 raw samples](rc23.json) · [Interactive comparison](https://atlas.norynsystem.com/#performance/first-paths)
 
 Atlas rebuilt a local inventory and index, filtered the paths and returned matches in process on every query. VS Code ran a direct `workspace.findFiles` glob and returned URIs across the extension boundary. Median / p95 times were **14.963 / 25.330 ms** for Atlas and **23.416 / 36.400 ms** for VS Code. Atlas finished sooner in 233 of 240 pairs. VS Code had a lower p95 on one query, `logger_1`.

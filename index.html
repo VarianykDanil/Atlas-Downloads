@@ -13,11 +13,11 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 }
 </script>
 <meta name="theme-color" content="#070a16">
-<title>Atlas IDE for Mac | Native Code Editor by Noryn System Ltd</title>
-<meta name="description" content="Atlas IDE is a native Mac code editor by Noryn System Ltd. Edit and review code offline, debug Swift and Python, and manage GitHub pull requests on Apple silicon.">
+<title>Atlas IDE for Mac, Windows and Linux | Noryn System Ltd</title>
+<meta name="description" content="Download Atlas IDE by Noryn System Ltd. Explore the Mac workbench, the Windows editor preview and the Linux desktop. Choose your installer and review the download.">
 <link rel="canonical" href="https://atlas.norynsystem.com/">
-<meta property="og:title" content="Atlas IDE for Mac | Native Code Editor by Noryn System Ltd">
-<meta property="og:description" content="Atlas IDE is a native Mac code editor by Noryn System Ltd. Edit and review code offline, debug Swift and Python, and manage GitHub pull requests on Apple silicon.">
+<meta property="og:title" content="Atlas IDE for Mac, Windows and Linux | Noryn System Ltd">
+<meta property="og:description" content="Download Atlas IDE by Noryn System Ltd. Explore the Mac workbench, the Windows editor preview and the Linux desktop. Choose your installer and review the download.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atlas IDE">
 <meta property="og:url" content="https://atlas.norynsystem.com/">
@@ -27,7 +27,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <link rel="icon" type="image/png" sizes="256x256" href="./atlas.png">
 <link rel="apple-touch-icon" href="./atlas.png">
 <link rel="preload" href="./media/dawn.webp" as="image">
-<link rel="stylesheet" href="./atlas.css?v=63.1">
+<link rel="stylesheet" href="./atlas.css?v=68.0">
 <link rel="stylesheet" href="./tour.css?v=63.4">
 <link rel="stylesheet" href="./performance.css?v=63.1">
 <link rel="stylesheet" href="./mosaic.css?v=63.5">
@@ -44,7 +44,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
       "@type": "WebSite",
       "@id": "https://atlas.norynsystem.com/#website",
       "name": "Atlas IDE",
-      "alternateName": "Atlas IDE for Mac",
+      "alternateName": "Atlas",
       "url": "https://atlas.norynsystem.com/",
       "publisher": {
         "@id": "https://norynsystem.com/#organization"
@@ -61,7 +61,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
       "@type": "WebPage",
       "@id": "https://atlas.norynsystem.com/#webpage",
       "url": "https://atlas.norynsystem.com/",
-      "name": "Atlas IDE for Mac | Native Code Editor by Noryn System Ltd",
+      "name": "Atlas IDE for Mac, Windows and Linux | Noryn System Ltd",
       "isPartOf": {
         "@id": "https://atlas.norynsystem.com/#website"
       },
@@ -73,7 +73,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
       "@type": "SoftwareApplication",
       "@id": "https://atlas.norynsystem.com/#software",
       "name": "Atlas IDE",
-      "alternateName": "Atlas IDE for Mac",
+      "alternateName": "Atlas",
       "url": "https://atlas.norynsystem.com/",
       "publisher": {
         "@id": "https://norynsystem.com/#organization"
@@ -81,15 +81,15 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
       "author": {
         "@id": "https://norynsystem.com/#organization"
       },
-      "description": "Atlas IDE is a native Mac code editor by Noryn System Ltd. Edit and review code offline, debug Swift and Python, and manage GitHub pull requests on Apple silicon.",
+      "description": "Download Atlas IDE by Noryn System Ltd. Explore the Mac workbench, the Windows editor preview and the Linux desktop. Choose your installer and review the download.",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Integrated development environment",
-      "operatingSystem": "macOS 26 or later on Apple silicon",
-      "softwareVersion": "2.0.0-rc.23",
+      "operatingSystem": ["macOS 26 or later on Apple silicon", "Windows 10 or 11 x64", "Linux with GTK 3"],
+      "softwareVersion": "2.0.0-rc.24",
       "image": "https://atlas.norynsystem.com/atlas.png",
       "screenshot": "https://atlas.norynsystem.com/media/Summit.jpg",
-      "downloadUrl": "https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.23/Atlas-Launcher.dmg",
-      "releaseNotes": "https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.23",
+      "downloadUrl": "https://atlas.norynsystem.com/#installation",
+      "releaseNotes": "https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.24",
       "sameAs": "https://github.com/VarianykDanil/Atlas-Downloads"
     }
   ]
@@ -168,14 +168,14 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 </div>
 <div class="wrap hero-layout">
 <div class="intro">
-<a class="frost release" href="#performance/first-paths" aria-label="First filename search in 20,000 local files. Atlas RC 23 took 14.96 milliseconds at the median. See the benchmark."><span class="spark"></span>First file search · 15 ms median <svg aria-hidden="true" class="icon "><use href="#next"/></svg></a>
+<a class="frost release" href="#performance/first-local" aria-label="First filename search in 20,000 local files. Atlas RC 24 took 7.12 milliseconds at the median. See the benchmark."><span class="spark"></span>First file search · 7.12 ms median <svg aria-hidden="true" class="icon "><use href="#next"/></svg></a>
 <h1 id="hero-title">Atlas IDE</h1>
 <p><a href="#write">Code</a>, <a href="#test">test</a>, <a href="#review">review</a> and <a href="#push">push</a> from one native Mac workspace.</p>
 <div class="actions">
-<a href="#installation" class="cta shine" data-download><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download for Mac</a>
+<a href="#installation" class="cta shine" data-download><svg aria-hidden="true" class="icon "><use href="#download"/></svg>Download Atlas</a>
 <a href="#playground" class="cta frost"><svg aria-hidden="true" class="icon "><use href="#play"/></svg>Try the demos</a>
 </div>
-<div class="compat">Apple silicon <span></span> macOS 26+ <span></span> 2.0 RC 23 preview</div>
+<div class="compat">Mac <span></span> Windows <span></span> Linux <span></span> RC 24 preview</div>
 <div class="hero-credit">Built by the team at <a href="https://norynsystem.com/">Noryn System Ltd</a></div>
 </div>
 <div class="sculpture" aria-hidden="true">
@@ -274,11 +274,11 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
   <div class="eyebrow">Performance　/　Apple M3 Pro</div>
   <div class="heading">
     <h2 id="perf-title">Atlas on the clock.</h2>
-    <p>Compare 50 timings across Atlas releases. Each test ran at least 30 times on one Mac. Results apply to the selected task.</p>
+    <p>Compare 51 timings across Atlas releases. Each test ran at least 30 times on one Mac. Results apply to the selected task.</p>
   </div>
   <div class="instruments" hidden>
     <div class="bench-modes" role="group" aria-label="Featured benchmarks">
-      <button data-test="first-paths">First search</button><button data-test="branch">Git branches</button><button data-test="completion">Completion</button><button data-test="python">Python tests</button><button data-test="workspace-first">Workspace search</button><button data-test="viewer">Large files</button>
+      <button data-test="first-local">First search</button><button data-test="branch">Git branches</button><button data-test="completion">Completion</button><button data-test="python">Python tests</button><button data-test="workspace-first">Workspace search</button><button data-test="viewer">Large files</button>
     </div>
     <div class="cluster">
       <div class="tach" aria-hidden="true">
@@ -321,7 +321,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
       </div>
     </div>
     <details id="bench-all">
-      <summary>All benchmark results <span>50</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></summary>
+      <summary>All benchmark results <span>51</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></summary>
       <p>Lower times are faster. Median is the middle time. P95 is the time at or below which 95% of runs finished. Select a test for the full setup. A dash marks an Atlas-only result.</p>
       <table>
         <thead><tr><th scope="col">Test</th><th scope="col">Atlas (ms)</th><th scope="col">Comparison</th><th scope="col">Time (ms)</th></tr></thead>
@@ -329,7 +329,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
       </table>
     </details>
   </div>
-  <p class="bench-fallback">Across 240 filename queries on a local 20,000-file project, Atlas RC 23 rebuilt its index each time and took 14.96 ms at the median. The VS Code file API took 23.42 ms. Both processes were running. <a class="textlink" href="https://github.com/VarianykDanil/Atlas-Downloads/blob/main/benchmarks/README.md">See every result and test setup →</a></p>
+  <p class="bench-fallback">Across 240 filename queries on a local 20,000-file project, Atlas RC 24 rebuilt its index each time and took 7.12 ms at the median. The VS Code file API took 17.70 ms. Both processes were running. <a class="textlink" href="https://github.com/VarianykDanil/Atlas-Downloads/blob/main/benchmarks/README.md">See every result and test setup →</a></p>
 </section>
 
 <section id="completion" class="wrap section language-lab" aria-labelledby="language-title">
@@ -458,11 +458,11 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <section class="section wrap more enter" id="faq">
 <div><div class="eyebrow">FAQ</div><h2>Before you install.</h2><label class="lookup" hidden><svg aria-hidden="true" class="icon"><use href="#search"/></svg><input type="search" id="faq-search" aria-label="Search questions and answers" placeholder="Search questions" autocomplete="off"></label></div>
 <div class="questions">
-<details open><summary>What is Atlas IDE and which Macs can run it?</summary>
-<p>Atlas IDE is a native integrated development environment for macOS built by Noryn System Ltd. Open a local project in the code editor, run a test in the terminal and review the changes in Git without switching apps.</p>
-<p>The 2.0 RC 23 preview requires an Apple silicon Mac running macOS 26 or later. It doesn’t run on Intel Macs.</p></details>
+<details open><summary>Which edition of Atlas IDE should I use?</summary>
+<p>Noryn System Ltd builds Atlas IDE for three desktops. The tour shows the Mac workbench for Apple silicon with macOS 26 or later. Windows has a new x64 editor for local projects. The Linux desktop includes split panes, diagnostics and terminals. <a href="#installation">Compare downloads</a>.</p></details>
+<details><summary>How can I replay a checkout on Mac?</summary><p>In <b>Runtime Explorer → Replay</b>, click <b>Calculate total</b> on the £50 Metro basket. Trace the extra £4.95 to a pricing rule. Choose <b>Test fix</b> to check the corrected rule on the same SQLite snapshot. <a href="./CheckoutReplay.png">See the bundled checkout example</a>.</p></details>
 <details><summary>Why might macOS block Atlas?</summary><p>The launcher and IDE are ad hoc signed. Neither has a Developer ID signature or Apple notarization. Gatekeeper may block them. Read <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> and open software only if you trust its source.</p></details>
-<details><summary>How do I search before a folder opens?</summary><p>Choose <b>Workspace → Remote Projects → This Mac</b>, enter the folder path, then type your filter before choosing <b>Open Folder</b>. Use the menu to match names or full paths, change case sensitivity and choose contains, prefix, suffix or exact matching. <a href="#performance/first-paths">See first-search timings</a>.</p></details>
+<details><summary>How do I search before a folder opens?</summary><p>Choose <b>Workspace → Remote Projects → This Mac</b>, enter the folder path, then type your filter before choosing <b>Open Folder</b>. Use the menu to match names or full paths, change case sensitivity and choose contains, prefix, suffix or exact matching. Under <b>File Types and Readers</b>, include or exclude extensions and choose one to six local readers. <a href="#performance/first-local">See first-search timings</a>.</p></details>
 <details><summary>How do I compare a manual fix with an agent?</summary><p>Open <b>Workspace → Parallel Experiments</b> and add a <b>Manual</b> attempt. Use <b>Review Rules</b> to set the same limits for each attempt. Choose <b>Edit Draft…</b> during approval and run the shared check. Open <b>Evidence</b> to compare results and test your selected edits before import. <a href="./ReviewRules.png">See the Relay example</a>.</p></details>
 <details><summary>Can I bring my VS Code setup to Atlas?</summary><p>Open a project and choose <b>File → Import from VS Code…</b>. Preview a local profile or project, then select settings, shortcuts, snippets, colors and folders. Review each task and launch profile individually. Importing won’t run commands, install extensions or edit your original files.</p>
 <p>Reopen the importer to undo your last batch before the next import or quitting Atlas. <a href="./ProfileTransfer.png">View the import window</a> or <a href="#performance/shortcuts">see shortcut file timings</a>.</p></details>
@@ -471,7 +471,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <p>You can edit files, search a project and review local Git changes offline. Atlas saves workspace settings and review notes on your Mac.</p>
 <p>Git remotes, live API requests, remote builds and websites can use the network. If you choose a cloud model, check the destination and the files in the request before approving it. The server may keep a copy. Terminals and tasks run with your user permissions, so only run projects you trust.</p>
 </details>
-<details><summary>Is the Linux desktop included?</summary><p>The installer includes the Mac IDE. The standalone Linux edition and virtual desktop image are separate experiments and aren’t in this public release. The Linux environment workflow on Mac requires a compatible container runtime.</p></details>
+<details><summary>How do I install Atlas on Linux?</summary><p>For Debian or Ubuntu, open the .deb file with your package manager to install dependencies. The per-user launcher requires Python 3.10+, PyGObject, Cairo, GTK 3, GtkSourceView 4 and VTE. It installs to <code>~/.local/opt/atlas-ide</code>. Choose one method. <a href="#installation">Get Atlas for Linux</a>.</p></details>
 <details><summary>How do I check a commit before I push?</summary><p>Choose <b>Git → GitHub Workflow</b> (⌃⌥⇧G) and inspect the staged changes. Review the commit, verify the resulting revision and check the destination before you push. Use a separate worktree to keep your current files in place. <a href="#demo-63">Try the Parcels simulation</a> or <a href="./GitWorkflow.png">see the Mac app</a>.</p></details>
 <details><summary>What happens when I type a dot?</summary><p>Atlas can suggest fields and methods from local code as you type. A connected language server can add more precise results. In <b>Develop → Member Completion</b> (⌃⌥⇧M), choose triggers, tune the delay and add names for your own types. Suggestions depend on the language and project. <a href="#demo-62">Try the simulated editor</a>.</p></details>
 <details><summary>How do I debug one test?</summary><p>Open <b>Develop → Test Loop</b> (⌃⌥⇧T) in a trusted project. Select a Python unittest and review its profile. Use a Python environment with debugpy installed to pause at a breakpoint and inspect variables. Run the test again with line coverage or enable watching for saves. <a href="./TestLoop.png">See Test Loop on Mac</a>.</p></details>
@@ -507,22 +507,47 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <details><summary>How do I switch between coding and debugging?</summary><p>Open a project and choose <b>Pane → Saved Layouts</b>. Select <b>Add Coding &amp; Debugging</b> to start with your open tabs. Choose a layout to restore it. You can keep the window in place, fit it to your current display or return it to the saved display. <a href="#demo-34">Try it in your browser</a> or <a href="./Layouts.png">see the Mac controls</a>.</p></details>
 <details><summary>How do I update or roll back a tool?</summary><p>Open the <a href="./ToolProviders.png">Tool Gallery</a> under <b>Develop → Extension Engine 2.0</b>. In the installed tool’s <b>…</b> menu, choose <b>Review Update…</b> and select the new JSON file with the same ID. Check its script and permissions. Atlas keeps one previous version for <b>Roll Back</b>. Both actions clear all permissions. <a href="#tools">Browse the six packs</a>.</p></details>
 <details><summary>Can I edit a project over SSH or inside a container?</summary><p>Open a local workspace and choose <b>Workspace → Remote Projects</b>. Pair an SSH host or choose a running Docker Desktop container. The target needs Python 3.9 or later. Open a file to review Git changes, request symbols, run tests or a command, or stop at a Python breakpoint. If the connection drops, keep the workspace open and reconnect to compare your draft with the target. <a href="./RemoteProjects.png">See the project editor</a>.</p></details>
-<details><summary>How do I update without creating another copy?</summary><p>Quit Atlas and open Atlas Launcher from the disk image. Choose <b>Update &amp; Open</b>. It backs up the previous version and updates <code>~/Applications/Atlas.app</code> in place. If Atlas is already current, choose <b>Open Atlas</b>. See the <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.23">release notes</a> for this version.</p></details>
+<details><summary>How do I update my Mac without creating another copy?</summary><p>Quit Atlas and open Atlas Launcher from the disk image. Choose <b>Update &amp; Open</b>. It backs up the previous version and updates <code>~/Applications/Atlas.app</code> in place. If Atlas is already current, choose <b>Open Atlas</b>. See the <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.24">release notes</a> for this version.</p></details>
 </div>
 </section>
 
 <section class="final" id="installation">
 <div class="wrap">
 <img loading="lazy" width="88" height="88" src="./media/icon.webp" alt="">
-<h2>Download Atlas IDE for Mac</h2>
-<p>Developer preview 2.0 RC 23 · Build 68 · Apple silicon · macOS 26+</p>
-<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.23/Atlas-Launcher.dmg"><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download Atlas Launcher</a>
-<p class="warning">Apple hasn’t notarized this build. macOS may block it. <a href="https://support.apple.com/en-us/102445">Read Apple’s guidance</a>.</p>
-<p>Open the DMG and double-click <b>Atlas Launcher</b>. Choose <b>Install &amp; Open</b> or <b>Update &amp; Open</b>.</p>
-<details id="verify"><summary>Verify and install the download</summary>
-<div><p>For an optional check in the download folder, run <code>shasum -a 256 Atlas-Launcher.dmg</code> and compare the result with this <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.23/Atlas-Launcher.dmg.sha256">SHA-256 checksum</a>.</p>
-<code class="digest">0f3ede340a55ac0d59776b8c1c6640c021e78d1df1ec6ccdf970f6aad701478e</code>
-<p>The launcher installs a single app in your Applications folder. Eject the Atlas Installer disk image after the app opens. You can then remove the DMG.</p></div></details>
+<h2>Download Atlas IDE</h2>
+<p>2.0 RC 24 preview · Each launcher asks before downloading the app.</p>
+<div class="platforms">
+  <article data-os="mac">
+    <h3><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>Mac</h3>
+    <p class="need">Apple silicon · macOS 26 or later</p>
+    <p class="how">Open the DMG and double-click Atlas Setup. Choose Download Atlas, then Install &amp; Open or Update &amp; Open.</p>
+    <p class="warning">Apple hasn’t notarized this preview. macOS may block it. <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a></p>
+    <a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Setup.dmg">Mac Setup · DMG</a>
+    <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Launcher.dmg">Offline installer</a>
+  </article>
+  <article data-os="win">
+    <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>Windows</h3>
+    <p class="need">10 or 11 x64 · .NET Framework 4.8+</p>
+    <p class="how">Run Atlas-Setup.exe. Review the location and choose Download &amp; Install to add the editor to your account.</p>
+    <p class="warning">This first Windows editor preview is unsigned. Windows may warn or block it.</p>
+    <a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Setup.exe">Windows Setup · EXE</a>
+    <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Windows-x64.zip">Portable editor</a>
+  </article>
+  <article data-os="linux">
+    <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="1.5" y="3" width="21" height="18" rx="4"/><path d="m6 8 4 4-4 4m7 0h5"/></svg>Linux</h3>
+    <p class="need">GTK 3 desktop · Python 3.10+</p>
+    <p class="how">In the download folder run <code>/usr/bin/python3 -I -B Atlas-Setup-Linux.py</code> and choose Download &amp; Install.</p>
+    <p class="warning">Requires PyGObject, Cairo, GtkSourceView 4 and VTE. On Ubuntu, the .deb installs dependencies.</p>
+    <a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Setup-Linux.py">Linux Setup · PY</a>
+    <div><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Linux.deb">Debian / Ubuntu</a> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Linux.tar.gz">Portable</a></div>
+  </article>
+</div>
+<details id="verify"><summary>Verify your download</summary>
+<div><p>Compare your installer’s SHA-256 with the matching release file. Download only from the official Atlas release.</p>
+<p><b>Mac</b> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Setup.dmg.sha256">Setup checksum</a> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Launcher.dmg.sha256">Offline checksum</a><br><code>shasum -a 256 Atlas-Setup.dmg</code></p>
+<code class="digest">4e6dccd9352d431214a8582f2cb32d1fd136e324c3945c73a727a5418420f121</code>
+<p><b>Windows</b> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Windows.sha256">Windows checksums</a><br><code>Get-FileHash .&#92;Atlas-Setup.exe -Algorithm SHA256</code></p>
+<p><b>Linux</b> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.24/Atlas-Linux.sha256">Linux checksums</a><br><code>sha256sum Atlas-Setup-Linux.py</code></p></div></details>
 </div>
 </section>
 </main>
@@ -552,15 +577,19 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <dialog id="get" aria-labelledby="get-title">
 <button class="round frost dismiss" data-close aria-label="Close download"><svg aria-hidden="true" class="icon "><use href="#close"/></svg></button>
 <img src="./media/icon.webp" alt="" width="76" height="76">
-<h2 id="get-title">Atlas IDE for Mac</h2>
-<p>2.0 RC 23 preview · 70.1 MB DMG</p>
-<ul><li>Apple silicon Mac with macOS 26 or later</li><li>Open the DMG, then double-click Atlas Launcher.</li><li>Choose Install &amp; Open, or quit Atlas first to update.</li></ul>
-<p class="caution">The launcher and IDE are ad hoc signed and have no Apple notarization. macOS may block them. <a href="https://support.apple.com/en-us/102445">Apple’s guidance <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a></p>
-<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.23/Atlas-Launcher.dmg"><svg aria-hidden="true" class="icon "><use href="#download"/></svg>Download Atlas Launcher</a>
-<a href="#verify" id="check-link">Checksum and installation steps <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
+<h2 id="get-title">Download Atlas</h2>
+<p>2.0 RC 24 preview</p>
+<div class="systems" role="group" aria-label="Operating system">
+  <button type="button" data-system="mac">Mac</button>
+  <button type="button" data-system="win">Windows</button>
+  <button type="button" data-system="linux">Linux</button>
+</div>
+<div id="download-info" aria-live="polite"></div>
+<a class="cta shine" id="get-file"><svg aria-hidden="true" class="icon"><use href="#download"/></svg><span></span></a>
+<a href="#verify" id="check-link">Checksums and offline installers <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
 </dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="./mosaic.js?v=63.5"></script>
-<script type="module" src="./preview.js?v=67.0"></script>
+<script type="module" src="./mosaic.js?v=68.0"></script>
+<script type="module" src="./preview.js?v=68.0"></script>
 </body>
 </html>
