@@ -6,6 +6,12 @@ The Atlas team at Noryn System Ltd measured individual operations on one Apple M
 
 Each row gives the **median / 95th percentile in milliseconds** after an excluded warm-up. Lower times mean less waiting. For the 30-run tests, the median averages samples 15 and 16 in sorted order. The 95th percentile is sample 29 of 30. A dash indicates a standalone Atlas timing. The website uses the recorded precision before rounding for display.
 
+## Remote project files
+
+RC 22 matched all expected paths for 240 local queries against 20,000 files. Filtering the existing inventory took 0.039 ms median and 0.150 ms p95 in the Atlas Swift matcher. A custom JavaScript filter on preloaded paths in the VS Code extension host took 0.473 ms and 0.636 ms. The website dial uses this in-memory control. It measures neither Quick Open nor the overall IDE.
+
+The VS Code file-search API took 21.458 ms median and 25.063 ms p95 to return URIs per query. It does additional work. The initial listing was quicker in VS Code in a single observation, 130.87 ms versus 223.94 ms for the Atlas worker plus 8.99 ms for the Swift index. The measurements exclude the network, container startup and rendering. Eight literal queries ran 30 times each after four warm-up rounds with alternating order. [Raw samples](rc22.json).
+
 ## Reading shortcut files
 
 RC 20 reads a local JSONC file and returns validated JSON bytes. For comparison, Node.js 26.8.1 reads the same file and calls the [VS Code 1.148.0 JSONC parser](https://github.com/microsoft/vscode/blob/661626d0e72f97806550790a98fb87116c9db825/src/vs/base/common/json.ts). The comparison column excludes converting the result back to bytes. The raw data includes both timings.

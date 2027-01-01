@@ -4,9 +4,9 @@
 
 [**Tour Atlas IDE for Mac**](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground) · [Developer tools](https://atlas.norynsystem.com/#tools) · [Installation FAQ](https://atlas.norynsystem.com/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.21/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.21) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.21/Atlas.zip.sha256)
+[**Download Atlas Launcher**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.22/Atlas-Launcher.dmg) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.22) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.22/Atlas-Launcher.dmg.sha256)
 
-**Developer preview 2.0 RC 21 (build 66)** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 22 (build 67)** for **Apple silicon, macOS 26 or later**. The launcher and IDE are ad hoc signed. Neither has an Apple Developer ID signature or notarization, so macOS may block them. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 [Explore six tools](#download-project-tools) with native test reports, project permissions and one-step rollback. Find a branch, verify a commit, push it and review specific lines on GitHub. Type a dot to explore fields and methods. Debug a Python test, inspect variables and rerun after a save. Set up TypeScript, React, Python and Swift with Language Packs. Jump to declarations across a workspace, choose the changes you want and undo a replacement across files. Search large projects with a reusable index and step through large logs a page at a time. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -58,13 +58,25 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 
 ## Install
 
-1. Download `Atlas.zip`. In the download folder, run `shasum -a 256 Atlas.zip` and compare it with the digest below.
-2. Quit any earlier copy of Atlas and unzip the download. Move `Atlas.app` into Applications. If you’re updating, replace your existing copy in the same folder.
-3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
+1. Download **Atlas-Launcher.dmg** and open it. Double-click **Atlas Launcher**. The disk image includes the complete app and works offline. GitHub’s automatic source links contain website files.
+2. Choose **Install & Open**. The launcher installs one copy at `~/Applications/Atlas.app`. For an upgrade, quit Atlas and choose **Update & Open**. It backs up the previous app first. If you already have this version, choose **Open Atlas**.
+3. Eject **Atlas Installer** when Atlas opens. Try the Summit example. Some development tools require a separate language toolchain.
+
+Optional SHA-256 check for the disk image
 
 ```text
-453c16428aa4e8a26ccf82735bdc1757887f66a595c4c11243cdcde37e8f16ef  Atlas.zip
+03c8e75f2705aca1975e1e112b040becfaf2e96fbd11847877ef6fb4e4c9308e  Atlas-Launcher.dmg
 ```
+
+## Remote projects
+
+![Atlas project editor with a Python test report](RemoteProjects.png)
+
+Open a workspace and choose **Workspace → Remote Projects…**. Select a paired SSH host or **This Mac → Dev container** for a running Docker Desktop container. Enter an absolute folder path. The target needs Python 3.9 or later and any tools you use. Try Git status and diff, document symbols from a language server such as pylsp, Python unittest discovery, a single shell command or a Python breakpoint. Only run tools in projects you trust.
+
+You can keep editing the current file while disconnected. Keep the workspace open because drafts stay in memory. Reconnect reads the target again without replaying commands. If the file changed, compare both copies, edit your draft and save the reviewed result. Adjust text size, wrapping, accent, file list, output height and timeout with the sliders button.
+
+[See the cached filter measurement](https://atlas.norynsystem.com/#performance/remote-paths) and [the first listing comparison](benchmarks/README.md#remote-project-files).
 
 ## Import from VS Code
 
@@ -513,7 +525,7 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.21` accompanies the Mac preview `v2.0.0-rc.21`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.22` accompanies the Mac preview `v2.0.0-rc.22`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 

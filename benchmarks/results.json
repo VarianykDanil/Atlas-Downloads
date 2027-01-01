@@ -671,6 +671,20 @@
       "unit": "ms",
       "detail": "Switch from Outline to Problems while preserving the unsaved document. Timing ends after an offscreen redraw in a debug build.",
       "source": "https://github.com/VarianykDanil/Atlas-Downloads/blob/main/benchmarks/README.md#original-workbench"
+    },
+    {
+      "id": "remote-paths",
+      "group": "Remote projects",
+      "name": "Filter 20,000 cached paths",
+      "version": "RC 22",
+      "atlas": 0.038521,
+      "other": 0.473042,
+      "p95": 0.14975,
+      "otherP95": 0.63575,
+      "baseline": "JS cache control",
+      "unit": "ms",
+      "detail": "240 queries on preloaded paths. The control is a custom JavaScript filter in the VS Code extension host. No UI or network time. First listing took 224 ms in Atlas and 131 ms via VS Code’s file API in one run.",
+      "source": "./benchmarks/rc22.json"
     }
   ]
 }
