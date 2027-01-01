@@ -4,9 +4,13 @@
 
 [**Tour Atlas IDE for Mac**](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground) · [Developer tools](https://atlas.norynsystem.com/#tools) · [Installation FAQ](https://atlas.norynsystem.com/#faq)
 
-[**Download Atlas Launcher**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.22/Atlas-Launcher.dmg) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.22) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.22/Atlas-Launcher.dmg.sha256)
+[**Download Atlas Launcher**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.23/Atlas-Launcher.dmg) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.23) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.23/Atlas-Launcher.dmg.sha256)
 
-**Developer preview 2.0 RC 22 (build 67)** for **Apple silicon, macOS 26 or later**. The launcher and IDE are ad hoc signed. Neither has an Apple Developer ID signature or notarization, so macOS may block them. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 23 (build 68)** for **Apple silicon, macOS 26 or later**. The launcher and IDE are ad hoc signed. Neither has an Apple Developer ID signature or notarization, so macOS may block them. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+
+**New in RC 23** · In **Workspace → Remote Projects → This Mac**, type a filename filter before you open a folder. Choose full paths or names, case sensitivity, and contains, prefix, suffix or exact matching. [Compare first-search times](https://atlas.norynsystem.com/#performance/first-paths) on a 20,000-file project.
+
+In **Workspace → Parallel Experiments**, compare your hand-written fix with a local script or on-device proposal. Match time and file limits, review test evidence and choose which edits to import. [See the Relay example](ReviewRules.png).
 
 [Explore six tools](#download-project-tools) with native test reports, project permissions and one-step rollback. Find a branch, verify a commit, push it and review specific lines on GitHub. Type a dot to explore fields and methods. Debug a Python test, inspect variables and rerun after a save. Set up TypeScript, React, Python and Swift with Language Packs. Jump to declarations across a workspace, choose the changes you want and undo a replacement across files. Search large projects with a reusable index and step through large logs a page at a time. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -65,7 +69,7 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 Optional SHA-256 check for the disk image
 
 ```text
-03c8e75f2705aca1975e1e112b040becfaf2e96fbd11847877ef6fb4e4c9308e  Atlas-Launcher.dmg
+0f3ede340a55ac0d59776b8c1c6640c021e78d1df1ec6ccdf970f6aad701478e  Atlas-Launcher.dmg
 ```
 
 ## Remote projects
@@ -525,7 +529,7 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.22` accompanies the Mac preview `v2.0.0-rc.22`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.23` accompanies the Mac preview `v2.0.0-rc.23`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 

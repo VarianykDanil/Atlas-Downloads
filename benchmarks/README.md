@@ -4,7 +4,15 @@
 
 The Atlas team at Noryn System Ltd measured individual operations on one Apple M3 Pro Mac with 18 GiB of memory, macOS 27.3.1 and VS Code 1.148.0. These results describe specific release candidates. They cannot establish overall IDE speed, speed on other hardware or the time from a physical keypress to a visible change.
 
-Each row gives the **median / 95th percentile in milliseconds** after an excluded warm-up. Lower times mean less waiting. For the 30-run tests, the median averages samples 15 and 16 in sorted order. The 95th percentile is sample 29 of 30. A dash indicates a standalone Atlas timing. The website uses the recorded precision before rounding for display.
+Each row gives the **median / 95th percentile in milliseconds** with warm-ups excluded where used. Lower times mean less waiting. For the 30-run tests, the median averages samples 15 and 16 in sorted order. The 95th percentile is sample 29 of 30. A dash indicates a standalone Atlas timing. The website uses the recorded precision before rounding for display.
+
+## First filename search
+
+[RC 23 raw samples](rc23.json) · [Interactive comparison](https://atlas.norynsystem.com/#performance/first-paths)
+
+Atlas rebuilt a local inventory and index, filtered the paths and returned matches in process on every query. VS Code ran a direct `workspace.findFiles` glob and returned URIs across the extension boundary. Median / p95 times were **14.963 / 25.330 ms** for Atlas and **23.416 / 36.400 ms** for VS Code. Atlas finished sooner in 233 of 240 pairs. VS Code had a lower p95 on one query, `logger_1`.
+
+The fixture contained 20,000 lowercase TypeScript files in 100 package directories. We alternated the order across 30 rounds of eight queries with no warm-up. All matching paths agreed. The first pair alone took 20.857 ms for Atlas and 61.859 ms for VS Code, with Atlas first. Both processes were already running and filesystem caches could be warm. The test excludes Quick Open, UI rendering, app startup, SSH and container performance.
 
 ## Remote project files
 

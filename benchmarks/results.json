@@ -1,6 +1,20 @@
 {
   "tests": [
     {
+      "id": "first-paths",
+      "group": "Project search",
+      "name": "First filename search",
+      "version": "RC 23",
+      "atlas": 14.962854,
+      "other": 23.415792,
+      "p95": 25.329625,
+      "otherP95": 36.399625,
+      "baseline": "VS Code file API",
+      "unit": "ms",
+      "detail": "20,000 local files. Atlas rebuilt its index and returned matching paths. VS Code returned URIs through workspace.findFiles. Atlas finished sooner in 233 of 240 pairs. Both processes were running. Storage caches may have been warm.",
+      "source": "./benchmarks/rc23.json"
+    },
+    {
       "id": "branch",
       "group": "Git",
       "name": "Branch lookup",
