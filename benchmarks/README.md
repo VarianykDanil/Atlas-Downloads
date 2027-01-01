@@ -1,6 +1,6 @@
 # Atlas performance measurements
 
-[Explore the timings on the website](https://varianykdanil.github.io/Atlas-Downloads/#performance) · [Download the chart data](results.json)
+[Explore the timings on the website](https://atlas.norynsystem.com/#performance) · [Download the chart data](results.json)
 
 The Atlas team at Noryn System Ltd measured individual operations on one Apple M3 Pro Mac with 18 GiB of memory, macOS 27.3.1 and VS Code 1.148.0. These results describe specific release candidates. They cannot establish overall IDE speed, speed on other hardware or the time from a physical keypress to a visible change.
 

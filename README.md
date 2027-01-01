@@ -2,7 +2,7 @@
 
 Designed and built by the team at [Noryn System Ltd](https://norynsystem.com/).
 
-[**Explore Atlas**](https://varianykdanil.github.io/Atlas-Downloads/) · [Interactive playground](https://varianykdanil.github.io/Atlas-Downloads/#playground) · [Developer tools](https://varianykdanil.github.io/Atlas-Downloads/#tools) · [Installation FAQ](https://varianykdanil.github.io/Atlas-Downloads/#faq)
+[**Explore Atlas**](https://atlas.norynsystem.com/) · [Interactive playground](https://atlas.norynsystem.com/#playground) · [Developer tools](https://atlas.norynsystem.com/#tools) · [Installation FAQ](https://atlas.norynsystem.com/#faq)
 
 [**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.19/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.19) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.19/Atlas.zip.sha256)
 
@@ -14,45 +14,45 @@ Find a branch, verify a commit, push it and review specific lines on GitHub. Typ
 
 ## Try it in your browser
 
-Follow a checkout bug through the [animated tour](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#write). Inspect the [performance dashboard](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#performance) for medians and 95th percentiles. The [benchmark guide](benchmarks/README.md) covers hardware, different comparison methods and where Atlas takes longer.
+Follow a checkout bug through the [animated tour](https://atlas.norynsystem.com/?v=63.2#write). Inspect the [performance dashboard](https://atlas.norynsystem.com/?v=63.2#performance) for medians and 95th percentiles. The [benchmark guide](benchmarks/README.md) covers hardware, different comparison methods and where Atlas takes longer.
 
-Switch between Python, Go, Rust and Java in the [language examples](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#languages). Select a window on the [animated wall](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#artwork) to open a related demo. The windows illustrate example workflows and design concepts, including voice and artwork. For the actual Mac interface, see the [screenshot gallery](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#showcase).
+Switch between Python, Go, Rust and Java in the [language examples](https://atlas.norynsystem.com/?v=63.2#languages). Select a window on the [animated wall](https://atlas.norynsystem.com/?v=63.2#artwork) to open a related demo. The windows illustrate example workflows and design concepts, including voice and artwork. For the actual Mac interface, see the [screenshot gallery](https://atlas.norynsystem.com/?v=63.2#showcase).
 
-The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes 21 screenshots and 65 interactive examples. Start with one of these projects.
+The [website](https://atlas.norynsystem.com/) includes 21 screenshots and 65 interactive examples. Start with one of these projects.
 
-- [GitHub Workflow](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-63) walks you through the Parcels shipping fix, a stale check and a line review without contacting a repository.
-- [Test Loop](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-62) lets you investigate a Saturday bug. Try member suggestions, pause at the weekend rule and verify the fix.
-- [Language Packs](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-61) lets you choose tools, run a sample test and edit a height rule for Summit Park.
-- [Project Engine](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-60) lets you change a map function across files, try nested ignore rules and undo your edits in one step.
-- [Editor & Search](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-59) lets you edit a route across three views, tune search and find a timeout in a sample log.
-- [Unified Workbench](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-58) lets you rearrange two tools, follow a failing test and rehearse recovering an edit in Orbit Checkout.
-- [GitHub Release Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-57) lets you check a sample download, compare versions of Orbit Desktop and rehearse a draft release.
-- [GitHub Actions Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-56) lets you trace the £50 shipping failure in Orbit Checkout, simulate a rerun and compare the fix.
-- [Pull Request Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-55) lets you investigate a failing check in Beacon Maps and rehearse a review.
-- [Review Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-54) lets you check a shipping rule, add a line note and review three files in Harbor Cart.
-- [Merge Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-53) lets you combine changes from two branches of Aurora Mail and preview the result.
-- [Git Studio](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-52) lets you trace a change across a merge in Firefly, compare revisions and stage a single hunk.
-- [Universal Debugger](https://varianykdanil.github.io/Atlas-Downloads/#demo-51) lets you step through a simulated C checkout, change breakpoints and test the discount at its exact threshold.
-- [Visual App Builder](https://varianykdanil.github.io/Atlas-Downloads/#demo-50) lets you restyle the Orbit habit tracker, inspect code changes and try the controls in Play.
-- [Atlas Intelligence 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-49) lets you plan a change across two files, review the edits and undo them.
-- [Workspace Canvas](https://varianykdanil.github.io/Atlas-Downloads/#demo-48) lets you arrange four panels, zoom into one and fit the whole project back on screen.
-- [Fix & Verify](https://varianykdanil.github.io/Atlas-Downloads/#demo-47) lets you fix a weekend opening hours bug, check the new schedule against three tests and undo your edit.
-- [Pipeline Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-46) shows how one failed test can block a build while independent work continues.
-- [Atlas Home](https://varianykdanil.github.io/Atlas-Downloads/#demo-45) lets you choose a profile, pin and reorder tools, restore a saved setup and undo a change.
-- [Infrastructure Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-44) lets you scale a simulated Docker service, compare resource limits and roll back a deployment.
-- [Multiplayer Workspace](https://varianykdanil.github.io/Atlas-Downloads/#demo-43) lets you approve a simulated guest, change a Swift file while disconnected and reconcile edits on reconnect.
-- [Extension Engine 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-42) lets you grant Trailhead access to a sample Swift file, tune its diagnostics and simulate a worker restart.
-- [Test diagnosis](https://varianykdanil.github.io/Atlas-Downloads/#demo-41) lets you explore a failed weekend test, inspect the source and review a one-line fix. Rerun the simulated tests or undo the patch.
-- [Time Travel Debugger](https://varianykdanil.github.io/Atlas-Downloads/#demo-40) lets you step back from a failed checkout and find the missing $12 discount. Compare the snapshots from two simulated Python runs.
-- [Runtime Explorer](https://varianykdanil.github.io/Atlas-Downloads/#demo-39) lets you track a parcel through a simulated HTTP request, API handler and SQLite query. Try a delay or a failure and inspect the source.
-- [API Studio](https://varianykdanil.github.io/Atlas-Downloads/#demo-38) lets you replay a REST request, a GraphQL query and a text WebSocket exchange with sample data from Harbor. Preview what a teammate would receive.
-- [Database Studio Pro](https://varianykdanil.github.io/Atlas-Downloads/#demo-37) lets you change a foreign key action, review the SQL and simulate a migration and rollback.
-- [Live UI Inspector](https://varianykdanil.github.io/Atlas-Downloads/#demo-36) lets you pick an element, inspect its dimensions and follow a simulated source map to the matching line.
-- [Visual Code Explorer](https://varianykdanil.github.io/Atlas-Downloads/#demo-35) lets you trace calls in Prism and jump to a selected line. Both the graph and the language server results are simulated.
-- [Interface 2.0](https://varianykdanil.github.io/Atlas-Downloads/#demo-34) lets you save a split and restore it on a different simulated display.
-- [Summit](https://varianykdanil.github.io/Atlas-Downloads/#demo-33) lets you edit seven matches in a Swift file and undo them in one step.
-- [Shop](https://varianykdanil.github.io/Atlas-Downloads/#demo-db) lets you trace an order through a SQLite diagram to the customer and product.
-- [Tidepool](https://varianykdanil.github.io/Atlas-Downloads/#demo-32) lets you replay a latency spike and inspect a slow request.
+- [GitHub Workflow](https://atlas.norynsystem.com/?v=63.0#demo-63) walks you through the Parcels shipping fix, a stale check and a line review without contacting a repository.
+- [Test Loop](https://atlas.norynsystem.com/?v=63.0#demo-62) lets you investigate a Saturday bug. Try member suggestions, pause at the weekend rule and verify the fix.
+- [Language Packs](https://atlas.norynsystem.com/?v=63.0#demo-61) lets you choose tools, run a sample test and edit a height rule for Summit Park.
+- [Project Engine](https://atlas.norynsystem.com/?v=63.0#demo-60) lets you change a map function across files, try nested ignore rules and undo your edits in one step.
+- [Editor & Search](https://atlas.norynsystem.com/?v=63.0#demo-59) lets you edit a route across three views, tune search and find a timeout in a sample log.
+- [Unified Workbench](https://atlas.norynsystem.com/?v=63.0#demo-58) lets you rearrange two tools, follow a failing test and rehearse recovering an edit in Orbit Checkout.
+- [GitHub Release Studio](https://atlas.norynsystem.com/?v=63.0#demo-57) lets you check a sample download, compare versions of Orbit Desktop and rehearse a draft release.
+- [GitHub Actions Studio](https://atlas.norynsystem.com/?v=63.0#demo-56) lets you trace the £50 shipping failure in Orbit Checkout, simulate a rerun and compare the fix.
+- [Pull Request Studio](https://atlas.norynsystem.com/?v=63.0#demo-55) lets you investigate a failing check in Beacon Maps and rehearse a review.
+- [Review Studio](https://atlas.norynsystem.com/?v=63.0#demo-54) lets you check a shipping rule, add a line note and review three files in Harbor Cart.
+- [Merge Studio](https://atlas.norynsystem.com/?v=63.0#demo-53) lets you combine changes from two branches of Aurora Mail and preview the result.
+- [Git Studio](https://atlas.norynsystem.com/?v=63.0#demo-52) lets you trace a change across a merge in Firefly, compare revisions and stage a single hunk.
+- [Universal Debugger](https://atlas.norynsystem.com/#demo-51) lets you step through a simulated C checkout, change breakpoints and test the discount at its exact threshold.
+- [Visual App Builder](https://atlas.norynsystem.com/#demo-50) lets you restyle the Orbit habit tracker, inspect code changes and try the controls in Play.
+- [Atlas Intelligence 2.0](https://atlas.norynsystem.com/#demo-49) lets you plan a change across two files, review the edits and undo them.
+- [Workspace Canvas](https://atlas.norynsystem.com/#demo-48) lets you arrange four panels, zoom into one and fit the whole project back on screen.
+- [Fix & Verify](https://atlas.norynsystem.com/#demo-47) lets you fix a weekend opening hours bug, check the new schedule against three tests and undo your edit.
+- [Pipeline Studio](https://atlas.norynsystem.com/#demo-46) shows how one failed test can block a build while independent work continues.
+- [Atlas Home](https://atlas.norynsystem.com/#demo-45) lets you choose a profile, pin and reorder tools, restore a saved setup and undo a change.
+- [Infrastructure Studio](https://atlas.norynsystem.com/#demo-44) lets you scale a simulated Docker service, compare resource limits and roll back a deployment.
+- [Multiplayer Workspace](https://atlas.norynsystem.com/#demo-43) lets you approve a simulated guest, change a Swift file while disconnected and reconcile edits on reconnect.
+- [Extension Engine 2.0](https://atlas.norynsystem.com/#demo-42) lets you grant Trailhead access to a sample Swift file, tune its diagnostics and simulate a worker restart.
+- [Test diagnosis](https://atlas.norynsystem.com/#demo-41) lets you explore a failed weekend test, inspect the source and review a one-line fix. Rerun the simulated tests or undo the patch.
+- [Time Travel Debugger](https://atlas.norynsystem.com/#demo-40) lets you step back from a failed checkout and find the missing $12 discount. Compare the snapshots from two simulated Python runs.
+- [Runtime Explorer](https://atlas.norynsystem.com/#demo-39) lets you track a parcel through a simulated HTTP request, API handler and SQLite query. Try a delay or a failure and inspect the source.
+- [API Studio](https://atlas.norynsystem.com/#demo-38) lets you replay a REST request, a GraphQL query and a text WebSocket exchange with sample data from Harbor. Preview what a teammate would receive.
+- [Database Studio Pro](https://atlas.norynsystem.com/#demo-37) lets you change a foreign key action, review the SQL and simulate a migration and rollback.
+- [Live UI Inspector](https://atlas.norynsystem.com/#demo-36) lets you pick an element, inspect its dimensions and follow a simulated source map to the matching line.
+- [Visual Code Explorer](https://atlas.norynsystem.com/#demo-35) lets you trace calls in Prism and jump to a selected line. Both the graph and the language server results are simulated.
+- [Interface 2.0](https://atlas.norynsystem.com/#demo-34) lets you save a split and restore it on a different simulated display.
+- [Summit](https://atlas.norynsystem.com/#demo-33) lets you edit seven matches in a Swift file and undo them in one step.
+- [Shop](https://atlas.norynsystem.com/#demo-db) lets you trace an order through a SQLite diagram to the customer and product.
+- [Tidepool](https://atlas.norynsystem.com/#demo-32) lets you replay a latency spike and inspect a slow request.
 
 These examples run in your tab with sample data. Deployments, pair programming, extensions, test runs, AI suggestions, API requests, terminal commands, agents and remote sessions are simulations. Use Reset to start an example over or the link button to share its starting point.
 
@@ -94,7 +94,7 @@ Choose **Git → GitHub Workflow** (⌃⌥⇧G) from Home or a Git repository ro
 
 On an M3 Pro with 20,001 local branches, fresh name lookup and filtering took **33.32 ms** median in Atlas and **495.90 ms** via the VS Code 1.148.0 Git API and an equivalent filter over 30 alternating pairs. Atlas reads names only. VS Code also returns metadata. With an existing index, Atlas took **0.039 ms** median in 30 further trials. All 60 ordered result lists matched. These measurements exclude startup, network and interface rendering. [Raw timing samples](benchmarks/rc19.json).
 
-[Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-63)
+[Try the browser simulation](https://atlas.norynsystem.com/?v=63.0#demo-63)
 
 ## Test Loop and Member Completion
 
@@ -102,7 +102,7 @@ Choose **Develop → Test Loop** (⌃⌥⇧T) in a trusted project. Review the s
 
 Choose **Develop → Member Completion** (⌃⌥⇧M) to configure suggestions after a dot, change the delay and result limits, or supply your own member names. Atlas can use nearby declarations and prior uses, built-in API lists for 25 language modes, and results from a connected language server. Choose triggers such as `.`, `?.`, `->` or `::` where supported. Results vary with language and project context.
 
-[Test Loop](TestLoop.png) · [Member Completion](MemberCompletion.png) · [Try Weekend Pass](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-62)
+[Test Loop](TestLoop.png) · [Member Completion](MemberCompletion.png) · [Try Weekend Pass](https://atlas.norynsystem.com/?v=63.0#demo-62)
 
 In the browser simulation, debug Saturday and compare the weekday number with the weekend threshold. Continue, then select `day.isoweekday()` on line 3 and run the checks again. The sample uses in-memory dates and suggestions. It never runs Python or reads your code.
 
@@ -135,7 +135,7 @@ Use **Install Tools** to review and install optional tools in the Atlas support 
 
 The verified Pyright build supplies hover information and uses Ruff for formatting and import sorting. It has no inlay hint provider. TypeScript import previews depend on the server returning edits for the current file. Swift references may require indexing a complete Swift package. Swift import sorting is unavailable in this release.
 
-[See Language Packs on Mac](LanguagePacks.png) · [Try Summit Park in your browser](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-61)
+[See Language Packs on Mac](LanguagePacks.png) · [Try Summit Park in your browser](https://atlas.norynsystem.com/?v=63.0#demo-61)
 
 The browser example simulates one project in three languages. Run the height checks and open the failing result. The minimum height is 120 cm. Change the comparison to include someone exactly 120 cm tall, then rerun the tests. The simulation uses sample data in memory. It never runs shell commands, reads local files or installs tools.
 
@@ -153,7 +153,7 @@ Use **Navigate → Go to Symbol in Project** to find a declaration across files.
 
 Choose **Navigate → Replace in Project**. Enter the original and replacement text, then click **Preview**. For a literal search you can preserve case. For a regular expression you can expand capture groups. Switch between **Before & after** and **Inline**, select the matches you want and apply them to editor buffers. Review the results before saving. Use **Undo batch** while the affected tabs remain open, unchanged and unsaved.
 
-[Workspace symbols](ProjectSymbols.png) · [Replace preview](ProjectEngine.png) · [Try Relay Maps](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-60)
+[Workspace symbols](ProjectSymbols.png) · [Replace preview](ProjectEngine.png) · [Try Relay Maps](https://atlas.norynsystem.com/?v=63.0#demo-60)
 
 In the demo, open **Engine** and toggle **Git ignores**. The root rule hides `vendor/`. A rule inside `src/` hides generated files with one exception. Choose **Workspace** and click a declaration to find its uses, then change the replacement text. The simulation uses small TypeScript samples in your tab. It never reads or writes your files.
 
@@ -208,7 +208,7 @@ Open the **Speed** tab in search to tune indexing, capacity, 1–12 workers, typ
 
 Text files over 2 MiB open in a read-only viewer. Start with Find or jump to a line or byte offset. Change the page size from 16 to 128 KiB, wrap long lines and choose Glass, Graphite or Paper.
 
-[See project search](ProjectSearch.png) · [See the viewer on Mac](LargeViewer.png) · [Try Beacon Relay](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-59). The simulation uses in-memory files and a generated log. Reset or switch demos to clear edits. Its controls illustrate the workflow and do not measure Mac performance.
+[See project search](ProjectSearch.png) · [See the viewer on Mac](LargeViewer.png) · [Try Beacon Relay](https://atlas.norynsystem.com/?v=63.0#demo-59). The simulation uses in-memory files and a generated log. Reset or switch demos to clear edits. Its controls illustrate the workflow and do not measure Mac performance.
 
 ### RC 15 measurements on large projects
 
@@ -232,7 +232,7 @@ Follow a failure in the Actions log. Check the path and source revision before e
 
 Open **Editor Recovery** (⌃⌥K) to turn on local checkpoints for the project. Recovery starts off. Drafts are unencrypted local files outside the project. Exclude sensitive paths in Settings. Atlas waits 750 ms by default to checkpoint an edit and keeps interrupted drafts for seven days. Both settings are adjustable. Review the status before relying on a checkpoint. After an interruption, reopen the project to compare your draft with disk, restore unsaved changes or save a separate copy.
 
-[See the Mac workbench](Workbench.png) · [Try Orbit Checkout](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-58). This browser simulation uses two panels and in-memory sample files. Resetting or leaving the demo clears every draft and checkpoint.
+[See the Mac workbench](Workbench.png) · [Try Orbit Checkout](https://atlas.norynsystem.com/?v=63.0#demo-58). This browser simulation uses two panels and in-memory sample files. Resetting or leaving the demo clears every draft and checkpoint.
 
 ## GitHub Release Studio
 
@@ -242,7 +242,7 @@ Sign in to GitHub.com with GitHub CLI to connect your own repository. Inspect a 
 
 Review the target repository, existing tag, commit and release notes before confirming a draft. Publish separately on GitHub.
 
-[See GitHub Release Studio on Mac](ReleaseStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-57). The simulation only uses sample data in your tab. It never reads files or contacts GitHub’s API. Resetting or changing demos discards your edits.
+[See GitHub Release Studio on Mac](ReleaseStudio.png) · [Try the browser simulation](https://atlas.norynsystem.com/?v=63.0#demo-57). The simulation only uses sample data in your tab. It never reads files or contacts GitHub’s API. Resetting or changing demos discards your edits.
 
 ## GitHub Actions Studio
 
@@ -250,7 +250,7 @@ Choose **Git → GitHub Actions Studio** (⌃⌥A). Start with **Orbit Checkout*
 
 For live runs, use the GitHub CLI (`gh`) signed in to github.com and connect to an `owner/repository`. Search runs, follow active jobs, inspect steps and artifacts, and investigate failures. Customize the layout, display and refresh settings. Treat logs as sensitive even when common secrets are masked. Review the account, repository, commit, attempt and scope before confirming a rerun. Rerunning jobs may trigger deployments and use billable minutes.
 
-[See GitHub Actions Studio on Mac](ActionsStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-56). It uses sample data in this tab and never runs a workflow on GitHub.
+[See GitHub Actions Studio on Mac](ActionsStudio.png) · [Try the browser simulation](https://atlas.norynsystem.com/?v=63.0#demo-56). It uses sample data in this tab and never runs a workflow on GitHub.
 
 ## Pull Request Studio
 
@@ -258,7 +258,7 @@ Choose **Git → Pull Request Studio** (⌃⌥P). Try Beacon Maps offline. Open 
 
 For a real repository, sign in to GitHub.com using the GitHub CLI (`gh`). Connect to an `owner/repository`, select a pull request and inspect the files, checks and conversation. Adjust text size, density and glass appearance. Choose a comment, approval or request for changes. Check the account, destination, revision and message in the preview. Real drafts and file marks are saved in plain text on this Mac per account, repository, PR and revision. Add up to 20 notes on individual lines of complete patches. Each note is limited to 4 KiB. Confirm only when you want to submit the review on GitHub. If delivery is uncertain, inspect the request on GitHub before unlocking the draft and preparing another preview.
 
-[See Pull Request Studio on Mac](PullStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-55). The browser example works with sample data in this tab. Test what happens when another commit arrives before confirmation. Switching demos or resetting clears the example.
+[See Pull Request Studio on Mac](PullStudio.png) · [Try the browser simulation](https://atlas.norynsystem.com/?v=63.0#demo-55). The browser example works with sample data in this tab. Test what happens when another commit arrives before confirmation. Switching demos or resetting clears the example.
 
 ## Review Studio
 
@@ -266,7 +266,7 @@ Choose **Git → Review Studio** (⌃⌥V) from Home to open Harbor Cart. Compar
 
 In your own project, compare the two branch tips or start from their common ancestor to isolate the incoming changes. Switch between split and unified diffs. Follow a thread, reply and resolve or reopen it. Mark each file reviewed. Approval requires every file to be reviewed with no open blockers. You can also request changes. A change to your notes or reviewed files returns the decision to Draft. Atlas keeps your reviews locally for the exact revisions you compared. Export Markdown to share your findings. The verdict never posts to GitHub.
 
-[See Review Studio on Mac](ReviewStudio.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-54). The simulation uses sample changes in this tab. Switching demos or resetting the example clears your notes.
+[See Review Studio on Mac](ReviewStudio.png) · [Try the browser simulation](https://atlas.norynsystem.com/?v=63.0#demo-54). The simulation uses sample changes in this tab. Switching demos or resetting the example clears your notes.
 
 ## Merge Studio
 
@@ -274,7 +274,7 @@ Choose **Git → Merge Studio** (⌃⌥M) from Home to open Aurora Mail in a tem
 
 In your own project, open a UTF-8 text file that Git marks as unmerged. Search the conflicts, adjust the panels and compare the two branches. Choose either side, combine both sides in either order or edit a block by hand. A diff3 conflict also includes the common base. Apply choices in batches or undo and redo individual decisions before saving.
 
-[See Merge Studio on Mac](MergeStudio.png) · [Try the simulation in your browser](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-53). The simulation works with one example file in memory. It never reads your files or runs Git.
+[See Merge Studio on Mac](MergeStudio.png) · [Try the simulation in your browser](https://atlas.norynsystem.com/?v=63.0#demo-53). The simulation works with one example file in memory. It never reads your files or runs Git.
 
 ## Git Studio
 
@@ -282,15 +282,15 @@ Choose **Git → Git Studio** (⌃⌥G) from Home to open the temporary Firefly 
 
 The working copy of `fare.py` increases the airport fare from £12 to £14 and the night surcharge from £3 to £4. Stage only the airport change, check the staged patch, then unstage it. Both edits stay in the file. You can also create a local branch at a selected commit without switching branches.
 
-[See Git Studio on Mac](GitStudio.png) · [Simulate the review in your browser](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-52). The simulation uses five example commits. It never reads your files or runs Git.
+[See Git Studio on Mac](GitStudio.png) · [Simulate the review in your browser](https://atlas.norynsystem.com/?v=63.0#demo-52). The simulation uses five example commits. It never reads your files or runs Git.
 
 ## Universal Debugger
 
 Choose **Develop → Universal Debugger** (⌃⇧⌘J). Use LLDB for native code, a Python interpreter with debugpy installed or another trusted local debug adapter that supports the Debug Adapter Protocol over standard input and output. Review your launch settings before running a project.
 
-In the [Checkout simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-51), the cart qualifies for a $10 discount at $100. Step over the calculation, inspect the total and switch frames. Click a line number to toggle a breakpoint. Change the comparison to `>=` and run the same cart again. The simulation stays in your browser.
+In the [Checkout simulation](https://atlas.norynsystem.com/#demo-51), the cart qualifies for a $10 discount at $100. Step over the calculation, inspect the total and switch frames. Click a line number to toggle a breakpoint. Change the comparison to `>=` and run the same cart again. The simulation stays in your browser.
 
-[Download Checkout for C and Python](https://varianykdanil.github.io/Atlas-Downloads/Checkout.zip) · [See Universal Debugger on Mac](Debugger.png) · [Compare two live pauses](Compare.png)
+[Download Checkout for C and Python](https://atlas.norynsystem.com/Checkout.zip) · [See Universal Debugger on Mac](Debugger.png) · [Compare two live pauses](Compare.png)
 
 Click **Debug** on Home for a temporary example, or open the downloaded folder and right-click a source file to debug it. Set a breakpoint on line 6 in C or line 4 in Python. Pin your first pause under **Stops**, continue with **F5**, then choose **Compare**. The $100 order missed its discount. Adjust the comparison and rerun it in your downloaded copy.
 
@@ -302,7 +302,7 @@ Open **Develop → Visual App Builder** (⌃⇧⌘V) and try Orbit. On the **Tod
 
 Choose **Play**, add a habit and tick it off. Watch the progress ring update. Leaving Play resets the trial. Choose **Save Design…** to keep an editable JSON file. Export HTML to run your app in a browser. An unchanged HTML export can reopen in Builder because it contains the design. Keep your JSON copy if you hand-edit the HTML.
 
-[Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-50) · [See Visual App Builder on Mac](Builder.png) · [Run the exported Orbit app](https://varianykdanil.github.io/Atlas-Downloads/Orbit.html) · [Get the editable design](https://varianykdanil.github.io/Atlas-Downloads/Orbit.atlasapp.json)
+[Try the browser simulation](https://atlas.norynsystem.com/#demo-50) · [See Visual App Builder on Mac](Builder.png) · [Run the exported Orbit app](https://atlas.norynsystem.com/Orbit.html) · [Get the editable design](https://atlas.norynsystem.com/Orbit.atlasapp.json)
 
 ## Atlas Intelligence 2.0
 
@@ -312,11 +312,11 @@ Choose **Navigate → Atlas Intelligence 2.0** (⌃⇧⌘G). If you have a proje
 
 Use **Customize** to choose the active roles, code size, glass, color palette, file budget and test timeout. Offline mode uses search and built-in operations like `Rename marker to glyph`. For open-ended tasks, choose an available Apple model or a Chat Completions server per agent. Review each request before sending it. A server can store or forward data. Cloud transfers require an additional approval. Only run commands from projects you trust.
 
-[See Intelligence 2.0 on Mac](Intelligence2.png) · [Try the two-file rename in your browser](https://varianykdanil.github.io/Atlas-Downloads/#demo-49)
+[See Intelligence 2.0 on Mac](Intelligence2.png) · [Try the two-file rename in your browser](https://atlas.norynsystem.com/#demo-49)
 
 ## Download project tools
 
-[See the native Tool Gallery](Gallery.png) · [Download tools for Atlas](https://varianykdanil.github.io/Atlas-Downloads/#tools) or inspect each package here. The Mac preview also includes these four tools.
+[See the native Tool Gallery](Gallery.png) · [Download tools for Atlas](https://atlas.norynsystem.com/#tools) or inspect each package here. The Mac preview also includes these four tools.
 
 - [Clean Lines](tools/CleanLines.json) — Find trailing spaces and review a cleaned-up file.
 - [JSON Lens](tools/JSONLens.json) — Find duplicate keys, then format or compact JSON.
@@ -331,7 +331,7 @@ Choose **Canvas** on Home to try the local Constellation example. From a project
 
 Move and resize panels, use the minimap to find them again and choose Fit to see the full arrangement. Pinch or Command-scroll to zoom. Option-scroll to pan. Toggle grid snapping and undo or redo layout changes. Atlas remembers panel geometry and the view for each folder.
 
-[See the Mac canvas](Canvas.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-48). The simulation uses sample panels and runs no commands. In the demo, focus a panel and use the arrow keys to move it. Hold Shift with the arrows to resize it. Press Enter to zoom in or 0 to fit all panels.
+[See the Mac canvas](Canvas.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-48). The simulation uses sample panels and runs no commands. In the demo, focus a panel and use the arrow keys to move it. Hold Shift with the arrows to resize it. Press Enter to zoom in or 0 to fit all panels.
 
 ## Fix & Verify
 
@@ -341,7 +341,7 @@ In your own project, select a failed test in **Test Lab** or a failed stage in *
 
 Arrange the original and draft in columns or rows, or focus on the draft. Adjust the tint, text size, line wrapping and sidebar. If the file changes during verification, Atlas flags the result as stale. Undo checks that the file still matches the applied edit to protect later changes.
 
-[See Fix & Verify on Mac](Fix.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-47). The simulation uses sample data in your tab. It never opens local files or runs Python.
+[See Fix & Verify on Mac](Fix.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-47). The simulation uses sample data in your tab. It never opens local files or runs Python.
 
 ## Pipeline Studio
 
@@ -349,7 +349,7 @@ Open **Develop → Pipeline Studio** (⌃⇧⌘P) on Mac. In the Aurora example,
 
 For your own project, link stages to local tasks, set dependencies and choose how many stages can run at once. Review each command before running it with your Mac account’s permissions. Export a plan as JSON to share its structure. The recipient connects stages to their own tasks.
 
-[See Pipeline Studio on Mac](Pipeline.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-46). The browser example uses sample results and never runs shell commands.
+[See Pipeline Studio on Mac](Pipeline.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-46). The browser example uses sample results and never runs shell commands.
 
 ## Atlas Home
 
@@ -357,7 +357,7 @@ Press **⌃⇧⌘B** from a project to open **Workspace → Tool Launcher**. Typ
 
 Choose **Recovery** on Home to save a checkpoint of your launcher, appearance, editor and shortcut settings. Restore a checkpoint and use **Undo last restore** if you change your mind. Keep separate backups of your source files.
 
-[Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-45) with sample tools. In this demo, select a pinned tool and use the arrows, or press Option and ↑ or ↓ while the tool has focus. Profiles last only while this example is open. Resetting or switching demos clears them.
+[Try the browser simulation](https://atlas.norynsystem.com/#demo-45) with sample tools. In this demo, select a pinned tool and use the arrows, or press Option and ↑ or ↓ while the tool has focus. Profiles last only while this example is open. Resetting or switching demos clears them.
 
 ## Dispatch Lab
 
@@ -371,7 +371,7 @@ Open **Develop → Infrastructure Studio** (⌃⇧⌘K) and choose **Try Summit*
 
 For a real local deployment, start Docker Desktop and choose an image you already have on your Mac. Run up to four replicas of one service. Each published replica gets its own temporary port on 127.0.0.1. Review the plan before confirming. You can also export a Kubernetes Deployment as JSON for review. Atlas does not connect to a cluster.
 
-[See Infrastructure Studio on Mac](Infrastructure.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-44)
+[See Infrastructure Studio on Mac](Infrastructure.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-44)
 
 ## Multiplayer Workspace
 
@@ -379,7 +379,7 @@ Open **Develop → Multiplayer Workspace** (⌃⇧⌘M) and choose **Try Pairing
 
 When you host a room on your Mac, share the invitation privately with someone who can reach your Mac directly. Approve each guest as a Viewer or Editor. The shared draft includes unsaved text, so check it for sensitive details before you share. Revoking access stops future updates. Guests can keep a copy of text they already received. In a project, choose **Review & Apply** to bring a change into your editor. Save the file separately.
 
-[See the Mac workspace](Multiplayer.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-43)
+[See the Mac workspace](Multiplayer.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-43)
 
 ## Extension Engine 2.0
 
@@ -387,7 +387,7 @@ Choose **Develop → Extension Engine 2.0** (⌃⇧⌘X) on Mac and select **Try
 
 Choose **Test Recovery** to watch Atlas restart the worker and check its health. Uninstall Trailhead and choose **Try Trailhead** again to start with fresh settings. New extensions you install start with permissions off.
 
-[See Extension Engine 2.0 on Mac](Engine.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-42)
+[See Extension Engine 2.0 on Mac](Engine.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-42)
 
 ## Test diagnosis
 
@@ -395,7 +395,7 @@ Choose **Navigate → Atlas Intelligence 2.0 → Test diagnosis** (⌃⇧⌘G) o
 
 Analysis starts locally. On supported Macs you can also use an on-device model. You can connect a model server on your Mac through loopback or opt into cloud access. Inspect the destination and request before each send. Use only trusted test commands, review code changes and keep sensitive values out of model requests.
 
-[See Atlas Intelligence on Mac](Intelligence.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-41)
+[See Atlas Intelligence on Mac](Intelligence.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-41)
 
 ## Time Travel Debugger
 
@@ -405,7 +405,7 @@ To capture your own run, choose **Record Python…**, pick a trusted script, cho
 
 The recorder follows the main thread in the Python entry file. Unrecorded values stay unavailable. Moving backward revisits snapshots and leaves files, network requests and other side effects unchanged.
 
-[See Time Travel Debugger on Mac](TimeTravel.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-40)
+[See Time Travel Debugger on Mac](TimeTravel.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-40)
 
 ## Runtime Explorer
 
@@ -415,7 +415,7 @@ Switch between the timeline and flow diagram. Select a stage to inspect its timi
 
 For your own project, import an instrumented OTLP JSON export or follow updates to a local trace file. The action needs recorded parent links to connect the stages. Include source locations to enable line navigation.
 
-[See Runtime Explorer on Mac](Runtime.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-39)
+[See Runtime Explorer on Mac](Runtime.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-39)
 
 ## API Studio
 
@@ -427,7 +427,7 @@ Choose **Navigate → API Studio** (⌃⇧⌘A). Harbor comes preloaded on first
 
 Use **Live** in the Mac app only when you intend to contact an endpoint. Atlas supports HTTPS for REST and GraphQL and WSS for text WebSocket exchanges. Unencrypted HTTP and WS are limited to loopback addresses.
 
-[See API Studio on Mac](API.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-38)
+[See API Studio on Mac](API.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-38)
 
 ## Database Studio Pro
 
@@ -437,7 +437,7 @@ Choose **Navigate → Database Studio Pro** (⌃⇧⌘D), then **Try Market** or
 2. Review the forward and reverse SQL. Test the migration on a private copy, check the result and roll it back. Atlas leaves the original database untouched.
 3. Export the scripts for review. Customize the map and pin table positions for the next session.
 
-[See Database Studio Pro on Mac](Database.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-37)
+[See Database Studio Pro on Mac](Database.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-37)
 
 ## Live UI Inspector
 
@@ -448,7 +448,7 @@ Press **⌘N**, choose **Web Starter** and click **Create**. Run **Serve Website
 - In your project, add `data-atlas-component="Hero"` to identify a component and `data-atlas-source="src/Hero.tsx:21:3"` to point to its file, line and column.
 - For compiled code, use a generated location such as `data-atlas-generated="dist/app.js:1:5"` with a local v3 source map. In the browser simulation, switch off **Source map** to see how inspection works without a source link.
 
-[See the Mac inspector](Inspector.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-36)
+[See the Mac inspector](Inspector.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-36)
 
 ## Visual Code Explorer
 
@@ -459,13 +459,13 @@ Choose **Navigate → Visual Code Explorer** (⌃⇧⌘E), then **Try Prism**. I
 - In your own workspace, connect a compatible language server and choose **Verify**. A **verified** link matches a reference from that server. An **inferred** link comes from static analysis and can be wrong. The graph does not record runtime execution.
 - Customize the graph and scan rules in **Settings**. Save your code and press **⌘R** to rescan. Export the visible graph as a PNG or the full index as JSON.
 
-[See the Mac explorer](Explorer.png) · [Try the browser simulation](https://varianykdanil.github.io/Atlas-Downloads/#demo-35)
+[See the Mac explorer](Explorer.png) · [Try the browser simulation](https://atlas.norynsystem.com/#demo-35)
 
 ## Interface 2.0
 
 Open Summit, then choose **Pane → Saved Layouts** with **⌃⇧⌘L**. Choose **Add Coding & Debugging**. Coding keeps your explorer on the left. Debugging opens Problems on the right and the debugger below without running any code.
 
-[See the saved layout controls](Layouts.png) · [Try the browser demo](https://varianykdanil.github.io/Atlas-Downloads/#demo-34)
+[See the saved layout controls](Layouts.png) · [Try the browser demo](https://atlas.norynsystem.com/#demo-34)
 
 - Save your own split, tabs, sidebar, debugger or console, and web panel. Choose **Keep window**, **This display** or **Saved display**. A missing monitor falls back to your current one.
 - Use **Pane → Switch Layout** or right-click **Layout** on the toolbar. Press **⌃⇧⌘[** and **⌃⇧⌘]** to cycle. Change these keys in Atlas Studio.
@@ -486,8 +486,8 @@ Website tag `web-v2.0.0-rc.19.2` accompanies the Mac preview `v2.0.0-rc.19`. Git
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-The tour uses a single sticky editor on desktop and chapter controls on smaller screens. The performance dial reads [results.json](benchmarks/results.json). For paired results the speed ratio is comparison time divided by Atlas time. The other tests show elapsed milliseconds. Both bars use the longer duration as the full width. The table lists every test. Try [a slower search](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#performance/search-varied) and [a standalone preview](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#performance/viewer/p95).
+The tour uses a single sticky editor on desktop and chapter controls on smaller screens. The performance dial reads [results.json](benchmarks/results.json). For paired results the speed ratio is comparison time divided by Atlas time. The other tests show elapsed milliseconds. Both bars use the longer duration as the full width. The table lists every test. Try [a slower search](https://atlas.norynsystem.com/?v=63.2#performance/search-varied) and [a standalone preview](https://atlas.norynsystem.com/?v=63.2#performance/viewer/p95).
 
-The [timeline](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#history) shows public commits to this downloads repository. It checks the public GitHub API once as the timeline approaches the viewport. If the request fails, the page uses a bundled snapshot. The [closing section](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#finish) opens the same Mac download dialog as the header.
+The [timeline](https://atlas.norynsystem.com/?v=63.2#history) shows public commits to this downloads repository. It checks the public GitHub API once as the timeline approaches the viewport. If the request fails, the page uses a bundled snapshot. The [closing section](https://atlas.norynsystem.com/?v=63.2#finish) opens the same Mac download dialog as the header.
 
-To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [Language Packs](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-61) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
+To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [Language Packs](https://atlas.norynsystem.com/?v=63.0#demo-61) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
