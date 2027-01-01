@@ -289,7 +289,7 @@ function revealQuestion(answer) {
 }
 one('.me-privacy')?.addEventListener('click',()=>revealQuestion(one('#privacy')))
 function questionLink(){
-  if(!['#privacy','#portable-workspace','#safe-editing'].includes(location.hash))return
+  if(!['#privacy','#portable-workspace','#safe-editing','#task-profiles','#desktop-features'].includes(location.hash))return
   const answer=one(location.hash)
   revealQuestion(answer)
   answer.scrollIntoView({block:'center'})
