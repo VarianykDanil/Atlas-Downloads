@@ -1,0 +1,152 @@
+/* Six columns of editor windows. Half a pitch offsets the closing scene. */
+#features, #mx-detail {
+  --mx-base:#0d1014;
+  --mx-ink:#e2e2e2;
+  --mx-copy:#b6bbc4;
+  --mx-blue:#4daafc;
+  --pitch:min(16vw,246px);
+  --gap:calc(var(--pitch) * .1707317);
+  --cell:calc(var(--pitch) - var(--gap));
+  --measure:min(1188px,100% - var(--pad) * 2);
+  font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--mx-base);
+  color:var(--mx-ink);
+}
+#features {
+  background:linear-gradient(var(--base),transparent 110px,transparent calc(100% - 110px),var(--base)),var(--mx-base);
+  padding-block:clamp(112px,11vw,174px) 120px;
+  scroll-margin-top:-76px;
+}
+.mx-intro,.mx-history {width:var(--measure);margin-inline:auto}
+.mx-intro {display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:46px}
+.mx-intro h2,.mx-notes h2 {
+  font-size:clamp(30px,3.2vw,40px);line-height:1.15;
+  font-weight:590;letter-spacing:-.04em
+}
+.mx-intro p,.mx-notes p {color:var(--mx-copy);font-size:17px;line-height:1.52;margin-top:12px;letter-spacing:-.01em}
+.mx-intro a,.mx-notes a,.mx-byline h2 a,.mx-feedback span span {color:var(--mx-blue);font-weight:560}
+.mx-intro a:hover,.mx-notes a:hover,.mx-byline a:hover,.mx-feedback:hover span span {text-decoration:underline;text-underline-offset:.15em}
+.mx-motion,.mx-notes button {height:36px;width:36px;flex:none;border-radius:50%;color:#b6bbc4}
+.mx-motion {border:1px solid #ffffff32}
+.mx-motion:hover,.mx-notes button:hover {background:#ffffff0e;color:white}
+.mx-motion svg,.mx-notes button svg {width:16px;height:16px}
+.mosaic {overflow:clip;position:relative}
+.mx-grid {
+  display:grid;position:relative;
+  width:calc(6 * var(--pitch) - var(--gap));margin-inline:auto;
+  grid-template-columns:repeat(6,var(--cell));grid-auto-rows:var(--cell);gap:var(--gap)
+}
+.mx-card {
+  min-width:0;min-height:0;position:relative;overflow:hidden;
+  background:#191a1b;color:#ccc;font-size:12px;line-height:1.42;
+  border-radius:8px;container-type:inline-size;
+  box-shadow:0 0 0 1px #0005,0 2px 6px #0003,0 12px 34px #0006;
+}
+#languages {padding-block:16px 48px}
+#wall {padding-block:24px 56px}
+#finish {padding-block:32px 44px}
+.mx-expand {position:absolute;inset:0;z-index:10;border-radius:inherit;cursor:zoom-in;width:100%;height:100%}
+.mx-expand:focus-visible {outline-offset:-3px}
+.motion-on .mx-card:has(.mx-expand) {transition:scale .26s var(--ease)}
+@media (hover:hover) {
+  .motion-on .mx-card:has(.mx-expand:hover) {scale:1.012}
+}
+/* One play state for all simulated work. Hidden documents and distant
+   groups keep their place. Paused visits use the complete resting frames. */
+.mosaic:not(.in-view) *, .mosaic:not(.in-view) *::before, .mosaic:not(.in-view) *::after,
+.mx-idle :is(.mosaic,#mx-detail) *, .mx-idle :is(.mosaic,#mx-detail) *::before,
+.mx-idle :is(.mosaic,#mx-detail) *::after,
+body:has(#mx-detail[open]) .mosaic *, body:has(#mx-detail[open]) .mosaic *::before, body:has(#mx-detail[open]) .mosaic *::after {
+  animation-play-state:paused!important
+}
+html.paused :is(.mosaic,#mx-detail) *, html.paused :is(.mosaic,#mx-detail) *::before, html.paused :is(.mosaic,#mx-detail) *::after {
+  animation:none!important
+}
+#history {padding-block:clamp(52px,10vw,154px) clamp(70px,11vw,160px)}
+.mx-history {display:grid;grid-template-columns:1fr 392px;column-gap:48px}
+.mx-byline {position:sticky;top:max(105px,50svh - 96px);align-self:start;color:var(--mx-copy)}
+.mx-byline h2 {color:inherit;font-size:21px;line-height:26px;font-weight:560;letter-spacing:-.022em}
+.mx-byline .icon {width:10px;margin-left:2px;stroke-width:2.6}
+.mx-byline p {font-size:19px;line-height:1.55;letter-spacing:-.006em;margin-top:26px;max-width:370px}
+.mx-byline p a:hover {color:var(--mx-blue)}
+.mx-track {font-size:15px;line-height:20px;color:var(--mx-copy);min-width:0}
+.mx-track ol {position:relative;list-style:none;margin:0;padding:34px 0}
+.mx-track ol::before,.mx-track ol::after,.mx-feedback::before {position:absolute;left:21px;content:""}
+.mx-track ol::before {top:0;bottom:0;width:2px;background:#0078d4}
+.mx-track ol::after {bottom:-4px;width:9px;height:9px;left:17.5px;background:#0078d4;border-radius:50%}
+.mx-track a {position:relative;display:flex;align-items:center;gap:16px;padding:12px 0 12px 4px;min-height:64px}
+.mx-track strong {color:var(--mx-ink);font-weight:600;margin-right:.22em}
+.mx-track time {margin-right:.5em;font-weight:500}
+.mx-track a:hover strong {color:var(--mx-blue)}
+.mx-track li a:hover {color:var(--mx-ink)}
+.mx-face,.mx-feedback svg {
+  flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;overflow:hidden;
+  border-radius:50%;background:#25292e;color:#e2e2e2;box-shadow:0 0 0 5px var(--mx-base)
+}
+.mx-face img,.mx-face svg {grid-area:1/1}
+.mx-feedback {margin-top:116px}
+.mx-feedback svg {padding:8px}
+.mx-feedback::before {top:-110px;bottom:calc(50% + 23px);width:2px;background:radial-gradient(circle,#ffffff30 1px,transparent 1.4px) center/2px 7px}
+.motion-on .mx-track li {transition:opacity .42s,translate .46s var(--ease)}
+.motion-on .mx-track .mx-upcoming:not(:focus-within) {opacity:0;translate:0 8px}
+/* A native modal keeps focus on the illustration and the related example. */
+#mx-detail {border:none;border-radius:0;box-shadow:none;max-width:none;max-height:none;width:100%;height:100%;padding:0;margin:0}
+#mx-detail[open] {display:grid;align-items:safe center;animation:none}
+#mx-detail::backdrop {background:#0d1014}
+.mx-focus {
+  display:grid;align-items:center;justify-content:center;
+  grid-template-columns:1fr 450px 1fr;gap:42px;padding:40px 30px;
+  pointer-events:none
+}
+.mx-notes,.mx-preview {pointer-events:auto}
+.mx-preview {grid-column:2;justify-self:center;width:min(100%,var(--art));aspect-ratio:var(--ratio)}
+.mx-preview .mx-card {
+  width:100%!important;height:100%!important;position:relative!important;
+  inset:auto!important;transform:none!important;translate:none!important;grid-area:auto!important;
+  margin:0!important
+}
+.mx-notes {position:relative;max-width:410px;padding-right:28px}
+.mx-notes button {position:absolute;top:-6px;right:-3px}
+.mx-notes h2 {font-size:clamp(28px,2.22vw,40px);text-wrap:balance}
+.mx-notes p {text-wrap:pretty}
+.mx-notes a {font-size:15px;white-space:nowrap}
+@media (width <= 1240px) {
+  .mx-focus {grid-template-columns:auto minmax(280px,390px)}
+  .mx-preview {grid-column:1}
+}
+@media (851px <= width <= 1120px) {
+  .mast nav {margin:0;gap:clamp(13px,1.7vw,20px)}
+  .mast,.utilities {gap:14px}
+}
+@media (width <= 959px) {
+  .mx-history {grid-template-columns:1fr 1.15fr;column-gap:36px}
+  #features {padding-block:90px}
+  .mx-intro {margin-bottom:26px}
+}
+@media (width <= 840px) {
+  .mx-focus {grid-template-columns:minmax(0,450px);gap:28px;padding:68px 24px 42px}
+  .mx-notes {position:static;padding:0;max-width:100%}
+  .mx-notes button {position:absolute;top:16px;right:16px}
+}
+@media (width <= 710px) {
+  .mx-history {display:block;max-width:450px}
+  .mx-intro {max-width:450px}
+  .mx-byline {position:static;margin-bottom:36px}
+  .mx-byline p {font-size:17px;margin-top:16px}
+  .mx-track {font-size:14px}
+  .mx-track a {gap:12px}
+  .mx-track ol {padding-block:18px}
+  .mx-feedback {margin-top:65px}
+  .mx-feedback::before {top:-58px}
+}
+
+/* Let the native scroll position drive the reveal. Only newly visible
+   windows move, and only for the duration of their entrance. */
+.mosaic .mx-card {contain:layout paint}
+.motion-on .mosaic .mx-arrive {animation:mx-arrive .52s var(--ease) backwards}
+.motion-on .mosaic .mx-arrive:nth-child(3n+1) {animation-delay:.065s}
+.motion-on .mosaic .mx-arrive:nth-child(3n+2) {animation-delay:.11s}
+@keyframes mx-arrive {from {opacity:.15;translate:0 22px}}
+#artwork {scroll-margin-top:calc(30svh - 96px)}
+.mx-feedback {transition:opacity .42s,translate .46s var(--ease)}
+.motion-on .mx-feedback.mx-upcoming:not(:focus) {opacity:0;translate:0 8px}

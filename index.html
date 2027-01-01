@@ -27,6 +27,10 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <link rel="stylesheet" href="./atlas.css?v=63.1">
 <link rel="stylesheet" href="./tour.css?v=63.1">
 <link rel="stylesheet" href="./performance.css?v=63.1">
+<link rel="stylesheet" href="./mosaic.css?v=63.2">
+<link rel="stylesheet" href="./mosaic-languages.css?v=63.2">
+<link rel="stylesheet" href="./mosaic-wall.css?v=63.2">
+<link rel="stylesheet" href="./mosaic-end.css?v=63.2">
 <link rel="modulepreload" href="./crystal.js?v=33.1.2">
 <link rel="modulepreload" href="./playground.js?v=63.0">
 <script type="application/ld+json">
@@ -89,7 +93,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <div class="wrap mast">
 <a href="#overview" class="brand" aria-label="Atlas home"><svg aria-hidden="true" class="icon "><use href="#logo"/></svg>Atlas</a>
 <nav id="navigation" aria-label="Main">
-<a href="#tour">Tour</a><a href="#performance">Performance</a><a href="#playground">Playground</a><a href="#showcase">Gallery</a><a href="#tools">Tools</a><a href="#faq">FAQ</a>
+<a href="#tour">Tour</a><a href="#features">Explore</a><a href="#performance">Performance</a><a href="#playground">Playground</a><a href="#showcase">Gallery</a><a href="#tools">Tools</a><a href="#faq">FAQ</a>
 </nav>
 <div class="utilities">
 <a class="repo" href="https://github.com/VarianykDanil/Atlas-Downloads" aria-label="Atlas downloads on GitHub"><svg aria-hidden="true" class="icon "><use href="#gh"/></svg></a>
@@ -223,6 +227,39 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
   </div>
 </section>
 
+<section id="features" aria-label="Explore Atlas">
+  <div class="mx-intro">
+    <div>
+      <h2>Make it your own</h2>
+      <p>Explore the animated examples or <a href="#playground">try a demo <span aria-hidden="true">→</span></a></p>
+    </div>
+    <button type="button" class="mx-motion" aria-label="Pause motion" title="Pause motion"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+  </div>
+  <section id="languages" class="mosaic" aria-label="Languages and extensions">
+    <noscript><a href="#completion">Explore languages</a> · <a href="#tools">Download project tools</a></noscript>
+  </section>
+  <section id="wall" class="mosaic" aria-label="Animated examples of a development workflow"></section>
+  <section id="history" aria-labelledby="updates-title">
+    <div class="mx-history">
+      <div class="mx-byline">
+        <h2 id="updates-title">Atlas for Mac<br>
+          <a href="https://norynsystem.com/">Built by Noryn System Ltd<svg class="icon" aria-hidden="true"><use href="#next"/></svg></a><br>
+          Shaped by your feedback.
+        </h2>
+        <p>Follow each <a href="https://github.com/VarianykDanil/Atlas-Downloads/commits/main/">release on GitHub</a>, see what changed and tell us what you’d like to build with Atlas next.</p>
+      </div>
+      <div class="mx-track">
+        <ol aria-label="Recent changes to Atlas downloads and the website"></ol>
+        <a class="mx-feedback" href="https://github.com/VarianykDanil/Atlas-Downloads/issues/new">
+          <svg class="icon" aria-hidden="true"><use href="#gh"/></svg>
+          <span><strong>You</strong> Suggest a feature or report a bug.<br><span>Open an issue <span aria-hidden="true">→</span></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section id="finish" class="mosaic" aria-label="Happy coding"></section>
+</section>
+
 <section id="performance" class="wrap" aria-labelledby="perf-title">
   <div class="eyebrow">Performance　/　Apple M3 Pro</div>
   <div class="heading">
@@ -285,7 +322,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
   <p class="bench-fallback">Median branch lookup took 33.32 ms in Atlas RC 19 and 495.90 ms via the VS Code Git API, which also returns commit metadata. <a class="textlink" href="https://github.com/VarianykDanil/Atlas-Downloads/blob/main/benchmarks/README.md">See every result and test setup →</a></p>
 </section>
 
-<section id="languages" class="wrap section language-lab" aria-labelledby="language-title">
+<section id="completion" class="wrap section language-lab" aria-labelledby="language-title">
   <div class="language-copy">
     <div class="eyebrow">Member completion</div>
     <h2 id="language-title">What comes after the dot?</h2>
@@ -458,6 +495,16 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 </section>
 </main>
 <footer><div class="wrap"><a href="#overview" class="brand"><svg aria-hidden="true" class="icon "><use href="#logo"/></svg>Atlas</a><a href="https://github.com/VarianykDanil/Atlas-Downloads">GitHub <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases">Releases <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a><a href="#guide">Get started</a><a href="#overview">Back to top <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></div><div class="maker wrap"><span>Atlas IDE</span>Designed and built by the team at <a href="https://norynsystem.com/">Noryn System Ltd <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div></footer>
+<dialog id="mx-detail" aria-labelledby="mx-title">
+  <div class="mx-focus">
+    <div class="mx-preview" aria-hidden="true" inert></div>
+    <div class="mx-notes">
+      <button type="button" aria-label="Close example" data-close autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <h2 id="mx-title"></h2>
+      <p><span></span> <a href="#playground">Try the demo <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</dialog>
 <dialog id="image-modal" aria-label="Screenshot viewer">
 <div class="image-bar"><button class="round frost" id="prev-img" aria-label="Previous screenshot"><svg aria-hidden="true" class="icon flip"><use href="#next"/></svg></button><strong id="image-name"></strong><button class="round frost" id="next-img" aria-label="Next screenshot"><svg aria-hidden="true" class="icon "><use href="#next"/></svg></button><button class="round frost" data-close aria-label="Close screenshot"><svg aria-hidden="true" class="icon "><use href="#close"/></svg></button></div>
 <a id="original" href="./Summit.png" target="_blank" rel="noopener" aria-label="Open original image in new tab"><img id="detail-image" alt=""></a>
@@ -473,6 +520,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <a href="#verify" id="check-link">Checksum and installation steps <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
 </dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="./preview.js?v=63.1"></script>
+<script type="module" src="./mosaic.js?v=63.2"></script>
+<script type="module" src="./preview.js?v=63.2"></script>
 </body>
 </html>

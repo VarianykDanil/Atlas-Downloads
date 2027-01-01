@@ -1,0 +1,162 @@
+/* Both rows share the same six-column rhythm as the larger demo wall.
+   The editors scale their type and chrome with the individual panel. */
+.ml-grid .ml-copy {
+  grid-area:1/3/2/7;
+  max-width:640px;
+  align-self:center;
+  color:#b6bbc4;
+  font:clamp(16px,1.3vw,19px)/1.58 -apple-system,system-ui,"Segoe UI",sans-serif;
+  letter-spacing:-.006em;
+  transform:translateY(5px)
+}
+.ml-copy h2 {font:560 21px/26px -apple-system,system-ui,"Segoe UI",sans-serif;letter-spacing:-.022em;color:#e2e2e2}
+.ml-copy p {margin:14px 0 0}
+.ml-copy a {display:block;width:fit-content;color:#4daafc;margin-top:4px;font-weight:500}
+.ml-copy a:after {content:"";display:inline-block;width:.36em;height:.36em;transform:translateY(-.11em) rotate(45deg);margin-left:.19em;border:solid currentColor;border-width:1.5px 1.5px 0 0}
+.ml-copy a:hover {text-decoration:underline;text-underline-offset:.16em}
+.ml-refresh,.ml-recommend {grid-area:1/1/2/3}
+.ml-rust {grid-area:2/2/3/3}
+.ml-session,.ml-gallery {grid-area:2/3/4/5}
+.ml-storm,.ml-vitest {grid-area:3/5/4/7}
+.ml-addons {grid-area:2/5/3/6}
+.ml-notebook {grid-area:3/1/4/3}
+.ml-grid.ml-tools {margin-top:calc(var(--pitch)*.413)}
+.ml-tools .ml-copy {max-width:530px;align-self:start;transform:translateY(10px)}
+.mx-card.ml-editor {
+  --ml-size:1.76cqw;
+  --ml-bar:4.85cqw;
+  --ml-gutter:8.8cqw;
+  --ml-header:#191a1b;
+  --ml-edge:#2a2b2c;
+  --ml-paper:#121314;
+  --ml-dim:#8c8c8d;
+  --ml-text:#c5ccd4;
+  background:var(--ml-paper);
+  color:var(--ml-text);
+  font-family:-apple-system,system-ui,sans-serif;
+  white-space:nowrap
+}
+.ml-editor.ml-session {--ml-size:2.95cqw;--ml-bar:7.75cqw;--ml-gutter:14.55cqw}
+.ml-editor.ml-rust {--ml-size:3.85cqw;--ml-bar:10.8cqw;--ml-gutter:14cqw}
+.ml-editor.ml-storm {--ml-size:2.15cqw;--ml-bar:5.8cqw;--ml-gutter:10.75cqw}
+.ml-tabs,.ml-status {display:flex;align-items:center;background:var(--ml-header);color:var(--ml-dim)}
+.ml-tabs {font-size:var(--ml-size);height:var(--ml-bar);padding:0 .36em;border-bottom:1px solid var(--ml-edge)}
+.ml-tab {display:flex;align-items:center;padding:0 .84em;gap:.56em;height:87%;align-self:end;border:1px solid transparent;border-bottom:0;border-radius:.38em .38em 0 0}
+.ml-tab:is([aria-pressed=true],span) {position:relative;bottom:-1px;color:#e6e6e6;background:var(--ml-paper);border-color:var(--ml-edge)}
+.ml-refresh .ml-tab[aria-pressed=true] {color:#b9b9b9}
+.ml-tabs button:hover {color:#fff;background-color:#ffffff0a}
+.ml-tabs button:focus-visible,.ml-list button:focus-visible {outline:1.5px solid #6cbcff;outline-offset:-2px}
+.ml-tab:is([aria-pressed=true],span):after {content:"×";font-weight:250;font-size:1.24em;color:var(--ml-dim);line-height:1}
+.ml-storm .ml-tab[aria-pressed=true]:after {content:"•";font-size:1.1em;margin:0 .25em}
+.ml-tab b {color:#489abb;fill:currentColor;line-height:1}
+.ml-tab b.ml-icon-rs {color:#73878f}
+.ml-tab b.ml-icon-java,.ml-tab b.ml-icon-swift {color:#eb3640}
+.ml-tab b.ml-icon-json {color:#ffbd70}
+.ml-tab svg {display:block;height:.87em;width:auto}
+.ml-status {font-family:-apple-system,system-ui,sans-serif;position:absolute;inset:auto 0 0;padding:0 .8em;font-size:calc(var(--ml-size)*.93);height:2.15em;gap:.4em}
+.ml-status svg {width:1em}
+.ml-status span {margin-left:auto;margin-right:.6em}
+.ml-rust .ml-status span {margin-left:0;margin-right:auto}
+.ml-source {font:var(--ml-size)/1.52 Menlo,Consolas,monospace;padding-top:.42em;white-space:pre}
+.ml-rust .ml-source {padding:0}
+.ml-line {position:relative;min-height:1.52em;padding-left:.2em;margin-left:var(--ml-gutter)}
+.ml-line:before {content:attr(data-ln);position:absolute;right:calc(100% + 2em);color:#696e70}
+.ml-rust .ml-line:before {right:calc(100% + 1.13em)}
+.ml-line.ml-active {background:#202122}
+.ml-storm .ml-report {font-family:-apple-system,system-ui,sans-serif;white-space:normal;line-height:1.42}
+.ml-active:before {color:#c0c3c4}
+.ml-keyword {color:#c586c0}
+.ml-declaration {color:#ff8178}
+.ml-type {color:#73cab7}
+.ml-number {color:#b5cea8}
+.ml-string {color:#9cdcfe}
+.ml-argument {color:#ffb25f}
+.ml-constant {color:#69bffe}
+.ml-function {color:#d5a6ff}
+.ml-bracket {color:#ffd700}
+.ml-comment {color:#8a98a6}
+.ml-annotation {background:#2a2f32;color:#9b9c9d}
+.ml-session .ml-active .ml-function:nth-child(2) {background:#303032}
+.ml-session .ml-bubble p {padding-right:.55em}
+.ml-session .ml-bubble code {letter-spacing:.02em}
+.ml-storm .ml-active .ml-argument {background:#325362;border-right:1px solid white}
+.ml-lens {font: .88em/1.75 -apple-system,system-ui,sans-serif;padding-left:calc(var(--ml-gutter) + .3em);color:var(--ml-dim)}
+.ml-test {position:absolute;inset:46% 0 0;background:var(--ml-header);border-top:1px solid var(--ml-edge);padding:.42em .55em;color:var(--ml-dim);font-size:calc(var(--ml-size)*.95)}
+.ml-test span,.ml-vitest span {display:inline-block;padding:.2em .6em;border-radius:.3em;background:#2c2d2e;color:#ddd}
+.ml-test pre,.ml-vitest pre {margin:.4em 0 0 .94em;font:var(--ml-size)/1.16 Menlo,Consolas,monospace;color:#ccc}
+.ml-test b,.ml-vitest pre b {color:#56d592;font-weight:500}
+.ml-bubble {position:absolute;inset:18.3% 0 auto 3.42%;background:#202122;border:1px solid #2c2c2c;border-radius:.62em;box-shadow:0 5px 14px #0008;padding:.24em .62em;color:#bebebe;font-size:var(--ml-size);line-height:1.48;white-space:normal}
+.ml-bubble code {font-family:Menlo,Consolas,monospace}
+.ml-bubble p {margin:.6em .75em .6em -.62em;padding:.45em 0 .55em .62em;border-block:1px solid #262728}
+.ml-bubble em {color:#44a9cb;font-style:normal}
+.ml-bubble em code {background:#262728;padding:0 .4em;border-radius:.2em}
+.ml-storm .ml-bubble {inset:44.6% 2.25% auto 23.75%;padding:.2em .3em}
+.ml-storm .ml-bubble p {margin:.28em 0 .34em -.3em;padding:.58em .3em 0;border-bottom:0}
+.ml-storm .ml-bubble em {font-weight:700}
+
+/* Extension gallery, file recommendations, notebook and test run. */
+.ml-notice {position:absolute;bottom:11%;right:2%;font-size:2.24cqw;background:#222;color:#ccc;border:1px solid #303132;padding:.85em 1em;border-radius:.6em;box-shadow:0 4px 14px #0008;text-align:right}
+.ml-notice span {display:inline-block;background:#237c9e;color:white;padding:.22em .76em;border-radius:.3em;margin-top:.8em}
+.ml-editor.ml-gallery {display:grid;grid-template-columns:58% 42%;--ml-size:2.85cqw;--ml-bar:7.5cqw;--ml-gutter:6.5cqw}
+.ml-list,.ml-editor.ml-addons,.ml-editor.ml-vitest {background:var(--ml-header)}
+.ml-list {border-right:1px solid var(--ml-edge);font-size:2.75cqw;padding-top:.68em}
+.ml-list>b,.ml-addons>b {display:block;padding:0 .9em;font-weight:550}
+.ml-list>div,.ml-addons>div:first-of-type {border:1px solid #3b3d3e;border-radius:.28em;margin:.6em .85em;padding:.25em .58em;color:#bbb}
+.ml-list button,.ml-addon {display:block;position:relative;text-align:left;width:100%;padding:.82em .4em .82em 5.28em;overflow:hidden;text-overflow:ellipsis;color:#aaa;line-height:1.58}
+.ml-list button[aria-pressed=true],.ml-addons .ml-addon:last-child {background:#ffffff14}
+.ml-list button:hover {background:#ffffff0d}
+.ml-list button b,.ml-addon b {display:grid;place-items:center;color:#75d7ae;border:1px solid #75d7ae55;background:#75d7ae19;position:absolute;left:.52em;top:50%;transform:translateY(-50%);font:bold 1.6em/1 var(--mono);border-radius:.5em;width:2.1em;height:2.1em}
+.ml-list button:nth-of-type(2) b,.ml-addon:nth-of-type(3) b {color:#b0a7ff;background:#b0a7ff19;border-color:#b0a7ff55}
+.ml-list button:nth-of-type(3) b,.ml-addon:nth-of-type(4) b {color:#f8bc86;background:#f8bc8619;border-color:#f8bc8655}
+.ml-list button:nth-of-type(4) b {color:#81bdff;background:#81bdff19;border-color:#81bdff55}
+.ml-list strong,.ml-addon strong {display:block;color:#eee;font-size:1.09em;font-weight:570}
+.ml-list small,.ml-addon small {display:block;font-size:.9em;color:#a5a5a5}
+.ml-tool-code {min-width:0;overflow:hidden}
+.ml-tool-code .ml-line:before {right:calc(100% + .65em)}
+.ml-editor.ml-addons {background:#21222d;padding-top:2.7%}
+.ml-editor.ml-addons>* {font-size:4.1cqw}
+.ml-addon {padding-block:.64em;line-height:1.54}
+.ml-addon b {border-radius:50%}
+.ml-report {font-size:2.56cqw;padding:1.5% 5.5%;color:#ddd}
+.ml-report strong {font-weight:550}
+.ml-report code {display:block;margin:.6em auto;background:#1d2023;border-radius:.3em;border:1px solid #353536;padding:.6em 1em;font-size:.78em}
+.ml-report svg {display:block;width:100%;height:auto}
+.ml-vitest>div {padding:.5em .82em;font-size:2.1cqw;color:var(--ml-dim)}
+.ml-vitest>div b {float:right;font-weight:400}
+.ml-vitest pre {font-size:1.99cqw;line-height:1.28}
+.ml-vitest mark {background:#40a3cc;color:#111}
+
+/* The complete examples remain visible without motion. */
+@keyframes ml-pop {0%,68%,100% {opacity:1;transform:translateY(0)} 72%,87% {opacity:0;transform:translateY(5px)} 92% {opacity:1;transform:translateY(0)}}
+@keyframes ml-test {0%,55%,100% {transform:none} 68%,82% {transform:translateY(104%)}}
+@keyframes ml-draw {0%,66%,100% {clip-path:inset(0)} 72%,76% {clip-path:inset(0 100% 0 0)}}
+@keyframes ml-tabs {0%,6% {opacity:.78} 14%,100% {opacity:1}}
+.motion-on .ml-refresh:not(.ml-manual) .ml-tabs {animation:ml-tabs 4.7s ease infinite}
+.motion-on .ml-session .ml-bubble,.motion-on .ml-notice {animation:ml-pop 8.2s ease infinite}
+.motion-on .ml-storm .ml-bubble {animation:ml-pop 7.6s ease infinite}
+.motion-on .ml-test {animation:ml-test 6.6s ease infinite}
+.motion-on .ml-plot,.motion-on .ml-vitest pre {animation:ml-draw 9s linear infinite}
+.mx-card.ml-editor:is(:hover,:focus-within,.ml-manual) :is(.ml-bubble,.ml-notice,.ml-test,.ml-plot,pre) {animation:none}
+@media (min-width:960px) and (max-width:1250px) {
+  .ml-grid .ml-copy {font-size:15.5px;line-height:1.47}
+  .ml-copy p {margin-top:8px}
+}
+@media (width < 960px) {
+  .mx-grid.ml-grid {
+    --gap:clamp(12px,3.5vw,28px);
+    --cell:calc((min(90vw,640px) - var(--gap)) / 2);
+    left:auto;
+    margin-inline:auto;
+    width:min(90vw,640px);
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto;
+    grid-auto-rows:var(--cell)
+  }
+  .ml-grid.ml-tools {margin-top:64px}
+  .ml-grid .ml-copy {grid-area:1/1/2/3;transform:none;margin-bottom:8px}
+  .ml-refresh,.ml-recommend {grid-area:2/1/3/3}
+  .ml-session,.ml-gallery {grid-area:3/1/5/3}
+  .ml-storm,.ml-notebook {grid-area:5/1/6/3}
+  .ml-rust,.ml-addons {grid-area:6/1/7/3;width:var(--cell);justify-self:center}
+  .ml-vitest {grid-area:7/1/8/3}
+}

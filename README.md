@@ -14,7 +14,9 @@ Find a branch, verify a commit, push it and review specific lines on GitHub. Typ
 
 ## Try it in your browser
 
-Follow a checkout bug through the [animated tour](https://varianykdanil.github.io/Atlas-Downloads/?v=63.1#write). Inspect the [performance dashboard](https://varianykdanil.github.io/Atlas-Downloads/?v=63.1#performance) for medians and 95th percentiles. The [benchmark guide](benchmarks/README.md) covers hardware, different comparison methods and where Atlas takes longer.
+Follow a checkout bug through the [animated tour](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#write). Inspect the [performance dashboard](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#performance) for medians and 95th percentiles. The [benchmark guide](benchmarks/README.md) covers hardware, different comparison methods and where Atlas takes longer.
+
+Switch between Python, Go, Rust and Java in the [language examples](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#languages). Select a window on the [animated wall](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#artwork) to open a related demo. The windows illustrate example workflows and design concepts, including voice and artwork. For the actual Mac interface, see the [screenshot gallery](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#showcase).
 
 The [website](https://varianykdanil.github.io/Atlas-Downloads/) includes 21 screenshots and 65 interactive examples. Start with one of these projects.
 
@@ -480,10 +482,12 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.19.1` accompanies the Mac preview `v2.0.0-rc.19`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.19.2` accompanies the Mac preview `v2.0.0-rc.19`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
-The tour uses a single sticky editor on desktop and chapter controls on smaller screens. The performance dial reads [results.json](benchmarks/results.json). For paired results the speed ratio is comparison time divided by Atlas time. The other tests show elapsed milliseconds. Both bars use the longer duration as the full width. The table lists every test. Try [a slower search](https://varianykdanil.github.io/Atlas-Downloads/?v=63.1#performance/search-varied) and [a standalone preview](https://varianykdanil.github.io/Atlas-Downloads/?v=63.1#performance/viewer/p95).
+The tour uses a single sticky editor on desktop and chapter controls on smaller screens. The performance dial reads [results.json](benchmarks/results.json). For paired results the speed ratio is comparison time divided by Atlas time. The other tests show elapsed milliseconds. Both bars use the longer duration as the full width. The table lists every test. Try [a slower search](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#performance/search-varied) and [a standalone preview](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#performance/viewer/p95).
+
+The [timeline](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#history) shows public commits to this downloads repository. It checks the public GitHub API once as the timeline approaches the viewport. If the request fails, the page uses a bundled snapshot. The [closing section](https://varianykdanil.github.io/Atlas-Downloads/?v=63.2#finish) opens the same Mac download dialog as the header.
 
 To check performance after a change, open the homepage with a fresh cache. Check that the demo bundles load only when you approach the playground or follow a demo link. Try a direct link to [Language Packs](https://varianykdanil.github.io/Atlas-Downloads/?v=63.0#demo-61) and check that the correct demo opens. On desktop, the feature list should scroll within its panel without moving the sections below it.
