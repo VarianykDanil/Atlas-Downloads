@@ -2,17 +2,23 @@
 
 [Atlas IDE](https://atlas.norynsystem.com/) is a local development workspace by [Noryn System Ltd](https://norynsystem.com/). The Mac workbench, Windows editor preview and Linux desktop have different features. The tour and workflow guides below show the Mac edition.
 
-[**Open Atlas Web**](https://atlas.norynsystem.com/web/) · [**Choose your download**](https://atlas.norynsystem.com/#installation) · [Release files](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.27) · [Tour Atlas for Mac](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground)
+[**Open Atlas Web**](https://atlas.norynsystem.com/web/) · [**Choose your download**](https://atlas.norynsystem.com/#installation) · [Release files](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.28) · [Tour Atlas for Mac](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground)
 
-**Developer preview 2.0 RC 27** · Each setup asks before downloading the app. Pick a single installation method for your system. GitHub’s automatic source archives contain this website.
+**Developer preview 2.0 RC 28** · Each setup asks before downloading the app. Pick a single installation method for your system. GitHub’s automatic source archives contain this website.
 
 | Desktop | Setup | Other formats | SHA-256 |
 |---|---|---|---|
-| Apple silicon · macOS 26+ | [Mac Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.27/Atlas-Setup.dmg) | [Offline launcher](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.27/Atlas-Launcher.dmg) | [Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.27/Atlas-Setup.dmg.sha256) · [Offline](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.27/Atlas-Launcher.dmg.sha256) |
-| Windows 10/11 x64 · .NET Framework 4.8+ | [Windows Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.27/Atlas-Setup.exe) | [Portable ZIP](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.27/Atlas-Windows-x64.zip) | [Windows](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.27/Atlas-Windows.sha256) |
-| Linux · GTK 3 and Python 3.10+ | [Linux Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.27/Atlas-Setup-Linux.py) | [Debian / Ubuntu](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.27/Atlas-Linux.deb) · [Portable](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.27/Atlas-Linux.tar.gz) | [Linux](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.27/Atlas-Linux.sha256) |
+| Apple silicon · macOS 26+ | [Mac Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.28/Atlas-Setup.dmg) | [Offline launcher](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.28/Atlas-Launcher.dmg) | [Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.28/Atlas-Setup.dmg.sha256) · [Offline](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.28/Atlas-Launcher.dmg.sha256) |
+| Windows 10/11 x64 · .NET Framework 4.8+ | [Windows Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.28/Atlas-Setup.exe) | [Portable ZIP](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.28/Atlas-Windows-x64.zip) | [Windows](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.28/Atlas-Windows.sha256) |
+| Linux · GTK 3 and Python 3.10+ | [Linux Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.28/Atlas-Setup-Linux.py) | [Debian / Ubuntu](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.28/Atlas-Linux.deb) · [Portable](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.28/Atlas-Linux.tar.gz) | [Linux](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.28/Atlas-Linux.sha256) |
 
 **Atlas Web** works without an installer or account. Use **Settings → Import** to choose appearance settings from a desktop or web profile. Export saves a web-only settings file. Open a file or folder, use F1 to search commands and review changes before saving. Only appearance, editor settings and explicitly saved search presets persist in the browser. Where direct file access is unavailable, download a copy. Keep the page open until you have saved your work. The browser editor accepts UTF-8 files up to 2 MiB and does not execute project code. [Third-party notices](web/NOTICE.txt).
+
+**Recovery and safe editing** · Recover checkpointed drafts after an interruption. On Mac, first turn on **Pane → Editor Recovery → Protect edits**. On Windows use **F9**. On Linux see **Preferences → Recovery**. Mac and Linux keep local copies as plain text. Windows encrypts drafts for your account. An edit made after the last checkpoint can be lost.
+
+Preview replacements across files, select individual matches and save when ready. Undo selected matches on Mac and Linux or entire eligible tabs on Windows. In Atlas Web, **Review** lets you discard selected changes and undo that discard while the page stays open.
+
+[Recover a Mac session](RecoverSession.png) · [Undo selected matches](UndoSelected.png) · [Review web tabs](ChangeReview.png)
 
 **Portable Workspace** · Open the same project folder on your next computer. On Mac choose **File → Portable Workspace…**. On Windows use **Workspace → Preview workspace or profile…**. On Linux choose **Workspace & Components → Import Profile**. Review the pane layout, shortcuts, appearance and plain snippets before applying. Terminal slots stay idle. Copy the actual project separately.
 
@@ -20,7 +26,7 @@
 
 **Project search measured on RC 26** · Search while Atlas scans a folder. Save matching options, page through results and pick up renamed files. Windows and Linux project text search prefers your unsaved edits. [Compare all three](benchmarks/README.md#rc-26-first-search).
 
-**Mac recovery** · To return to RC 26 from the exact RC 27 preview, quit Atlas. In the RC 27 offline launcher, choose **Restore RC26…**, select the original Mac ZIP from the [preceding release](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.26) and review the separate confirmation. Preserve your project backups. The launcher verifies the archive, keeps RC 27 as a ZIP and swaps the app in place.
+**Mac recovery** · To return to RC 27 from the exact RC 28 preview, quit Atlas. In the RC 28 offline launcher, choose **Restore RC27…**, select the original Mac ZIP from the [preceding release](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.27) and review the separate confirmation. Preserve your project backups. The launcher verifies the archive, keeps RC 28 as a ZIP and swaps the app in place.
 
 **Checkout Replay on Mac** · Open **Runtime Explorer → Replay**. Calculate the total for a £50 Metro basket. Follow the extra £4.95 through a local request, Python and SQLite. **Test fix** replays the bundled checkout with the corrected threshold. [See the comparison](CheckoutReplay.png).
 
@@ -85,7 +91,7 @@ Only run software you trust. Compare the file’s SHA-256 with the release check
 Open **Atlas-Setup.dmg**, double-click **Atlas Setup**, then choose **Download Atlas**. Choose **Install & Open** to install to `~/Applications/Atlas.app`. For an upgrade, quit Atlas first and choose **Update & Open**. Eject the disk image after opening the app. The offline launcher includes the app. Mac builds are ad hoc signed without Apple notarization and macOS may block them. [Apple’s guidance](https://support.apple.com/en-us/102445).
 
 ```text
-b65ac06c6387854521428def6252d834c6c448f4801f8aa0c9a232fb16457cb9  Atlas-Setup.dmg
+6e012986f80f58944666cd8bbc1e1be6874e920f8ac55f1cbee7503c9c13c26c  Atlas-Setup.dmg
 ```
 
 ### Windows
@@ -553,7 +559,7 @@ This repository hosts the download page and desktop previews. The Mac app includ
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.27` accompanies the desktop previews `v2.0.0-rc.27`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.28` accompanies the desktop previews `v2.0.0-rc.28`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 

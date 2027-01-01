@@ -117,3 +117,42 @@ body.still *{transition:none!important;animation:none!important}
 #appearanceChanges span{margin-left:auto;text-align:right;color:var(--soft);font-size:13px}
 #applyAppearance:disabled{opacity:.55;cursor:default}
 @media(max-width:375px){#prefs,#appearanceReview{padding:12px}.profiles{padding:8px}.profiles .line{flex-wrap:wrap}}
+#download[hidden]{display:none}
+#reviewButton{font-size:13px;gap:5px}
+#review{width:min(780px,95vw);padding:20px 24px;background:color-mix(in srgb,var(--shade) max(86%,var(--opacity)),transparent)}
+.reviewHead strong{font-size:17px;letter-spacing:-.35px}
+#reviewCount,#jumpChange{margin-left:auto}
+.reviewFile{margin-top:12px}
+#reviewFiles{flex:1;text-overflow:ellipsis}
+#reviewMode{flex:none;padding-inline:4px}
+.reviewNav{gap:4px;margin:10px 0;font-size:13px}
+.reviewNav output{font-variant-numeric:tabular-nums;min-width:58px;text-align:center}
+#review button:disabled{opacity:.48;cursor:default}
+.diffBoxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.diffBoxes>div{border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--base)}
+.diffBoxes .line{padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;background:var(--hover)}
+.diffBoxes pre{margin:0;padding:12px;max-height:32dvh;min-height:105px;overflow:auto;font:var(--size)/1.55 var(--font),monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.diffBoxes mark{color:inherit;box-decoration-break:clone;border-radius:3px;padding:1px 2px}
+#original mark,#discard:enabled{background:#eb5e742e;box-shadow:inset 0 0 0 1px #ed527047}
+#edited mark{background:#44c78938;box-shadow:inset 0 0 0 1px #45cb8461}
+#discard:enabled:hover{background:#eb5e744a}
+.reviewPick{margin-top:4px;font-size:13px}
+.reviewPick label{border:none;cursor:pointer}
+#changeWarning,#reviewMessage{font-size:13px;color:var(--soft);margin:8px 0 15px}
+.reviewActions{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:760px){
+  #reviewLabel{display:none}
+  #review{padding:14px}
+  .diffBoxes{grid-template-columns:minmax(0,1fr)}
+  .diffBoxes pre{min-height:60px;max-height:17dvh}
+  .reviewHead strong{font-size:15px}
+  .reviewActions{font-size:13px}
+  .reviewFile{flex-wrap:wrap;gap:5px}
+  #reviewFiles{flex-basis:100%}
+  #reviewMode{font-size:12px}
+}
+@media(max-width:365px){
+  header a span{display:none}
+  header button{padding:6px}
+  #reviewCount{font-size:11px}
+}

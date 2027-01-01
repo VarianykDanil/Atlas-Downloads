@@ -6,15 +6,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>Atlas Web · Local code editor</title>
 <link rel="icon" href="../media/icon.webp">
-<link rel="stylesheet" href="desk.css?v=71">
-<script type="module" src="desk.js?v=71"></script>
+<link rel="stylesheet" href="desk.css?v=72">
+<script type="module" src="desk.js?v=72"></script>
 </head>
 <body>
 <header>
 <a href="../" title="Atlas IDE home"><img src="../media/icon.webp" alt="">Atlas <span>Web</span></a>
 <button id="commands" title="Command palette (F1)"><i data-lucide="command"></i><span>Commands</span><kbd>F1</kbd></button>
 <button id="open"><i data-lucide="file-up"></i>Open</button>
-<button id="save" class="primary"><i data-lucide="save"></i>Save</button>
+<button id="save" class="primary"><i data-lucide="save"></i><span id="saveLabel">Save</span></button>
 <button id="settings" title="Appearance and editor settings" aria-label="Settings"><i data-lucide="settings-2"></i></button>
 </header>
 <main>
@@ -39,7 +39,8 @@
 <button id="toggle" aria-label="Toggle explorer" title="Toggle explorer"><i data-lucide="panel-left"></i></button>
 <div id="tabs"></div>
 <button id="find" title="Find and replace" aria-label="Find and replace"><i data-lucide="search"></i></button>
-<button id="changes" aria-pressed="false" title="Review changes" aria-label="Review changes"><i data-lucide="git-compare"></i></button>
+<button id="changes" aria-pressed="false" title="Compare this tab inline" aria-label="Compare this tab inline"><i data-lucide="git-compare"></i></button>
+<button id="reviewButton" title="Review all tabs" aria-label="Review all tabs" aria-haspopup="dialog"><i data-lucide="files"></i><span id="reviewLabel">Review</span></button>
 <button id="download" title="Download a copy" aria-label="Download a copy"><i data-lucide="download"></i></button>
 </div>
 <div id="editor"></div>
@@ -48,6 +49,26 @@
 </main>
 <input type="file" multiple hidden id="pick">
 <input type="file" multiple webkitdirectory hidden id="tree">
+<dialog id="review" aria-labelledby="reviewTitle" aria-describedby="reviewMessage">
+<div class="line reviewHead"><strong id="reviewTitle">Review changes</strong><small id="reviewCount"></small><button aria-label="Close" data-close>×</button></div>
+<div id="comparison">
+<div class="line reviewFile"><select id="reviewFiles" aria-label="Unsaved tabs"></select><small id="reviewMode"></small></div>
+<div class="line reviewNav">
+<button id="previousChange" title="Previous change (Alt+Left)" aria-label="Previous change">←</button>
+<output id="changeIndex" aria-live="polite"></output>
+<button id="nextChange" title="Next change (Alt+Right)" aria-label="Next change">→</button>
+<button id="jumpChange">Go to edit</button>
+</div>
+<div class="diffBoxes">
+<div><div class="line"><strong>− Original</strong><small id="originalLine"></small></div><pre id="original" tabindex="0" aria-label="Original text"></pre></div>
+<div><div class="line"><strong>+ Draft</strong><small id="editedLine"></small></div><pre id="edited" tabindex="0" aria-label="Draft text"></pre></div>
+</div>
+<p id="changeWarning" hidden>This preview omits the middle of a long change. Selecting it includes the entire change.</p>
+<div class="line reviewPick"><label><input type="checkbox" id="pickChange">Select change</label><button id="pickFile">Select file</button></div>
+</div>
+<p id="reviewMessage" role="status"></p>
+<div class="line reviewActions"><button id="undoDiscard" disabled>Undo discard</button><button id="discard" disabled>Discard selected</button></div>
+</dialog>
 <dialog id="filters">
 <div class="line"><strong>File filters</strong><button aria-label="Close" data-close>×</button></div>
 <label>Exclude extensions<input id="exclude" maxlength="160" placeholder="log, min.js" autocomplete="off"></label>
