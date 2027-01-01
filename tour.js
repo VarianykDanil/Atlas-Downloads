@@ -7,32 +7,30 @@ export function tour(motion) {
   const keys = [...root.querySelectorAll('.tour-controls [role="group"] button')]
   const replay = root.querySelector('#tour-replay')
   const compact = matchMedia('(max-width:850px), (max-height:590px)')
-  let selected = -1, band
+  const shots = [...frame.querySelectorAll('.tour-shot')]
+  for(const shot of shots) {
+    const img=shot.querySelector('img')
+    const fallback=()=>{img.src=shot.href}
+    if(img.complete && !img.naturalWidth)fallback()
+    else img.addEventListener('error',fallback,{once:true})
+  }
+  let selected = -1, band, visible = false
 
+  // Each capture stays intact. Ease toward its relevant line or test,
+  // then return to the entire window. Click to inspect the original PNG.
   function play() {
-    if (motion.paused || document.hidden) return
-    // All content has a legible resting state, including the corrected line.
-    const reveal = (selector, delay=0, duration=340, keyframes) => {
-      const el = frame.querySelector(selector)
-      el.animate(keyframes || [{opacity:0, transform:'translateY(5px)'},{opacity:1, transform:'none'}],
-        {delay,duration, easing:'cubic-bezier(.22,.7,.3,1)', fill:'backwards'})
-    }
-    const step = '[data-screen="'+selected+'"]'
-    if (selected===0) {
-      const word = frame.querySelector('.typing')
-      word.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],
-        {duration:720, delay:200, easing:'steps(12,end)',fill:'backwards'})
-    } else if (selected===1) {
-      reveal('.equals',240,270,[{opacity:0},{opacity:1}])
-    } else if (selected===2) {
-      reveal('.old')
-      reveal('.line-now',240)
-    } else {
-      reveal('.tour-verification')
-      reveal('.tour-track',240,1350,[{clipPath:'inset(-12px 100% -12px -12px)'},{clipPath:'inset(-12px)'}])
-    }
-    const delay = [1040,600,670,1280][selected]
-    for (let n=1;n<=3;n++) reveal(step+' > div:nth-child('+n+')',delay+(n-1)*340)
+    if (!visible || motion.paused || document.hidden) return
+    const image = shots[selected].querySelector('img')
+    if (!image.complete || !image.naturalWidth) return
+    const easing='cubic-bezier(.22,.7,.3,1)'
+    const closeUp = compact.matches ? 'scale(1.75)' : 'scale(1.42)'
+    image.animate([
+      {transform:'none', opacity:.65, offset:0},
+      {transform:'none', opacity:1, offset:.08, easing},
+      {transform:closeUp, offset:.36},
+      {transform:closeUp, offset:.73, easing},
+      {transform:'none', offset:1}
+    ],{duration:3150})
   }
   function stop() {
     frame.getAnimations({subtree:true}).forEach(a=>a.cancel())
@@ -46,7 +44,7 @@ export function tour(motion) {
       chapter.hidden=compact.matches && n!==i
       keys[i].setAttribute('aria-pressed',String(n===i))
     })
-    frame.querySelectorAll('[data-screen]').forEach((item,i)=>item.hidden=i!==n)
+    shots.forEach((item,i)=>item.hidden=i!==n)
     play()
   }
   function go(n) {
@@ -100,9 +98,24 @@ export function tour(motion) {
     },{rootMargin:'-'+y+'px 0px -'+(innerHeight-y-1)+'px 0px'})
     chapters.forEach(c=>band.observe(c))
   }
+  shots.forEach((shot,i)=>{
+    const image=shot.querySelector('img')
+    image.addEventListener('load',()=>{
+      if(i===selected) {
+        stop()
+        play()
+      }
+    })
+    image.addEventListener('error',()=>{image.src=shot.href},{once:true})
+  })
   new IntersectionObserver(([e])=>{
-    if(e.isIntersecting)show(selected,true)
-    else stop()
+    visible=e.intersectionRatio>=.45
+    stop()
+    if(visible) {
+      // Warm the remaining chapters only once the tour is on screen.
+      for(const shot of shots)shot.querySelector('img').loading='eager'
+      play()
+    }
   },{threshold:.45}).observe(frame)
   function motionChange(){
     replay.disabled=motion.paused

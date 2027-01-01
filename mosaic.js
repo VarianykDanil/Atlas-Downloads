@@ -1,13 +1,14 @@
-import {mountLanguages} from './mosaic-languages.js?v=63.2'
-import {mountWall} from './mosaic-wall.js?v=63.2'
-import {mountEnd} from './mosaic-end.js?v=63.2'
+import {screens, loadScreen} from './mosaic-screens.js?v=63.4'
+import {mountLanguages} from './mosaic-languages.js?v=63.4'
+import {mountWall} from './mosaic-wall.js?v=63.4'
+import {mountEnd} from './mosaic-end.js?v=63.4'
 
 const page = document.documentElement
 const features = document.getElementById('features')
 const detail = document.getElementById('mx-detail')
 const motionKey = features.querySelector('.mx-motion')
 const preview = detail.querySelector('.mx-preview')
-const demo = detail.querySelector('a')
+const demo = detail.querySelector('.mx-notes p a')
 
 mountLanguages(document.getElementById('languages'))
 mountWall(document.getElementById('wall'))
@@ -23,7 +24,6 @@ document.addEventListener('atlas-motion', () => {
   if (paused) preview.getAnimations().forEach(a=>a.cancel())
 })
 document.addEventListener('visibilitychange', () => page.classList.toggle('mx-idle', document.hidden))
-features.querySelector('.mw-art').id = 'artwork'
 const arrival = new IntersectionObserver(entries => {
   for(const {target,isIntersecting} of entries) if(isIntersecting) {
     if(page.classList.contains('motion-on')) {
@@ -42,60 +42,54 @@ features.querySelectorAll('.mx-card').forEach(card=>arrival.observe(card))
 const visibility = new IntersectionObserver(entries => {
   for(const {target,isIntersecting} of entries) target.classList.toggle('in-view',isIntersecting)
 }, {rootMargin:'-108px 0px -16px 0px'})
-features.querySelectorAll('.mosaic').forEach(group=>visibility.observe(group))
+features.querySelectorAll('.mx-card').forEach(group=>visibility.observe(group))
 
-// The windows are illustrations. The linked demos run separately in Playground.
-const descriptions = {
-  'Voice mode concept':'A waveform follows the speaker in this concept. The Atlas Intelligence demo shows how to review a request and a proposed edit using text.',
-  'File permissions':'Choose what an agent can read and decide which changes to apply. Try reviewing a patch with sample files.',
-  'Intelligence providers':'Explore how a project could use on-device or remote models. Try the local example with a sample request.',
-  'Inspect an agent patch':'Compare the proposed edits with the original files. Open the review demo to decide which changes are ready.',
-  'Run a Rust test':'The terminal shows a Rust test at a time boundary. Try debugging a similar boundary in Python with Test Loop.',
-  'Chart refresh requests':'A notebook plots activity from a sample log. Explore the Python tools in Language Packs.',
-  'Run a TypeScript test suite':'The terminal groups passing tests by file. Choose a runtime and run a sample test in Language Packs.',
-  'Editor themes':'Compare editor color schemes in this illustration. Explore how Atlas tools extend a workspace in the Extension Engine demo.',
-  'Dashboard concept':'See a sample activity dashboard. Try building your own layout in the visual app builder.',
-  'App icon preview':'See how an app icon looks against a dark background. Try designing an interface in the visual app builder.',
-  13:'See how a workspace can open in a Linux environment. Try the related example to explore the runtime and terminal.',
-  16:'Review the edits an agent proposes in a separate workspace. Choose which changes to bring back to your project.',
-  19:'Follow a project from your Mac to a remote machine. Try a sample connection and inspect the remote workspace.',
-  33:'Follow a selection through an edit. Open the editor example to change several matches together and undo them in one step.',
-  35:'Explore a project from its files to the code that connects them. Try the visual code explorer with a sample project.',
-  36:'Check how a page behaves on a small screen. Use the inspector demo to select an element and examine its styles.',
-  41:'This animation shows a spoken request taking shape. Explore a text conversation in the Atlas Intelligence demo.',
-  42:'See how extensions fit into a workspace. Try the extension engine or download an Atlas project tool.',
-  49:'Choose the context for a request, inspect the proposed change and decide what to apply in Atlas Intelligence.',
-  50:'Watch the Atlas mark come into focus. To design an interface, try arranging components in the visual app builder.',
-  51:'Pause at a breakpoint, inspect values and step through the code in the debugger.',
-  52:'Inspect the files that changed before you stage and commit your work. Try it on a sample branch in Git Studio.',
-  53:'Compare both sides of a merge. Choose the lines to keep and check the combined file before staging it.',
-  54:'Compare a new test with the original code. Review Studio lets you inspect the changes one file at a time.',
-  55:'Review the files and checks behind a pull request, then preview your feedback.',
-  56:'Follow a workflow from a failed test to a passing run. Compare the two commits in GitHub Actions Studio.',
-  61:'Switch between language tools. The Language Packs example lets you choose a runtime and try a sample test.',
-  62:'Watch the tests run and inspect the result. Try stopping on the failing line and running the test again after a fix.',
-  63:'Check the branch, review the staged changes and confirm which commit passed before pushing to GitHub.'
+// Load screenshots near the viewport only. Multiple cards may share a file.
+// Keep the PNG originals out of the page until a reader requests one.
+const cards = [...features.querySelectorAll('.mx-card')]
+const gallery = [...new Set(cards.flatMap(card =>
+  [...card.querySelectorAll('img[data-file]')].map(img=>img.dataset.file)))]
+const warm = new IntersectionObserver(entries=>{
+  for (const {target,isIntersecting} of entries) if (isIntersecting) {
+    for (const img of target.querySelectorAll('img[data-file]')) {
+      loadScreen(img,img.dataset.file)
+    }
+    warm.unobserve(target)
+  }
+},{rootMargin:'520px 0px'})
+
+let selectedFile
+function inspect(file) {
+  selectedFile=file
+  const [label,id,description]=screens[file]
+  const img=preview.querySelector('img')
+  img.alt='Atlas for Mac — '+label
+  loadScreen(img,file)
+  preview.href=detail.querySelector('.mx-original').href='./'+file+'.png'
+  detail.querySelector('h2').textContent=label
+  detail.querySelector('p span').textContent=description
+  detail.querySelector('.mx-position span').textContent=(gallery.indexOf(file)+1)+' / '+gallery.length
+  demo.href='#demo-'+id
 }
-
+function browse(delta) {
+  inspect(gallery[(gallery.indexOf(selectedFile)+delta+gallery.length)%gallery.length])
+}
+detail.querySelector('.mx-prev').onclick=()=>browse(-1)
+detail.querySelector('.mx-next').onclick=()=>browse(1)
+detail.addEventListener('keydown',e=>{
+  if (e.key==='ArrowLeft'||e.key==='ArrowRight') {
+    e.preventDefault()
+    browse(e.key==='ArrowLeft'?-1:1)
+  }
+})
 function showDetail(card) {
-  const {label, demo:id} = card.dataset
-  const start = card.getBoundingClientRect()
-  const copy = card.cloneNode(true)
-  copy.querySelector('.mx-expand').remove()
-  copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'))
-  copy.removeAttribute('id')
-  copy.classList.remove('mx-arrive')
-  preview.replaceChildren(copy)
-  const ratio = card.offsetWidth/card.offsetHeight
-  preview.style.setProperty('--ratio', ratio)
-  preview.style.setProperty('--art', (ratio<.8 ? 265 : 450)+'px')
-  detail.querySelector('h2').textContent = label
-  detail.querySelector('p span').textContent = descriptions[label] || descriptions[id] || 'Explore the related workflow in an interactive Atlas sample project.'
-  demo.href = '#demo-'+id
+  const start=card.getBoundingClientRect()
+  inspect(card.querySelector('img:not([hidden])').dataset.file)
   detail.showModal()
-  detail.scrollTop = 0
+  detail.scrollTop=0
   if(page.classList.contains('motion-on')) {
     const end = preview.getBoundingClientRect()
+    if(!end.width || !end.height)return
     const dx = start.left-end.left+(start.width-end.width)/2
     const dy = start.top-end.top+(start.height-end.height)/2
     preview.animate([
@@ -104,30 +98,50 @@ function showDetail(card) {
     ],{duration:390,easing:'cubic-bezier(.18,.75,.23,1)'})
   }
 }
-demo.onclick = e => {
-  if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey) detail.close()
+demo.onclick=e=>{
+  if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)detail.close()
 }
 detail.addEventListener('click',e=>{if(e.target===detail)detail.close()})
-detail.addEventListener('close',()=>{ if(!detail.open)preview.replaceChildren() })
 
-// Exclude fully cropped edge tiles from keyboard navigation, even after resizing.
-const clipping = new ResizeObserver(() => {
-  for(const button of features.querySelectorAll('.mx-expand')){
-    const box=button.parentElement.getBoundingClientRect()
-    button.tabIndex=box.left>=innerWidth || box.right<=0 ? -1 : 0
+// Rotate only real captures of related tools. Stop on the user's selection.
+// A CSS clock pauses with the rest of the page, including in background tabs.
+for (const card of cards) {
+  warm.observe(card)
+  const expand=card.querySelector('.mx-expand')
+  expand.onclick=()=>showDetail(card)
+  const photos=[...card.querySelectorAll('img')]
+  if(photos.length===1)continue
+  const buttons=[...card.querySelectorAll('.mx-switch button')]
+  let current=0
+  function choose(index) {
+    const photo=photos[index]
+    const [title,id]=screens[photo.dataset.file]
+    current=index
+    photos.forEach(img=>img.hidden=img!==photo)
+    buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)))
+    expand.querySelector('span').dataset.title=title
+    card.dataset.label=title
+    card.dataset.demo=id
+    expand.setAttribute('aria-label','Enlarge '+title+' screenshot')
   }
-})
-features.querySelectorAll('.mx-card[data-label][data-demo]').forEach(card=>{
-  if(card.querySelector('button,a'))return
-  card.removeAttribute('aria-hidden')
-  for(const content of card.children) content.setAttribute('aria-hidden','true')
-  const button=document.createElement('button')
-  button.type='button'
-  button.className='mx-expand'
-  button.setAttribute('aria-label','Explore '+card.dataset.label)
-  button.setAttribute('aria-haspopup','dialog')
-  button.onclick=()=>showDetail(card)
-  card.append(button)
+  buttons.forEach((btn,i)=>btn.onclick=()=>{
+    card.classList.add('mx-manual')
+    choose(i)
+  })
+  card.classList.add('mx-rotate')
+  card.addEventListener('animationiteration',e=>{
+    if (e.animationName!=='mx-cycle'||card.matches(':hover,:focus-within,.mx-manual'))return
+    const next=(current+1)%photos.length
+    if(photos[next].naturalWidth)choose(next)
+  })
+}
+
+// Exclude cropped slivers of edge windows from keyboard navigation.
+const clipping = new ResizeObserver(() => {
+  for (const card of cards) {
+    const box=card.getBoundingClientRect()
+    card.inert=Math.min(innerWidth,box.right)-Math.max(0,box.left)<32
+  }
 })
 clipping.observe(features)
 

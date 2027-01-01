@@ -1,4 +1,5 @@
-import {tour,languages} from './tour.js?v=63.1'
+import {screens, loadScreen} from './mosaic-screens.js?v=63.4'
+import {tour,languages} from './tour.js?v=63.4'
 import {crystal} from './crystal.js?v=33.1.2'
 import {startPlayground} from './playground.js?v=63.0'
 
@@ -125,13 +126,20 @@ const photos=[
   ['Trace Studio','Harbor','trace','28','Follow a request across services.','Open the Harbor waterfall and compare overlapping work across the gateway, fleet and ledger.','Harbor trace with nested service spans'],
   ['Live Monitor','Replay','pulse','32','Catch the latency spike.','Replay Tidepool’s incident. Watch the alert arrive and follow the slow request into its trace.','Tidepool latency rising to 675 milliseconds']
 ]
+// Reuse the same screenshots and demo destinations in the gallery. Keep the
+// existing chapter order and six older JPEG captures available to readers.
+const shown=new Set(photos.map(row=>row[1]))
+for (const [file,[name,id,text]] of Object.entries(screens)) {
+  if (!shown.has(file)) photos.push([name,file,'zoom',String(id),name,text,'Atlas for Mac — '+name])
+}
 let slide=0
 const capture=one('#capture'),lightbox=one('#image-modal')
 function choose(n){
   slide=(n+photos.length)%photos.length
   const [label,file,,id,title,description,alt]=photos[slide]
-  const source=['GitStudio','MergeStudio','ReviewStudio','PullStudio','ActionsStudio','ReleaseStudio','Workbench','LargeViewer','ProjectEngine','ProjectSymbols','LanguagePacks','TestLoop','GitWorkflow','InlineReview'].includes(file)?'./'+file+'.png':'./media/'+file+'.jpg'
+  const source=file in screens?'./'+file+'.png':'./media/'+file+'.jpg'
   capture.classList.remove('changing')
+  capture.onerror=null
   capture.alt=alt
   const small='./media/tour-small.webp 990w, ./media/tour.webp 2200w'
   if(slide===0){
@@ -142,7 +150,8 @@ function choose(n){
   }else{
     capture.loading='eager'
     capture.removeAttribute('srcset')
-    capture.src=source
+    if(file in screens)loadScreen(capture,file)
+    else capture.src=source
     const current=slide
     capture.decode().then(()=>{if(slide===current)capture.classList.add('changing')}).catch(()=>{})
   }
@@ -160,7 +169,7 @@ function choose(n){
     one('#detail-image').src=source
     one('#detail-image').alt=alt
     one('#image-name').textContent=label
-    one('#original').href=file==='Summit'?'./Summit.png':source
+    one('#original').href=source
   }
 }
 photos.forEach(([label,,symbol],index)=>{

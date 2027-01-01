@@ -14,16 +14,15 @@
 @keyframes assemble {from {opacity:.2;translate:var(--in,-13% -9%)} to {opacity:1;translate:0 0}}
 .top.solid:before {background:linear-gradient(#090e1cfc,#090e1cf7)}
 .mast nav a[aria-current]{color:var(--ice)}
-.tour {display:grid;position:relative;isolation:isolate;--chrome:#b4c0d6}
-.tour-steps,.tour-pin {grid-area:1/1}
+.tour {display:grid;grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate}
+.tour-steps,.tour-pin {grid-area:1/1;min-width:0}
 .tour-steps {padding-top:clamp(300px,46svh,520px);position:relative;width:28%}
 .tour-steps article {display:flex;align-items:center;min-height:max(450px,76svh);scroll-margin-top:0}
 .tour-steps h2 {font-size:clamp(36px,3.25vw,49px);max-width:10em}
 .tour-steps p {font-size:clamp(16px,1.24vw,19px);letter-spacing:-.02em;color:var(--muted);line-height:1.55;margin:20px 0;text-wrap:pretty}
-.tour-steps code {color:white}
 .tour-steps .eyebrow {color:var(--ice)}
-.tour-pin {position:sticky;align-self:start;justify-self:end;top:max(90px, 50svh - min(18vw,250px));width:68%;z-index:2;pointer-events:none}
-.tour-frame {transform-origin:right top;transition:transform .66s var(--ease);pointer-events:auto}
+.tour-pin {position:sticky;align-self:start;justify-self:end;top:max(90px, 50svh - min(18.6vw,255px));width:min(68%,calc((100svh - 174px) * 1.574));z-index:2;pointer-events:none}
+.tour-frame {position:relative;transform-origin:right top;transition:transform .66s var(--ease);pointer-events:auto}
 .tour-frame:before {position:absolute;content:"";inset:-10% 0;z-index:-1;background:radial-gradient(closest-side,#33539b44,transparent);pointer-events:none}
 @media(min-width:851px) and (min-height:591px){
  .motion-on .tour:not(.docked) .tour-frame {transform:translateX(-5%) scale(1.365)}
@@ -31,74 +30,21 @@
  .tour-steps article:before {content:"";position:absolute;left:0;width:min(1180px,100vw - 2 * var(--pad));height:max(450px,76svh);background:radial-gradient(ellipse at 68% 50%,#193f742a,transparent 71%);z-index:-1;pointer-events:none}
  .tour-steps article:nth-child(2n):before{background:radial-gradient(ellipse at 68% 50%,#5138852c,transparent 71%)}
 }
-.tour-window {
-  position:relative;container-type:inline-size;aspect-ratio:1.74;display:flex;flex-direction:column;
-  padding:.65%;border-radius:clamp(18px,1.9vw,28px);border:1px solid #eff6ff80;
-  background:linear-gradient(121deg,#e4f7ff55,#819bf030 35%,#fff2 55%,#b49cff36),#0e193578;
-  box-shadow:0 1px 3px #ffffff68 inset,0 22px 42px #02040b6b,0 -1px 1px #87a3ff55 inset;
-  color:#e0e9ff;text-align:left;user-select:none;-webkit-user-select:none
+/* A constant slot keeps controls still as the native window proportions change. */
+.tour-window {display:grid;align-items:center;aspect-ratio:1440/915}
+.tour-shot {
+  grid-area:1/1;display:block;min-width:0;position:relative;overflow:hidden;isolation:isolate;
+  border-radius:clamp(10px,1.4vw,21px);cursor:zoom-in;
+  box-shadow:0 24px 62px #02040b80,0 0 0 1px #c2d7ff4d
 }
-.tour-bar,.tour-files div,.tour-files span,.tour-tabs,.tour-tabs span,.tour-status,.tour-controls,.tour-controls [role=group],.tour-ref,.tour-run,.console-tabs {display:flex;align-items:center}
-.tour-bar {gap:2cqw;padding:0 2.2cqw;height:6.5cqw;background:linear-gradient(100deg,#141c2f,#232545 70%,#2a3253);border-radius:2.05cqw 2.05cqw 0 0;font-size:1.65cqw;letter-spacing:-.02em}
-.tour-bar .icon {color:#e1e7ff}
-.traffic {width:1.24cqw;height:1.24cqw;border-radius:50%;background:#ff615c;box-shadow:2.1cqw 0 #ffbd44,4.2cqw 0 #42d375;margin-right:4.6cqw}
-.tour-bar b,.tour-files strong {font-weight:560}
-.tour-ref,.tour-run {gap:.85cqw;border-radius:10cqw;background:#080c2194;border:1px solid #d9e3ff29;padding:.48cqw 1.5cqw;color:#e6ecff;font-size:1.43cqw}
-.tour-ref {margin-inline:auto}
-.tour-run {background:#b7c8ff1a}
-.tour-run .icon {width:1.2cqw;color:var(--mint)}
-.tour-workspace {display:flex;flex:1;min-height:0;background:#0c1121}
-.tour-files {background:linear-gradient(140deg,#1a2643,#111831 63%,#101829);padding:1.5cqw 1cqw;width:21%;font-size:1.51cqw;color:#c5cde5;box-shadow:inset -1px 0 #ffffff14}
-.tour-files strong {display:block;font-size:1.65cqw;color:#fff;padding:.4cqw 1cqw 1.3cqw}
-.tour-files :is(div,span) {gap:.8cqw;height:3.86cqw;padding:0 .9cqw;border-radius:1cqw}
-.tour-files div {color:#f3f6ff;font-weight:500}
-.tour-files div:first-of-type svg {transform:rotate(90deg);width:1.3cqw}
-.tour-files .file-now {color:white;background:#99beff2b}
-.tour-files span {padding-left:2.4cqw}
-.tour-window i {color:#8fceff;font:600 1.54cqw var(--mono)}
-.tour-files em {margin-left:auto;color:#ffd99b;font-size:1.3cqw;font-style:normal}
-.tour-files .tour-git {margin-top:2cqw;border-top:var(--stroke);border-radius:0;padding-top:1cqw;height:5cqw}
-.tour-pane {flex:1;min-width:0;position:relative;background:linear-gradient(130deg,#10172c,#11172beb 40%,#161730ed),url('./media/dawn.webp') 67% 70%/cover;overflow:hidden}
-.tour-tabs {height:5cqw;gap:1cqw;padding:0 1.4cqw;background:#0b1222aa;border-bottom:1px solid #ffffff14;color:var(--chrome);font-size:1.48cqw}
-.tour-tabs span {padding:.55cqw 1.35cqw;gap:1.2cqw}
-.tour-tabs span:first-child {border-radius:2cqw;background:#adbbff20;color:white;box-shadow:inset 0 0 0 1px #dcf0ff14}
-.tour-tabs span svg {width:1.45cqw}
-.tour-tabs>svg,.tour-status span {margin-left:auto}
-.tour-crumbs {font-size:1.38cqw;padding:1.15cqw 2.2cqw;color:#aebcd7}
-.tour-crumbs span {color:#abcffb}
-.tour-code {font:1.96cqw/1.62 var(--mono);counter-reset:row}
-.tour-code div {padding:0 1cqw;white-space:pre}
-.tour-code div:before {counter-increment:row;content:counter(row);display:inline-block;width:3cqw;margin-right:2.3cqw;color:#8291ad;text-align:right;font-size:1.65cqw}
-.tour-code b {color:#ef9ddd;font-weight:500}
-.tour-code strong {color:#83ceff;font-weight:500}
-.tour-code .typing {display:inline-block}
-.tour-code em {color:#ffc288;font-style:normal}
-.tour-code mark {background:#94c2ff44;color:#fff;border-right:1.5px solid #97d4ff}
-.tour-code .comment {color:#92a4bd}
-.tour-code .line-now {background:#97b4ef14}
-.tour-code .old {display:none}
-.tour[data-chapter="0"] .equals {display:none}
-.tour[data-chapter="2"] .old {display:block;background:#e4546930}
-.tour[data-chapter="2"] .old:before {content:'−';counter-increment:none;color:#ff8992}
-.tour[data-chapter="2"] .line-now {background:#3cceaf26}
-.tour[data-chapter="2"] .line-now:before {content:'+';color:var(--mint)}
-.tour[data-chapter="2"] .line-now ~ div,.tour[data-chapter="3"] .tour-code {visibility:hidden}
-.tour-log {height:14.5cqw;position:absolute;bottom:0;width:100%;background:#0a0f1ebd;border-top:var(--stroke);padding:0 2.6cqw}
-.console-tabs {height:4.7cqw;gap:2.6cqw;font-size:1.51cqw;color:#a9b5cd;font-weight:500}
-.tour[data-chapter="0"] .console-tabs span:first-child,.tour[data-chapter="1"] .console-tabs span:nth-child(2),.tour:is([data-chapter="2"],[data-chapter="3"]) .console-tabs span:last-child {color:white;text-decoration:underline;text-underline-offset:.82cqw;text-decoration-color:#92caff}
-.console-step {font:1.73cqw/1.57 var(--mono);color:#d0dcf3}
-.console-step em {font-style:normal;color:var(--mint)}
-.console-step .bad {color:#ff93a4}
-.tour-verification {display:none;position:absolute;inset:9cqw 10% auto;grid-template-columns:repeat(3,1fr);padding:1.6cqw 2cqw 1.4cqw;background:linear-gradient(105deg,#cee2ff13,#a285f512);border-radius:1.8cqw;box-shadow:inset 0 0 0 1px #dce5ff30}
-.tour[data-chapter="3"] .tour-verification {display:grid}
-.tour-verification svg {width:4.5cqw;height:4.5cqw;grid-area:1/1;margin-left:1cqw;align-self:center}
-.tour-verification>div:first-of-type {grid-area:1/1/2/4;padding-left:7cqw;font-size:2.1cqw}
-.tour-verification span {display:block;color:#b8c4dc;font:1.55cqw var(--mono)}
-.tour-track {display:flex;justify-content:space-between;grid-column:1/-1;background:linear-gradient(#8becdb,#73b2f6) center/100% .28cqw no-repeat;margin:1.9cqw 15% .6cqw}
-.tour-track i {width:2cqw;height:2cqw;background:var(--mint);border-radius:100%;border:.45cqw solid #24354b;box-shadow:0 0 0 1px #8becdb}
-.tour-verification small {text-align:center;font-size:1.58cqw}
-.tour-status {gap:.9cqw;border-radius:0 0 2cqw 2cqw;font-size:1.33cqw;padding:.69cqw 2.1cqw;color:#c5d4f2;background:linear-gradient(98deg,#172946,#252b47 70%,#323053)}
-.tour-controls {margin-top:20px;justify-content:flex-end;gap:8px}
+.tour-shot:after {content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff35;pointer-events:none}
+.tour-shot img {width:100%;height:auto}
+.tour-shot:nth-child(1) img {transform-origin:25% 41%}
+.tour-shot:nth-child(2) img {transform-origin:94% 70%}
+.tour-shot:nth-child(3) img {transform-origin:64% 50%}
+.tour-shot:nth-child(4) img {transform-origin:35% 67%}
+.tour-controls,.tour-controls [role=group] {display:flex;align-items:center}
+.tour-controls {margin-top:16px;justify-content:flex-end;gap:8px}
 .tour-controls [role=group] {gap:2px;margin-right:auto;border-radius:30px;background:#0b1222;padding:4px;border:var(--stroke)}
 .tour-controls [role=group] button {padding:7px 16px;font-weight:500;font-size:14px;color:var(--muted);border-radius:24px}
 .tour-controls button:hover {color:white}
@@ -133,24 +79,6 @@ footer .maker.wrap a {color:white}
  .hero-layout {padding:70px 0 35px}
  .intro p {font-size:18px}
  .hero-credit {font-size:12px}
- .tour-files,.tour-status,.tour-bar>svg,.tour-tabs span:nth-child(2),.tour-crumbs {display:none}
- .tour-window {aspect-ratio:1.39;border-radius:14px}
- .tour-workspace,.tour-pane {border-radius:0 0 3cqw 3cqw}
- .tour-bar {height:9cqw;font-size:3cqw;border-radius:3cqw 3cqw 0 0}
- .tour-ref,.tour-run {font-size:2.5cqw}
- .tour-tabs {height:7.5cqw;font-size:2.75cqw;margin-bottom:2.4cqw}
- .tour-window i {font-size:2.75cqw}
- .tour-code {font-size:3.13cqw;line-height:1.54}
- .tour-code div:before {font-size:2.84cqw;width:2.7cqw;margin-right:1.7cqw}
- .tour-log {height:20.4cqw}
- .console-tabs {font-size:2.58cqw;height:5.5cqw}
- .console-step {font-size:2.9cqw;line-height:1.48}
- .tour-verification {inset:12cqw 6% auto;padding:3.6cqw}
- .tour-verification>div:first-of-type {font-size:3.9cqw;padding-left:12cqw}
- .tour-verification span,.tour-verification small {font-size:3cqw}
- .tour-verification svg {width:8cqw;height:8cqw}
- .tour-track {margin:3cqw 15% 1.1cqw}
- .tour-track i {width:3.6cqw;height:3.6cqw}
  .tour-controls {gap:5px;margin-top:14px}
  .tour-controls [role=group] button {padding:6px 10px;font-size:13px}
  .tour-controls .round {width:32px}

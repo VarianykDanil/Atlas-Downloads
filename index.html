@@ -27,12 +27,12 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <link rel="apple-touch-icon" href="./atlas.png">
 <link rel="preload" href="./media/dawn.webp" as="image">
 <link rel="stylesheet" href="./atlas.css?v=63.1">
-<link rel="stylesheet" href="./tour.css?v=63.1">
+<link rel="stylesheet" href="./tour.css?v=63.4">
 <link rel="stylesheet" href="./performance.css?v=63.1">
-<link rel="stylesheet" href="./mosaic.css?v=63.2">
-<link rel="stylesheet" href="./mosaic-languages.css?v=63.2">
-<link rel="stylesheet" href="./mosaic-wall.css?v=63.2">
-<link rel="stylesheet" href="./mosaic-end.css?v=63.2">
+<link rel="stylesheet" href="./mosaic.css?v=63.4">
+<link rel="stylesheet" href="./mosaic-languages.css?v=63.4">
+<link rel="stylesheet" href="./mosaic-wall.css?v=63.4">
+<link rel="stylesheet" href="./mosaic-end.css?v=63.4">
 <link rel="modulepreload" href="./crystal.js?v=33.1.2">
 <link rel="modulepreload" href="./playground.js?v=63.0">
 <script type="application/ld+json">
@@ -145,71 +145,22 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 </div>
 </section>
 
-<section id="tour" aria-label="Parcels project tour" class="tour wrap">
+<section id="tour" aria-label="Atlas for Mac screenshot tour" class="tour wrap">
   <div class="tour-pin">
     <div class="tour-frame">
-      <div class="tour-window" aria-hidden="true">
-        <div class="tour-bar">
-          <i class="traffic"></i><svg class="icon"><use href="#workbench"/></svg>
-          <b>Parcels</b><span class="tour-ref"><svg class="icon"><use href="#github-workflow"/></svg>fix/free-shipping</span>
-          <span class="tour-run"><svg class="icon"><use href="#play"/></svg> Run tests</span>
-          <svg class="icon"><use href="#gh"/></svg>
-        </div>
-        <div class="tour-workspace">
-          <div class="tour-files">
-            <strong>Explorer</strong>
-            <div><svg class="icon"><use href="#next"/></svg> Parcels</div>
-            <span class="file-now"><i>py</i> delivery.py</span>
-            <span><i>py</i> cart.py</span>
-            <span><i>py</i> test_fees.py</span>
-            <span><i>#</i> README.md</span>
-            <div class="tour-git"><svg class="icon"><use href="#github-workflow"/></svg> Source control</div>
-            <span><i>py</i> delivery.py <em>M</em></span>
-          </div>
-          <div class="tour-pane">
-            <div class="tour-tabs"><span><i>py</i> delivery.py <svg class="icon"><use href="#close"/></svg></span><span><i>py</i> test_fees.py</span><svg class="icon"><use href="#workbench"/></svg></div>
-            <div class="tour-crumbs">Parcels　/　delivery.py　/　<span>delivery_fee</span></div>
-            <div class="tour-code">
-              <div><b>def</b> <strong>delivery_fee</strong>(subtotal):</div>
-              <div class="old">    <b>return</b> <em>0</em> <b>if</b> subtotal <mark>&gt;</mark> <em>5000</em> <b>else</b> <em>500</em></div>
-              <div class="line-now">    <b>return</b> <em>0</em> <b>if</b> subtotal <mark>&gt;<span class="equals">=</span></mark> <em>5000</em> <b>else</b> <em>500</em></div>
-              <div></div>
-              <div class="comment"># Free delivery from £50</div>
-              <div>cart = <em>5000</em></div>
-              <div>fee = <strong class="typing">delivery_fee</strong>(cart)</div>
-            </div>
-            <div class="tour-log">
-              <div class="console-tabs"><span>Terminal</span><span>Tests</span><span>GitHub</span></div>
-              <div class="console-step" data-screen="0">
-                <div><em>❯</em> python3 -m unittest test_fees</div>
-                <div class="bad">FAIL　 test_free_at_threshold</div>
-                <div>Expected £0.00　 ·　 Received £5.00</div>
-              </div>
-              <div class="console-step" data-screen="1">
-                <div><em>✓</em>　£49.99　　delivery fee　 £5.00</div>
-                <div><em>✓</em>　£50.00　　delivery fee　 £0.00</div>
-                <div><em>✓</em>　£50.01　　delivery fee　 £0.00</div>
-              </div>
-              <div class="console-step" data-screen="2">
-                <div><em>+</em> 1 addition　 <span class="bad">−</span> 1 deletion</div>
-                <div>Include £50 orders in free delivery</div>
-                <div><em>✓</em> Committed　 bc51d27</div>
-              </div>
-              <div class="console-step" data-screen="3">
-                <div><em>✓</em> Verified bc51d27　 ·　 3 tests passed</div>
-                <div>❯ git push origin fix/free-shipping</div>
-                <div><em>✓</em> Remote matches bc51d27</div>
-              </div>
-            </div>
-            <div class="tour-verification">
-              <svg class="icon"><use href="#gh"/></svg>
-              <div><strong>GitHub Workflow</strong><span>fix/free-shipping</span></div>
-              <div class="tour-track"><i></i><i></i><i></i></div>
-              <small>Commit</small><small>Verify</small><small>Push</small>
-            </div>
-          </div>
-        </div>
-        <div class="tour-status"><svg class="icon"><use href="#github-workflow"/></svg> fix/free-shipping <span>Ln 2, Col 29　　 UTF-8　　 Python</span></div>
+      <div class="tour-window">
+        <a href="./Workbench.png" class="tour-shot" target="_blank" rel="noopener" title="Open the original Workbench screenshot">
+          <img src="./media/screens/Workbench.webp" width="1440" height="860" loading="lazy" decoding="async" alt="Atlas Workbench showing shipping.ts beside a failed test for a £50 order">
+        </a>
+        <a href="./ActionsStudio.png" class="tour-shot" target="_blank" rel="noopener" title="Open the original GitHub Actions Studio screenshot" hidden>
+          <img src="./media/screens/ActionsStudio.webp" width="1440" height="848" loading="lazy" decoding="async" alt="GitHub Actions Studio showing a failed shipping test in Checkout CI run 248">
+        </a>
+        <a href="./ReviewStudio.png" class="tour-shot" target="_blank" rel="noopener" title="Open the original Review Studio screenshot" hidden>
+          <img src="./media/screens/ReviewStudio.webp" width="1440" height="848" loading="lazy" decoding="async" alt="Review Studio comparing two versions of shipping.py with a comment on the £50 threshold">
+        </a>
+        <a href="./GitWorkflow.png" class="tour-shot" target="_blank" rel="noopener" title="Open the original GitHub Workflow screenshot" hidden>
+          <img src="./media/screens/GitWorkflow.webp" width="1440" height="915" loading="lazy" decoding="async" alt="GitHub Workflow showing the staged delivery.py fix and the Commit, Verify and Push steps">
+        </a>
       </div>
       <div class="tour-controls">
         <div role="group" aria-label="Tour chapters"><button>Code</button><button>Test</button><button>Review</button><button>Push</button></div>
@@ -222,22 +173,22 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
   <div class="tour-steps">
     <article id="write"><div><div class="eyebrow">01　/　Code</div>
       <h2>Find the extra £5.</h2>
-      <p>Parcels promises free delivery from £50. At exactly £50 the checkout still adds a fee. Follow the failing test straight to the line that decides the price.</p>
+      <p>Orbit Checkout promises free delivery from £50. At exactly £50 it still adds a fee. Keep the failed test beside the TypeScript rule that sets the price.</p>
       <a class="textlink" href="#demo-58">Explore the workbench <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div></article>
     <article id="test"><div><div class="eyebrow">02　/　Test</div>
-      <h2>Fix it with one character.</h2>
-      <p>Change <code>&gt;</code> to <code>&gt;=</code>. Run the tests again on save. See what happens a penny below the limit, right on it and a penny above.</p>
-      <a class="textlink" href="#demo-62">Try Test Loop <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <h2>Trace the failed test.</h2>
+      <p>The build passed, but one test stopped deployment. Open run #248 in GitHub Actions Studio and follow the shipping check to the line that failed.</p>
+      <a class="textlink" href="#demo-56">Inspect the run <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div></article>
     <article id="review"><div><div class="eyebrow">03　/　Review</div>
-      <h2>Read the diff.</h2>
-      <p>Compare both versions of the rule. Stage the line you changed, check the commit message and leave unrelated edits in your working copy.</p>
-      <a class="textlink" href="#demo-52">Open Git Studio <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <h2>Does £50 count?</h2>
+      <p>Harbor Cart has the same bug in Python. Compare both versions of the rule and leave a comment on the line that excludes orders of exactly £50.</p>
+      <a class="textlink" href="#demo-54">Try Review Studio <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div></article>
     <article id="push"><div><div class="eyebrow">04　/　Push</div>
       <h2>Ship what passed.</h2>
-      <p>Atlas checks the exact commit before you push. If the branch moves, verification expires. After the push, Atlas checks the remote revision too.</p>
+      <p>In Parcels, one extra character makes the threshold inclusive. Review the staged change, commit it and run all three checks before pushing that exact commit.</p>
       <a class="textlink" href="#demo-63">Try GitHub Workflow <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div></article>
   </div>
@@ -246,15 +197,15 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <section id="features" aria-label="Explore Atlas">
   <div class="mx-intro">
     <div>
-      <h2>Make it your own</h2>
-      <p>Explore the animated examples or <a href="#playground">try a demo <span aria-hidden="true">→</span></a></p>
+      <h2>Inside Atlas for Mac</h2>
+      <p>Open a screenshot for a closer look or <a href="#playground">try a demo <span aria-hidden="true">→</span></a></p>
     </div>
     <button type="button" class="mx-motion" aria-label="Pause motion" title="Pause motion"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
   </div>
   <section id="languages" class="mosaic" aria-label="Languages and extensions">
     <noscript><a href="#completion">Explore languages</a> · <a href="#tools">Download project tools</a></noscript>
   </section>
-  <section id="wall" class="mosaic" aria-label="Animated examples of a development workflow"></section>
+  <section id="wall" class="mosaic" aria-label="Atlas workspace screenshots"></section>
   <section id="history" aria-labelledby="updates-title">
     <div class="mx-history">
       <div class="mx-byline">
@@ -342,7 +293,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
   <div class="language-copy">
     <div class="eyebrow">Member completion</div>
     <h2 id="language-title">What comes after the dot?</h2>
-    <p>Switch languages and choose a suggestion to see how the same string changes. This example uses four of Atlas’s 25 language modes.</p>
+    <p>Switch languages and choose a suggestion to see how the same string changes. Try four of the 25 built-in API libraries.</p>
     <a class="textlink" href="#demo-62">Try the completion demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
   <div class="language-stage">
@@ -387,7 +338,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 </section>
 
 <section id="showcase" aria-label="Atlas screenshots" class="wrap showcase section">
-<div class="eyebrow">Gallery　/　21 screenshots</div>
+<div class="eyebrow">Gallery　/　46 screenshots</div>
 <div class="heading"><h2>Inside Atlas.</h2><p>Browse real screenshots from the Mac app. Select an image to see the details at full size.</p></div>
 <div class="gallery">
 <div class="screen" id="screen">
@@ -513,11 +464,19 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <footer><div class="wrap"><a href="#overview" class="brand"><svg aria-hidden="true" class="icon "><use href="#logo"/></svg>Atlas</a><a href="https://github.com/VarianykDanil/Atlas-Downloads">GitHub <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases">Releases <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a><a href="#guide">Get started</a><a href="#overview">Back to top <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></div><div class="maker wrap"><span>Atlas IDE</span>Designed and built by the team at <a href="https://norynsystem.com/">Noryn System Ltd <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div></footer>
 <dialog id="mx-detail" aria-labelledby="mx-title">
   <div class="mx-focus">
-    <div class="mx-preview" aria-hidden="true" inert></div>
+    <a class="mx-preview" href="./Summit.png" target="_blank" rel="noopener" aria-label="Open the original screenshot in a new tab">
+      <img alt="">
+    </a>
     <div class="mx-notes">
-      <button type="button" aria-label="Close example" data-close autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
-      <h2 id="mx-title"></h2>
+      <button type="button" aria-label="Close screenshot" data-close autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <div class="mx-position">
+        <button class="mx-prev" aria-label="Previous Atlas screenshot"><svg class="icon flip" aria-hidden="true"><use href="#next"/></svg></button>
+        <span></span>
+        <button class="mx-next" aria-label="Next Atlas screenshot"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+      <h2 id="mx-title" aria-live="polite"></h2>
       <p><span></span> <a href="#playground">Try the demo <span aria-hidden="true">→</span></a></p>
+      <a class="mx-original" target="_blank" rel="noopener">View original PNG <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
     </div>
   </div>
 </dialog>
@@ -536,7 +495,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <a href="#verify" id="check-link">Checksum and installation steps <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
 </dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="./mosaic.js?v=63.2"></script>
-<script type="module" src="./preview.js?v=63.2"></script>
+<script type="module" src="./mosaic.js?v=63.4"></script>
+<script type="module" src="./preview.js?v=63.4"></script>
 </body>
 </html>
