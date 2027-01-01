@@ -1,7 +1,7 @@
 import {screens, loadScreen} from './mosaic-screens.js?v=63.4'
 import {mountLanguages} from './mosaic-languages.js?v=63.4'
 import {mountWall} from './mosaic-wall.js?v=63.5'
-import {mountEnd} from './mosaic-end.js?v=68.0'
+import {mountEnd} from './mosaic-end.js?v=69.0'
 
 const page = document.documentElement
 const features = document.getElementById('features')

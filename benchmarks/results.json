@@ -1,6 +1,48 @@
 {
   "tests": [
     {
+      "id": "first-mac",
+      "group": "Fresh index",
+      "name": "Mac · filename search",
+      "version": "RC 25",
+      "atlas": 9.7872915,
+      "other": 20.4119995,
+      "p95": 11.668041,
+      "otherP95": 23.979084,
+      "baseline": "VS Code file API",
+      "unit": "ms",
+      "detail": "Atlas rebuilt its index of 20,000 files for each search. All 240 queries returned the expected paths. Atlas took less time in 240 pairs. The first query took 13.87 ms in Atlas and 41.76 ms in VS Code. Atlas ran first with both processes open.",
+      "source": "./benchmarks/rc25.json"
+    },
+    {
+      "id": "first-windows",
+      "group": "Fresh index",
+      "name": "Windows · filename search",
+      "version": "RC 25",
+      "atlas": 27.1905,
+      "other": 76.7973,
+      "p95": 40.3327,
+      "otherP95": 134.56,
+      "baseline": "VS Code file API",
+      "unit": "ms",
+      "detail": "Atlas rebuilt its index of 20,000 files for each search. All 240 queries returned the expected paths. Atlas took less time in 237 pairs. The first query took 379.60 ms in Atlas and 254.66 ms in VS Code. Atlas ran first with both processes open.",
+      "source": "./benchmarks/rc25-windows.json"
+    },
+    {
+      "id": "first-linux",
+      "group": "Fresh index",
+      "name": "Linux · filename search",
+      "version": "RC 25",
+      "atlas": 18.472069,
+      "other": 21.579368000000002,
+      "p95": 21.667371,
+      "otherP95": 30.086607,
+      "baseline": "VS Code file API",
+      "unit": "ms",
+      "detail": "Atlas rebuilt its index of 20,000 files for each search. All 240 queries returned the expected paths. Atlas took less time in 232 pairs. The first query took 81.66 ms in Atlas and 150.17 ms in VS Code. Atlas ran first with both processes open.",
+      "source": "./benchmarks/rc25-linux.json"
+    },
+    {
       "id": "first-local",
       "group": "Project search",
       "name": "First filename search",

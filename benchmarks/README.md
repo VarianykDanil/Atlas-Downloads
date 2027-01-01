@@ -1,10 +1,40 @@
 # Atlas performance measurements
 
-[Explore the timings on the website](https://atlas.norynsystem.com/#performance) · [Download the chart data](results.json)
+[Explore the timings on the website](https://atlas.norynsystem.com/#performance) · [Download the chart data](results.json?v=69.0)
 
-The Atlas team at Noryn System Ltd measured individual operations on one Apple M3 Pro Mac with 18 GiB of memory, macOS 27.3.1 and VS Code 1.148.0. These results describe specific release candidates. They cannot establish overall IDE speed, speed on other hardware or the time from a physical keypress to a visible change.
+Noryn System Ltd measured individual Atlas operations. Each comparison uses the same machine for both tools. Hardware and load differ across platforms and runs, so these timings describe the named task on that system.
 
-Each row gives the **median / 95th percentile in milliseconds** with warm-ups excluded where used. Lower times mean less waiting. For the 30-run tests, the median averages samples 15 and 16 in sorted order. The 95th percentile is sample 29 of 30. A dash indicates a standalone Atlas timing. The website uses the recorded precision before rounding for display.
+Times are **median / 95th percentile in milliseconds** unless otherwise indicated. Lower is faster. We exclude warm-ups where used and take the nearest rank for p95. A dash indicates a standalone Atlas timing. The website calculates the dial from unrounded values.
+
+## RC 25 filename search
+
+We searched a folder of 20,000 TypeScript files in 100 package directories. Atlas rebuilt its inventory on every query. The first pair shows the single first request in each process. The median and p95 include that pair and 239 more.
+
+| Platform | Atlas median / p95 | VS Code median / p95 | Atlas finished sooner | First pair, Atlas / VS Code | Data |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [Mac](https://atlas.norynsystem.com/#performance/first-mac) | 9.787 / 11.668 | 20.412 / 23.979 | 240 / 240 | 13.874 / 41.764 | [Raw samples](rc25.json) |
+| [Windows](https://atlas.norynsystem.com/#performance/first-windows) | 27.191 / 40.333 | 76.797 / 134.560 | 237 / 240 | 379.605 / 254.663 | [Raw samples](rc25-windows.json) |
+| [Linux](https://atlas.norynsystem.com/#performance/first-linux) | 18.472 / 21.667 | 21.579 / 30.087 | 232 / 240 | 81.659 / 150.174 | [Raw samples](rc25-linux.json) |
+
+The first Windows query took longer in Atlas even though its median was lower. On Linux, Atlas had a lower median and a lower p95. Each first pair ran Atlas first. A single pair cannot establish typical first-request latency.
+
+We compared the full matching relative paths against the expected paths on every query. Atlas returned matches in process. VS Code returned URIs through the extension API `workspace.findFiles`. All answers matched, including queries without results. We alternated order across 30 rounds of eight queries, with no warm-ups. Both processes stayed open. Filesystem caches could be warm. The tests exclude app launch, ranking, interface rendering and network access.
+
+The Mac used an Apple M3 Pro with 18 GiB of memory, macOS 27.3.1 and VS Code 1.148.0. Separate GitHub-hosted x64 runners used Windows Server 2025 and Ubuntu 24.04 with VS Code 1.151.1. Earlier releases on this page were measured on the Mac.
+
+The Linux row uses the build that scans entries in batches and reuses lowercase path strings. In an [earlier Linux run](rc25-linux-initial.json), Atlas took 25.121 ms at the median and VS Code took 23.233 ms. The two runs used separate virtual machines, so differences may also reflect runner performance.
+
+The [first Mac run](rc25-first-run.json) had an Atlas median of 10.38 ms. In consecutive runs, [RC 24](rc25-previous.json) took 10.09 ms and [RC 25](rc25.json) took 9.79 ms. Background work varied across runs.
+
+### Reusing a filename index
+
+After the fresh phase, Windows and Linux reused the final Atlas index for another 240 queries. VS Code ran the file API again. The JavaScript control filtered a preloaded list inside the extension host. The JavaScript control had the lowest median on both systems. The raw samples include its one-time listing and preparation costs.
+
+| Platform | Atlas median / p95 | VS Code file API median / p95 | JavaScript cache median / p95 |
+| --- | ---: | ---: | ---: |
+| [Mac, separate run](rc25-cached.json) | 0.284 / 0.371 | 19.839 / 24.092 | 0.481 / 0.636 |
+| Windows | 3.825 / 4.446 | 67.871 / 84.178 | 0.785 / 0.985 |
+| Linux | 2.006 / 2.177 | 21.102 / 28.208 | 0.445 / 0.590 |
 
 ## First filename search
 

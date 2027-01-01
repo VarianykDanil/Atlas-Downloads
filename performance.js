@@ -70,7 +70,7 @@ export async function dashboard({motion,toast}){
   const lines=[...panel.querySelectorAll('.timing')]
   const table=get('tbody')
   const all=get('#bench-all')
-  const response=await fetch(new URL('./benchmarks/results.json?v=68.0',import.meta.url))
+  const response=await fetch(new URL('./benchmarks/results.json?v=69.0',import.meta.url))
   if(!response.ok)throw new Error('Benchmark data unavailable')
   const {tests}=await response.json()
   const featured=tests[0]
@@ -128,10 +128,12 @@ export async function dashboard({motion,toast}){
       groups.set(item.group,group)
       select.append(group)
     }
-    groups.get(item.group).append(new Option(item.name,item.id))
+    // Keep both historical filename runs distinguishable in the selector and table.
+    const name=item.id==='first-local'||item.id==='first-paths'?item.name+' · '+item.version:item.name
+    groups.get(item.group).append(new Option(name,item.id))
     const row=table.insertRow()
     const key=document.createElement('button')
-    key.textContent=item.name
+    key.textContent=name
     key.onclick=()=>{
       choose(item)
       select.focus({preventScroll:true})

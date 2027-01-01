@@ -260,7 +260,7 @@ function questions(){
   let count=0
   for(const answer of answers){
     const match=!term || answer.textContent.toLowerCase().includes(term)
-    answer.hidden=!match || (!term && !expanded && count>=6)
+    answer.hidden=!match || (!term && !expanded && count>=7)
     if(match)count++
   }
   none.hidden=!!count
@@ -297,7 +297,7 @@ privacyLink()
 
 tour(motion)
 languages(motion)
-import('./performance.js?v=68.0').then(module=>module.dashboard({motion,toast})).catch(()=>{
+import('./performance.js?v=69.0').then(module=>module.dashboard({motion,toast})).catch(()=>{
   // The static benchmark and full methods link remain available offline.
   one('.instruments').hidden=true
   one('.bench-fallback').hidden=false
