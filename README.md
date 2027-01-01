@@ -2,15 +2,15 @@
 
 [Atlas IDE](https://atlas.norynsystem.com/) is a local code editor for macOS, Windows and Linux by [Noryn System Ltd](https://norynsystem.com/about#new-software). [Compare desktop features](https://atlas.norynsystem.com/#desktop-features) or [see Atlas vs VS Code benchmarks](https://atlas.norynsystem.com/#performance) for all three platforms. The tour and workflow guides below show the Mac edition.
 
-[**Open Atlas Web**](https://atlas.norynsystem.com/web/) · [**Choose your download**](https://atlas.norynsystem.com/#installation) · [Release files](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.30) · [Tour Atlas for Mac](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground)
+[**Open Atlas Web**](https://atlas.norynsystem.com/web/) · [**Choose your download**](https://atlas.norynsystem.com/#installation) · [Release files](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.31) · [Tour Atlas for Mac](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground)
 
-**Developer preview 2.0 RC 30** · Each setup asks before downloading the app. Pick a single installation method for your system. GitHub’s automatic source archives contain this website.
+**Developer preview 2.0 RC 31** · Each setup asks before downloading the app. Pick a single installation method for your system. GitHub’s automatic source archives contain this website.
 
 | Desktop | Setup | Other formats | SHA-256 |
 |---|---|---|---|
-| Apple silicon · macOS 26+ | [Mac Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.30/Atlas-Setup.dmg) | [Offline launcher](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.30/Atlas-Launcher.dmg) | [Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.30/Atlas-Setup.dmg.sha256) · [Offline](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.30/Atlas-Launcher.dmg.sha256) |
-| Windows 10/11 x64 · .NET Framework 4.8+ | [Windows Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.30/Atlas-Setup.exe) | [Portable ZIP](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.30/Atlas-Windows-x64.zip) | [Windows](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.30/Atlas-Windows.sha256) |
-| Linux · GTK 3 and Python 3.10+ | [Linux Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.30/Atlas-Setup-Linux.py) | [Debian / Ubuntu](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.30/Atlas-Linux.deb) · [Portable](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.30/Atlas-Linux.tar.gz) | [Linux](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.30/Atlas-Linux.sha256) |
+| Apple silicon · macOS 26+ | [Mac Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.31/Atlas-Setup.dmg) | [Offline launcher](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.31/Atlas-Launcher.dmg) | [Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.31/Atlas-Setup.dmg.sha256) · [Offline](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.31/Atlas-Launcher.dmg.sha256) |
+| Windows 10/11 x64 · .NET Framework 4.8+ | [Windows Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.31/Atlas-Setup.exe) | [Portable ZIP](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.31/Atlas-Windows-x64.zip) | [Windows](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.31/Atlas-Windows.sha256) |
+| Linux · GTK 3 and Python 3.10+ | [Linux Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.31/Atlas-Setup-Linux.py) | [Debian / Ubuntu](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.31/Atlas-Linux.deb) · [Portable](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.31/Atlas-Linux.tar.gz) | [Linux](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.31/Atlas-Linux.sha256) |
 
 **Atlas Web** works without an installer or account. Use **Settings → Import** to choose appearance settings from a desktop or web profile. Export saves a web-only settings file. Open a file or folder, use F1 to search commands and review changes before saving. Only appearance, editor settings and explicitly saved search presets persist in the browser. Where direct file access is unavailable, download a copy. Keep the page open until you have saved your work. The browser editor accepts UTF-8 files up to 2 MiB and does not execute project code. [Third-party notices](web/NOTICE.txt).
 
@@ -24,9 +24,9 @@ Preview replacements across files, select individual matches and save when ready
 
 [Download the Summit example](https://atlas.norynsystem.com/Summit.atlas-profile.json) · [Mac preview](PortableWorkspace.png) · [Linux preview](LinuxProfile.png)
 
-**Project search measured on RC 26** · Search while Atlas scans a folder. Save matching options, page through results and pick up renamed files. Windows and Linux project text search prefers your unsaved edits. [Compare all three](benchmarks/README.md#rc-26-first-search).
+**First filename search on RC 31** · Search while Atlas scans a folder. Save matching options, page through results and pick up renamed files. Windows and Linux project text search prefers your unsaved edits. [Compare all three](benchmarks/README.md#rc-31-first-search).
 
-**Mac recovery** · To return to RC 29 from the exact RC 30 preview, quit Atlas. In the RC 30 offline launcher, choose **Restore RC29…**, select the original Mac ZIP from the [preceding release](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.29) and review the separate confirmation. Preserve your project backups. The launcher verifies the archive, keeps RC 30 as a ZIP and swaps the app in place.
+**Mac recovery** · To return to RC 30 from the exact RC 31 preview, quit Atlas. In the RC 31 offline launcher, choose **Restore RC30…**, select the original Mac ZIP from the [preceding release](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.30) and review the separate confirmation. Preserve your project backups. The launcher verifies the archive, keeps RC 31 as a ZIP and swaps the app in place.
 
 **Checkout Replay on Mac** · Open **Runtime Explorer → Replay**. Calculate the total for a £50 Metro basket. Follow the extra £4.95 through a local request, Python and SQLite. **Test fix** replays the bundled checkout with the corrected threshold. [See the comparison](CheckoutReplay.png).
 
@@ -38,7 +38,20 @@ In **Workspace → Parallel Experiments**, compare your hand-written fix with a 
 
 ![Atlas Home with a customizable set of developer tools](Home.png)
 
-[Compare desktop capabilities](https://atlas.norynsystem.com/#desktop-features) · All three desktops support task profiles and command-line debugging. Mac also includes graphical debugging and the full GitHub workflow. Windows and Linux users can commit and push using the Git CLI.
+[Compare desktop capabilities](https://atlas.norynsystem.com/#desktop-features) · All three desktops support task profiles, single-test Python debugging and terminal coverage reports. Mac also includes graphical debugging and the full GitHub workflow. Windows and Linux users can commit and push using the Git CLI.
+
+## Test at Cursor on macOS, Windows and Linux
+
+[Download Checkout](Checkout75.zip) · [Step-by-step guide](https://atlas.norynsystem.com/#test-at-cursor)
+
+Checkout charges £4.95 shipping at the exact £50 free-shipping threshold. Debug just that case and check the fix without running the whole suite.
+
+1. Use Python 3.9+ on Mac and Windows, or Python 3.10+ on Linux. Windows needs Windows 10 version 1809 or later with a real `python.exe` on PATH outside the project. Open the extracted Checkout folder. Review and approve `Checkout.atlas-tasks.json` under [task profiles](https://atlas.norynsystem.com/#task-profiles). The built-in unittest runner uses the profile’s interpreter, working directory and environment. Only launch code you trust.
+2. In `test_shipping.py` click the play marker beside line 8. The keyboard shortcut inside a test is **Shift+Command+U** on Mac, **Ctrl+Shift+U** on Windows or **Ctrl+Alt+Shift+U** on Linux.
+3. Check that the panel shows `Checkout.test_threshold`. Set the breakpoint to **12** and watch `mode,total,fee`. Choose **Debug Test**, review the launch and inspect the 495-pence fee before the assertion. Enter `c` in the terminal to see the failure and coverage.
+4. In `shipping.py` change `pence > 5000` to `pence >= 5000` and save. Select **Rerun Test** under **Run** on Mac, in the Windows task dock or in **Workspace & Components** on Linux. The same case should pass, with line 6 now covered. The regular **Test** action also checks £49.99 and £50.01.
+
+Select a saved UTF-8 Python unittest file up to 2 MiB in the main project. The debugger supports one breakpoint in the selected method and up to 16 watches using names or dotted attributes. Review the output before sharing it. Locals and watch values can contain private data.
 
 ## Language Intelligence on three desktops
 
@@ -50,15 +63,29 @@ Use Command Line Tools with Python on Mac, a trusted Python 3.9+ installation on
 
 ### Warm TSX completion
 
-We tested two files on each system, alternating which provider ran first. Both providers returned the four expected labels and edits in all 180 pairs. The table shows median response times in milliseconds, with 30 pairs per case. Follow the system links for raw samples.
+Atlas RC 31 answered sooner in all 180 warm pairs. Both tools returned the four expected labels and insertion edits. Each cell shows median milliseconds over 30 pairs per system and file. Follow the system links for the raw requests.
 
 | System | Atlas | VS Code 1.148.0 | Atlas with 128 extra declarations | VS Code with 128 extra declarations |
 | --- | ---: | ---: | ---: | ---: |
-| [Mac M3 Pro](benchmarks/rc30.json) | 0.67 | 8.67 | 3.37 | 11.32 |
-| [Windows Server 2025 x64](benchmarks/rc30-windows.json) | 0.81 | 17.21 | 5.38 | 25.05 |
-| [Ubuntu 24.04 x64](benchmarks/rc30-linux.json) | 0.78 | 23.46 | 5.56 | 35.36 |
+| [Mac M3 Pro](benchmarks/rc31-mac-completion.json) | 0.38 | 6.15 | 1.55 | 12.53 |
+| [Windows Server 2025 x64](benchmarks/rc31-windows-completion.json) | 0.78 | 15.83 | 1.96 | 21.23 |
+| [Ubuntu 24.04 x64](benchmarks/rc31-linux-completion.json) | 1.45 | 42.05 | 2.73 | 38.69 |
 
-Each request followed a dot on an imported object. We changed the alias, saved the file and let the TypeScript service settle for 120 ms before timing the two requests. We timed the Atlas worker response and the VS Code completion command. The tests exclude startup, typing and popup rendering. Windows and Linux ran on separate hosted machines. These results only apply to this workload.
+We changed the import alias, saved the file and waited 120 ms before asking for members after a dot. We timed the Atlas worker and VS Code completion command, alternating which ran first. We excluded drawing suggestions and one warm-up per file.
+
+**The first request was slower in Atlas on Mac and Windows.** The initial Mac warm-up took 14.49 ms in Atlas and 11.18 ms in VS Code. On Windows it took 3,015.65 ms and 69.01 ms respectively. VS Code had already generated a document outline when the Atlas worker started. [See the warm-ups, p95 and test setup](benchmarks/README.md#rc-31-tsx-completion).
+
+### First filename search
+
+Atlas RC 31 completed the first query sooner than VS Code 1.148.0 in all 90 fresh process pairs. Both tools found all 1,000 paths containing `router` among 20,000 generated files. These are median milliseconds from query to full results with OS caches retained. Process launch and screen rendering were outside the timer.
+
+| System | Atlas | VS Code file API |
+| --- | ---: | ---: |
+| [Mac M3 Pro](benchmarks/rc31-mac-search.json) | 13.29 | 47.22 |
+| [Windows Server 2025 x64](benchmarks/rc31-windows-search.json) | 31.21 | 659.39 |
+| [Ubuntu 24.04 x64](benchmarks/rc31-linux-search.json) | 26.93 | 413.79 |
+
+[Compare first-batch and full-result timings](benchmarks/README.md#rc-31-first-search). These figures cover one filename query. Text search has [separate results](https://atlas.norynsystem.com/#performance).
 
 ## Run the same project on three desktops
 
@@ -123,7 +150,7 @@ Only run software you trust. Compare the file’s SHA-256 with the release check
 Open **Atlas-Setup.dmg**, double-click **Atlas Setup**, then choose **Download Atlas**. Choose **Install & Open** to install to `~/Applications/Atlas.app`. For an upgrade, quit Atlas first and choose **Update & Open**. Eject the disk image after opening the app. The offline launcher includes the app. Mac builds are ad hoc signed without Apple notarization and macOS may block them. [Apple’s guidance](https://support.apple.com/en-us/102445).
 
 ```text
-3a19fe5cad1e0bbd2d04ff8c2ef380dbea03dde9e372c7d6355e1098bad8f33d  Atlas-Setup.dmg
+05f9caf56c413e374f062d11112b029d9e0c1429936009acd0e2fae830c7df1f  Atlas-Setup.dmg
 ```
 
 ### Windows
@@ -591,7 +618,7 @@ This repository hosts the download page and desktop previews. The Mac app includ
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.30` accompanies the desktop previews `v2.0.0-rc.30`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.31` accompanies the desktop previews `v2.0.0-rc.31`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 

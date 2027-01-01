@@ -255,7 +255,7 @@ more.className='textlink'
 const none=document.createElement('p')
 none.textContent='No matching questions. Try a different search.'
 one('.questions').append(none,more)
-const initialQuestionCount=7
+const initialQuestionCount=8
 let expanded=false
 function questions(){
   const term=query.value.trim().toLowerCase()
@@ -290,7 +290,7 @@ function revealQuestion(answer) {
 }
 one('.me-privacy')?.addEventListener('click',()=>revealQuestion(one('#privacy')))
 function questionLink(){
-  if(!['#privacy','#portable-workspace','#safe-editing','#task-profiles','#desktop-features','#language-intelligence'].includes(location.hash))return
+  if(!['#privacy','#portable-workspace','#safe-editing','#task-profiles','#desktop-features','#language-intelligence','#test-at-cursor'].includes(location.hash))return
   const answer=one(location.hash)
   revealQuestion(answer)
   answer.scrollIntoView({block:'center'})
@@ -300,7 +300,7 @@ questionLink()
 
 tour(motion)
 languages(motion)
-import('./performance.js?v=74.2').then(module=>module.dashboard({motion,toast,desktop})).catch(()=>{
+import('./performance.js?v=75.1').then(module=>module.dashboard({motion,toast,desktop})).catch(()=>{
   // The static benchmark and full methods link remain available offline.
   one('.instruments').hidden=true
   one('.bench-fallback').hidden=false

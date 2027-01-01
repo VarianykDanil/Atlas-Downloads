@@ -1,10 +1,52 @@
 # Atlas performance measurements
 
-[Explore the timings on the website](https://atlas.norynsystem.com/#performance) · [Download the chart data](results.json?v=74.1)
+[Explore the timings on the website](https://atlas.norynsystem.com/#performance) · [Download the chart data](results.json?v=75.1)
 
 Noryn System Ltd measured individual Atlas operations. Each comparison uses the same machine for both tools. Hardware and load differ across platforms and runs, so these timings describe the named task on that system.
 
 Times are **median / 95th percentile in milliseconds** unless otherwise indicated. Lower is faster. We exclude warm-ups where used and take the nearest rank for p95. A dash indicates a standalone Atlas timing. The website calculates the dial from unrounded values.
+
+## RC 31 TSX completion
+
+Atlas returned suggestions sooner than VS Code 1.148.0 in all 180 **warm** requests. Both providers returned the same four expected names and made the correct insertion edits in every pair. The initial warm-up was slower in Atlas on Mac and Windows.
+
+We tested two TSX files on each system. The larger one adds 128 declarations to the same example. Each cell shows the median / p95 response time in milliseconds across 30 measured pairs. Follow the system links for the individual requests, including the excluded warm-ups.
+
+| System | Small file · Atlas | Small file · VS Code | Larger file · Atlas | Larger file · VS Code |
+|---|---:|---:|---:|---:|
+| [macOS 27.3.1 · M3 Pro](rc31-mac-completion.json) | 0.38 / 0.63 | 6.15 / 11.54 | 1.55 / 1.90 | 12.53 / 16.60 |
+| [Windows Server 2025 · x64](rc31-windows-completion.json) | 0.78 / 3.21 | 15.83 / 35.10 | 1.96 / 3.28 | 21.23 / 38.47 |
+| [Ubuntu 24.04 · x64](rc31-linux-completion.json) | 1.45 / 4.76 | 42.05 / 410.02 | 2.73 / 8.34 | 38.69 / 61.76 |
+
+We changed the imported names, saved the file, waited 120 ms and requested members after a dot. The providers took turns going first. We timed the Atlas language worker through its decoded response and the VS Code completion command through its reply from the bundled TypeScript 6.0.3 provider. These figures exclude typing, the 120 ms wait and drawing suggestions. Windows and Linux used separate GitHub-hosted machines.
+
+### The first completion request
+
+The harness excluded one warm-up per file. The first warm-up used the small file. VS Code had already produced a document outline before the test started the Atlas worker. These single observations include different amounts of initialization, so they cannot establish typical cold-start latency.
+
+| System | First warm-up · Atlas | First warm-up · VS Code |
+|---|---:|---:|
+| Mac | 14.49 ms | 11.18 ms |
+| Windows | 3,015.65 ms | 69.01 ms |
+| Linux | 14.64 ms | 63.90 ms |
+
+The Windows app now starts the worker when you open a supported file with automatic dot suggestions on. In a separate Windows app test, typing the first dot in the TSX sample took 91 ms to show a selectable suggestion. This single measurement includes drawing the popup. It has no paired VS Code result.
+
+The Linux small-file median for Atlas rose from 0.78 ms in RC 30 to 1.45 ms here. The VS Code median also rose, from 23.46 ms to 42.05 ms. Runner load can change between tests, so these runs alone cannot isolate the effect of a code change.
+
+## RC 31 first search
+
+We queried each tool once per fresh process, with no warm-up queries. Each pair searched for `router` among the same 20,000 generated files. Both tools returned all 1,000 expected paths in all 90 pairs. The operating system retained its filesystem cache. We alternated which tool ran first.
+
+| System | Atlas | VS Code file API | Atlas finished first | Atlas first batch |
+|---|---:|---:|---:|---:|
+| [Mac · M3 Pro](rc31-mac-search.json) | 13.29 / 20.11 | 47.22 / 71.87 | 30/30 | 1.25 / 2.28 |
+| [Windows Server 2025 · x64](rc31-windows-search.json) | 31.21 / 51.14 | 659.39 / 1,203.00 | 30/30 | 10.46 / 17.73 |
+| [Ubuntu 24.04 · x64](rc31-linux-search.json) | 26.93 / 28.68 | 413.79 / 673.56 | 30/30 | 0.94 / 0.97 |
+
+The paired columns measure milliseconds from query to full results. Atlas ran its production filename lookup in a probe. VS Code 1.148.0 ran `workspace.findFiles` in its extension host. The last column measures when Atlas first had a matching batch available. We excluded process launch, editor startup and screen rendering. These tests cover one filename query. They do not measure searching file contents or whole-editor speed.
+
+The first Windows pair took 353.37 ms in Atlas and 865.71 ms in VS Code. That sample is included. Atlas’s Mac and Linux medians were higher than the earlier RC 26 values of 11.05 ms and 26.23 ms. The Windows median was lower than the earlier 40.46 ms. The timing comparisons against VS Code use the same machine within each pair. Runs on different dates have different conditions.
 
 ## RC 30 TSX completion
 
