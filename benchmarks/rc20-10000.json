@@ -1,0 +1,274 @@
+{
+  "phase": 64,
+  "benchmark": "Read and normalize JSONC shortcuts",
+  "entries": 10000,
+  "trialsPerProvider": 40,
+  "warmupPairs": 10,
+  "fixtureSha256": "076776f4b31d02e170b2f87ae5f3ceea7e72fa0d5abc89ebb6d7e55ecea55f3d",
+  "fixtureBytes": 737783,
+  "vscodeParserCommit": "661626d0e72f97806550790a98fb87116c9db825",
+  "parserSha256": "2d1329fe86d697372603d256d174d5c87b7e96034e12626a1833511f949fbca1",
+  "typescript": "6.0.3",
+  "node": "v26.8.1",
+  "swift": "Apple Swift version 6.3.1 (swiftlang-6.3.1.1.2 clang-2100.0.123.102)",
+  "os": "27.3.1",
+  "hardware": "Apple M3 Pro",
+  "memoryBytes": 19327352832,
+  "power": "Now drawing from 'AC Power'",
+  "summary": {
+    "atlasMs": {
+      "median": 5.923542,
+      "p95": 6.292167
+    },
+    "vscodeParseMs": {
+      "median": 7.8841874999999995,
+      "p95": 8.49975
+    },
+    "vscodeNormalizedMs": {
+      "median": 9.032583500000001,
+      "p95": 9.699709
+    }
+  },
+  "trials": [
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.863875,
+      "vscodeParseMs": 7.918916,
+      "vscodeNormalizedMs": 9.151166
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.898625,
+      "vscodeNormalizedMs": 9.053917,
+      "atlasMs": 6.121875
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.965084,
+      "vscodeParseMs": 8.154417,
+      "vscodeNormalizedMs": 9.364292
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 8.390625,
+      "vscodeNormalizedMs": 9.699709,
+      "atlasMs": 6.292167
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 6.390959,
+      "vscodeParseMs": 8.269791,
+      "vscodeNormalizedMs": 9.484833
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 9.893625,
+      "vscodeNormalizedMs": 11.086709,
+      "atlasMs": 6.0105
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.999416,
+      "vscodeParseMs": 9.159666,
+      "vscodeNormalizedMs": 10.332708
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 8.006375,
+      "vscodeNormalizedMs": 9.146084,
+      "atlasMs": 7.2185
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 6.090166,
+      "vscodeParseMs": 8.23925,
+      "vscodeNormalizedMs": 9.501584
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.970875,
+      "vscodeNormalizedMs": 9.12975,
+      "atlasMs": 5.923167
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.963208,
+      "vscodeParseMs": 8.49975,
+      "vscodeNormalizedMs": 9.661792
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 8.017375,
+      "vscodeNormalizedMs": 9.164333,
+      "atlasMs": 6.030208
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.859041,
+      "vscodeParseMs": 8.0235,
+      "vscodeNormalizedMs": 9.158083
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.816958,
+      "vscodeNormalizedMs": 8.975041,
+      "atlasMs": 6.016083
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.923917,
+      "vscodeParseMs": 7.850792,
+      "vscodeNormalizedMs": 9.010667
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.734541,
+      "vscodeNormalizedMs": 8.893375,
+      "atlasMs": 6.020791
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.8995,
+      "vscodeParseMs": 7.824042,
+      "vscodeNormalizedMs": 8.970875
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.734792,
+      "vscodeNormalizedMs": 8.869958,
+      "atlasMs": 5.959125
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.882,
+      "vscodeParseMs": 7.845334,
+      "vscodeNormalizedMs": 9.020667
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.931917,
+      "vscodeNormalizedMs": 9.124958,
+      "atlasMs": 5.975416
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.932042,
+      "vscodeParseMs": 7.923334,
+      "vscodeNormalizedMs": 9.083667
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.859416,
+      "vscodeNormalizedMs": 9.004333,
+      "atlasMs": 6.066458
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.926416,
+      "vscodeParseMs": 7.88975,
+      "vscodeNormalizedMs": 9.04925
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.8875,
+      "vscodeNormalizedMs": 9.078708,
+      "atlasMs": 5.879
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.971917,
+      "vscodeParseMs": 8.008625,
+      "vscodeNormalizedMs": 9.16525
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.805667,
+      "vscodeNormalizedMs": 8.958917,
+      "atlasMs": 5.842292
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.811375,
+      "vscodeParseMs": 7.768875,
+      "vscodeNormalizedMs": 8.953042
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.698333,
+      "vscodeNormalizedMs": 8.869625,
+      "atlasMs": 5.921
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.839625,
+      "vscodeParseMs": 7.770334,
+      "vscodeNormalizedMs": 8.911334
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.809584,
+      "vscodeNormalizedMs": 8.975959,
+      "atlasMs": 5.851167
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.824083,
+      "vscodeParseMs": 7.797834,
+      "vscodeNormalizedMs": 8.950375
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.837291,
+      "vscodeNormalizedMs": 8.98975,
+      "atlasMs": 5.857417
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.9055,
+      "vscodeParseMs": 7.767,
+      "vscodeNormalizedMs": 8.90025
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.644708,
+      "vscodeNormalizedMs": 8.772417,
+      "atlasMs": 5.848167
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.942791,
+      "vscodeParseMs": 7.851792,
+      "vscodeNormalizedMs": 9.022042
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.852042,
+      "vscodeNormalizedMs": 8.984667,
+      "atlasMs": 5.869708
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.837792,
+      "vscodeParseMs": 7.80425,
+      "vscodeNormalizedMs": 8.94925
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.940542,
+      "vscodeNormalizedMs": 9.137542,
+      "atlasMs": 5.890208
+    },
+    {
+      "atlasFirst": true,
+      "atlasMs": 5.896583,
+      "vscodeParseMs": 7.891833,
+      "vscodeNormalizedMs": 9.043125
+    },
+    {
+      "atlasFirst": false,
+      "vscodeParseMs": 7.880875,
+      "vscodeNormalizedMs": 9.015375,
+      "atlasMs": 5.820958
+    }
+  ]
+}

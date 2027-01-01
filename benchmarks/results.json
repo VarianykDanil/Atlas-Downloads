@@ -15,6 +15,34 @@
       "source": "./benchmarks/rc19.json"
     },
     {
+      "id": "shortcuts",
+      "group": "Profile import",
+      "name": "Read 1,024 shortcuts",
+      "version": "RC 20",
+      "atlas": 0.6627295,
+      "other": 0.8506875,
+      "p95": 0.695708,
+      "otherP95": 0.935834,
+      "baseline": "VS Code parser in Node.js",
+      "unit": "ms",
+      "detail": "Read and parse a local file of 1,024 shortcuts in 40 warm trials. Excludes mapping, review and application.",
+      "source": "./benchmarks/rc20-1024.json"
+    },
+    {
+      "id": "shortcuts-stress",
+      "group": "Profile import",
+      "name": "Read 10,000 shortcuts",
+      "version": "RC 20",
+      "atlas": 5.923542,
+      "other": 7.8841874999999995,
+      "p95": 6.292167,
+      "otherP95": 8.49975,
+      "baseline": "VS Code parser in Node.js",
+      "unit": "ms",
+      "detail": "Read and parse a local file of 10,000 shortcuts in 40 warm trials. Excludes mapping, review and application. The preview limit is 1,024 shortcuts.",
+      "source": "./benchmarks/rc20-10000.json"
+    },
+    {
       "id": "branch-cached",
       "group": "Git",
       "name": "Cached branch filter",
@@ -447,6 +475,20 @@
       "unit": "ms",
       "detail": "Delete one character in a 1 MiB file open in three panes. Allow 40 ms before each edit. Timing covers the native edit in a debug build, before drawing.",
       "source": "https://github.com/VarianykDanil/Atlas-Downloads/blob/main/benchmarks/README.md#three-editor-panes"
+    },
+    {
+      "id": "log-jump",
+      "group": "Large files",
+      "name": "Jump to line 624,003",
+      "version": "RC 20",
+      "atlas": 16.7309375,
+      "other": 76.2062085,
+      "p95": 17.322375,
+      "otherP95": 77.151417,
+      "baseline": "Atlas RC 19",
+      "unit": "ms",
+      "detail": "Read a 32 KiB page at line 624,003 in a 100 MiB LF log. Both readers ran 30 times with warm caches. Excludes drawing.",
+      "source": "./benchmarks/rc20-log.json"
     },
     {
       "id": "viewer",

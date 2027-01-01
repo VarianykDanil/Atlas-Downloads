@@ -4,7 +4,22 @@
 
 The Atlas team at Noryn System Ltd measured individual operations on one Apple M3 Pro Mac with 18 GiB of memory, macOS 27.3.1 and VS Code 1.148.0. These results describe specific release candidates. They cannot establish overall IDE speed, speed on other hardware or the time from a physical keypress to a visible change.
 
-Each row gives the **median / 95th percentile in milliseconds** after an excluded warm-up. Lower times mean less waiting. The median averages samples 15 and 16 in sorted order. The 95th percentile is sample 29 of 30. A dash indicates a standalone Atlas timing. The website uses the recorded precision before rounding for display.
+Each row gives the **median / 95th percentile in milliseconds** after an excluded warm-up. Lower times mean less waiting. For the 30-run tests, the median averages samples 15 and 16 in sorted order. The 95th percentile is sample 29 of 30. A dash indicates a standalone Atlas timing. The website uses the recorded precision before rounding for display.
+
+## Reading shortcut files
+
+RC 20 reads a local JSONC file and returns validated JSON bytes. For comparison, Node.js 26.8.1 reads the same file and calls the [VS Code 1.148.0 JSONC parser](https://github.com/microsoft/vscode/blob/661626d0e72f97806550790a98fb87116c9db825/src/vs/base/common/json.ts). The comparison column excludes converting the result back to bytes. The raw data includes both timings.
+
+| Shortcuts | Atlas median / p95 | VS Code parser in Node.js median / p95 |
+| --- | ---: | ---: |
+| [1,024](rc20-1024.json) | 0.663 / 0.696 | 0.851 / 0.936 |
+| [10,000](rc20-10000.json) | 5.924 / 6.292 | 7.884 / 8.500 |
+
+Each size had 10 warm-up pairs and 40 timed pairs with alternating order and warm disk caches. Both readers returned the expected shortcuts in order in every trial. The median averages samples 20 and 21, and p95 uses sample 38. The test excludes startup, mapping, conflict review, applying changes and rendering. The preview supports up to 1,024 shortcuts at once. The larger case measures file reading and parsing only.
+
+## Jumping to a distant line
+
+The [30 paired log reads](rc20-log.json) opened a 100 MiB file with 127 ASCII characters and an LF per line. Both readers used the same disk layer and optimized Swift build. Each found line 624,003 and read a 32 KiB page. We checked the selected bytes after timing. Four warm-up pairs preceded alternating timed runs. RC 20 took 16.73 / 17.32 ms and RC 19 took 76.21 / 77.15 ms. This measures warm page reads and excludes rendering.
 
 ## Git, completion and language tools
 

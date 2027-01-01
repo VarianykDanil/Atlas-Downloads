@@ -4,9 +4,9 @@
 
 [**Tour Atlas IDE for Mac**](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground) · [Developer tools](https://atlas.norynsystem.com/#tools) · [Installation FAQ](https://atlas.norynsystem.com/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.19/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.19) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.19/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.20/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.20) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.20/Atlas.zip.sha256)
 
-**Developer preview 2.0 RC 19 (build 64)** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 20 (build 65)** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
 Find a branch, verify a commit, push it and review specific lines on GitHub. Type a dot to explore fields and methods. Debug a Python test, inspect variables and rerun after a save. Set up TypeScript, React, Python and Swift with Language Packs. Jump to declarations across a workspace, choose the changes you want and undo a replacement across files. Search large projects with a reusable index and step through large logs a page at a time. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
@@ -63,8 +63,21 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-4a1a1c2e9a03a15c870f2ab00276006b7d8a94ce10af209856e95726f10de5da  Atlas.zip
+df312004e6e16160eed322bc5842de0d0fbdd991624463dfdfbfeab47575c864  Atlas.zip
 ```
+
+## Import from VS Code
+
+![Review settings, snippets and conflicting shortcuts in Atlas](ProfileTransfer.png)
+
+Open a project and choose **File → Import from VS Code…**. Try **Preview example** or select a local profile, workspace, project folder or JSON files. Search the preview for a setting, compare the values and choose the changes to apply. The original files stay untouched.
+
+- Review supported settings, shortcuts, theme colors, snippets, folder pins, tasks and launch profiles. Custom Atlas shortcuts stay protected.
+- Check the converted text for multi-field snippets. Atlas selects the first field and inserts later defaults as plain text. A prefix such as `try/except` can become `try_except` after review.
+- Tasks and launch profiles each require approval. Importing never runs them or installs extensions.
+- Customize the glass, colors, sidebar, density, text size and automatic selection. Reopen the importer to undo the last batch before the next import or quitting. Undo checks for subsequent edits first.
+
+See the [shortcut file benchmark](https://atlas.norynsystem.com/#performance/shortcuts) and [method](benchmarks/README.md#reading-shortcut-files).
 
 ## GitHub Workflow
 
@@ -482,7 +495,7 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.19.4` accompanies the Mac preview `v2.0.0-rc.19`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.20` accompanies the Mac preview `v2.0.0-rc.20`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 
