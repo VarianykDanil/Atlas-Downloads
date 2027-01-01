@@ -1,10 +1,50 @@
 # Atlas performance measurements
 
-[Explore the timings on the website](https://atlas.norynsystem.com/#performance) · [Download the chart data](results.json?v=69.0)
+[Explore the timings on the website](https://atlas.norynsystem.com/#performance) · [Download the chart data](results.json?v=70.0)
 
 Noryn System Ltd measured individual Atlas operations. Each comparison uses the same machine for both tools. Hardware and load differ across platforms and runs, so these timings describe the named task on that system.
 
 Times are **median / 95th percentile in milliseconds** unless otherwise indicated. Lower is faster. We exclude warm-ups where used and take the nearest rank for p95. A dash indicates a standalone Atlas timing. The website calculates the dial from unrounded values.
+
+## RC 26 first search
+
+We started 30 fresh pairs of processes per platform, alternating which ran first. All 90 pairs returned the same 1,000 paths for `router` among 20,000 files. Numbers below are **median / p95 milliseconds**. The first two columns measure query submission to complete results. The last timing column shows when Atlas first found a matching batch, before drawing it.
+
+| Desktop | Atlas | VS Code file API | Atlas finished first | Atlas first batch | Data |
+|---|---:|---:|---:|---:|---|
+| Mac | 11.05 / 15.84 | 43.36 / 72.42 | 30/30 | 1.03 / 1.61 | [Samples](rc26-mac.json) |
+| Windows | 40.46 / 65.47 | 350.56 / 493.84 | 30/30 | 16.88 / 23.14 | [Samples](rc26-windows.json) |
+| Linux | 26.23 / 40.38 | 396.32 / 774.86 | 30/30 | 0.94 / 1.35 | [Samples](rc26-linux.json) |
+
+Atlas ran its production lookup code in a probe. VS Code ran `workspace.findFiles` in its extension host. The operating system cache stayed warm. We excluded startup and screen rendering. The raw reports include preparation times and per-process memory. An Atlas worker and a VS Code extension host perform different jobs, so these figures cannot establish whole-editor startup or memory use. On the Mac, other builds overlapped part of the run.
+
+We used an Apple M3 Pro with macOS 27.3.1 and VS Code 1.148.0, plus separate GitHub-hosted x64 runners with Windows Server 2025 and Ubuntu 24.04 running VS Code 1.151.1. The comparison applies to this workload on each machine.
+
+### Eight different queries in open processes
+
+The second test repeats the RC 25 procedure. Each process stays open for 30 rounds of eight queries. Atlas rebuilds the inventory for each query. This set also covers rare matches and a missing name.
+
+| Desktop | Atlas | VS Code file API | Atlas finished first | Data |
+|---|---:|---:|---|
+| Mac | 7.43 / 9.43 | 21.95 / 27.73 | 240/240 | [Samples](rc26-mac-mixed.json) |
+| Windows | 29.42 / 46.80 | 79.28 / 152.41 | 238/240 | [Samples](rc26-windows-mixed.json) |
+| Linux | 24.55 / 34.42 | 25.63 / 44.19 | 158/240 | [Samples](rc26-linux-mixed.json) |
+
+The first Windows request in this separate run took **394.81 ms in Atlas and 176.42 ms in VS Code**. The Linux no-match median was 24.65 ms in Atlas and 23.95 ms in VS Code. A lower overall median does not imply a win on every query.
+
+### Finding the late file among 100,000 paths
+
+Each machine checked the entire inventory before and after a rename. We generated two subtrees under a common project directory with 50,000 files apiece, duplicate names, Unicode, a deep file and four ignored files. The warm filter column covers 30 repetitions of `late70` against a ready inventory. The two right columns are single first-look observations. These are Atlas-only results. Open the first table’s sample files for the raw data.
+
+| Desktop | Warm filter | First batch on initial scan | Initial scan and filter |
+|---|---:|---:|---:|
+| Mac | 0.98 / 1.14 | 7.54 | 36.57 |
+| Windows | 17.21 / 22.92 | 1180.43 | 1199.12 |
+| Linux | 3.95 / 7.02 | 121.68 | 125.36 |
+
+On Windows, the packaged editor selected the expected row 346.45 ms after submission and Enter opened the correct file in one UI check. On Linux, a separate installed ARM64 package under Xvfb with two Docker CPUs drew the first selectable match in **34.44 / 38.39 ms** on a warm inventory and **83.68 / 110.09 ms** with fresh processes. All 30 fresh runs opened the correct file. Warm Linux also followed an external rename.
+
+The Mac debug view completed lookup and layout in 23.54 / 26.68 ms. Capturing the entire offscreen view as a bitmap brought that to 252.92 / 268.57 ms. These timings exclude physical key and screen latency. A separate optimized Mac content search reported one unsaved match in 0.10 / 0.18 ms and suppressed the saved copy. [UI and content samples](rc26-ui.json) include both Mac runs, including one during compilation. The full cross-platform display and text benchmarks are still open.
 
 ## RC 25 filename search
 

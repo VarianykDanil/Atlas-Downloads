@@ -1,0 +1,2973 @@
+{
+  "vsCode": "1.151.1",
+  "fresh": {
+    "cases": [
+      {
+        "query": "router",
+        "count": 1000,
+        "samples": [
+          {
+            "atlasFirst": true,
+            "atlasMs": 163.075152,
+            "vsCodeMs": 312.656967
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 47.307586,
+            "atlasMs": 25.013078
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.506804,
+            "vsCodeMs": 35.801462
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 44.185862,
+            "atlasMs": 24.707257
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.806052,
+            "vsCodeMs": 35.830757
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 35.314564,
+            "atlasMs": 31.149404
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.829874,
+            "vsCodeMs": 35.350649
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 39.247788,
+            "atlasMs": 24.456238
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.595988,
+            "vsCodeMs": 34.035255
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 34.281567,
+            "atlasMs": 24.411484
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.509647,
+            "vsCodeMs": 49.643116
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.48673,
+            "atlasMs": 24.3769
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 25.37563,
+            "vsCodeMs": 33.609272
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 42.495498,
+            "atlasMs": 24.38208
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.822338,
+            "vsCodeMs": 31.959372
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 33.994491,
+            "atlasMs": 24.357043
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.647602,
+            "vsCodeMs": 33.488054
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.965881,
+            "atlasMs": 24.249071
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.524115,
+            "vsCodeMs": 33.101242
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 34.545216,
+            "atlasMs": 24.377801
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 25.382165,
+            "vsCodeMs": 35.631552
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 33.146607,
+            "atlasMs": 24.48969
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.555172,
+            "vsCodeMs": 33.546464
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 34.424665,
+            "atlasMs": 24.410935
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.501864,
+            "vsCodeMs": 32.967568
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.532274,
+            "atlasMs": 24.463061
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.55874,
+            "vsCodeMs": 47.133663
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 31.696725,
+            "atlasMs": 24.349019
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.599788,
+            "vsCodeMs": 33.627029
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 33.190512,
+            "atlasMs": 24.469514
+          }
+        ],
+        "atlasMs": {
+          "median": 24.516880999999998,
+          "p95": 31.149404
+        },
+        "vsCodeMs": {
+          "median": 34.158411,
+          "p95": 49.643116
+        }
+      },
+      {
+        "query": "invoice_01",
+        "count": 50,
+        "samples": [
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 108.480465,
+            "atlasMs": 53.175498
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 25.183035,
+            "vsCodeMs": 29.273616
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.439749,
+            "atlasMs": 24.981549
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.490774,
+            "vsCodeMs": 24.908716
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.443075,
+            "atlasMs": 24.517514
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 36.835981,
+            "vsCodeMs": 35.105476
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 35.687141,
+            "atlasMs": 48.677058
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.27488,
+            "vsCodeMs": 25.587836
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.478529,
+            "atlasMs": 24.782325
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 25.146704,
+            "vsCodeMs": 24.870396
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.571933,
+            "atlasMs": 24.804524
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 25.637488,
+            "vsCodeMs": 24.351051
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.329992,
+            "atlasMs": 24.667641
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.231799,
+            "vsCodeMs": 24.658597
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.458792,
+            "atlasMs": 24.697818
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.222542,
+            "vsCodeMs": 24.750236
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.342227,
+            "atlasMs": 25.03694
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.072051,
+            "vsCodeMs": 24.706176
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.580709,
+            "atlasMs": 24.565061
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.07676,
+            "vsCodeMs": 46.85805
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 29.123433,
+            "atlasMs": 32.146592
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.115061,
+            "vsCodeMs": 26.872173
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.779581,
+            "atlasMs": 25.254747
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.014946,
+            "vsCodeMs": 25.489799
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.384933,
+            "atlasMs": 24.7626
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.647186,
+            "vsCodeMs": 24.478921
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.292824,
+            "atlasMs": 24.553151
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.111727,
+            "vsCodeMs": 25.096186
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.81207,
+            "atlasMs": 24.527803
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.096378,
+            "vsCodeMs": 24.301471
+          }
+        ],
+        "atlasMs": {
+          "median": 24.6574135,
+          "p95": 48.677058
+        },
+        "vsCodeMs": {
+          "median": 24.728206,
+          "p95": 46.85805
+        }
+      },
+      {
+        "query": "event_102",
+        "count": 5,
+        "samples": [
+          {
+            "atlasFirst": true,
+            "atlasMs": 51.183726,
+            "vsCodeMs": 118.494606
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 35.034712,
+            "atlasMs": 25.327294
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 25.245158,
+            "vsCodeMs": 24.62669
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.7619,
+            "atlasMs": 24.97687
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.292844,
+            "vsCodeMs": 26.097982
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.379156,
+            "atlasMs": 25.467867
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 59.26835,
+            "vsCodeMs": 33.525726
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.543553,
+            "atlasMs": 25.096
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.154986,
+            "vsCodeMs": 24.744494
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.197245,
+            "atlasMs": 24.866451
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.333067,
+            "vsCodeMs": 24.955167
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.728729,
+            "atlasMs": 26.21246
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.668932,
+            "vsCodeMs": 31.848942
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.574388,
+            "atlasMs": 24.5972
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.020224,
+            "vsCodeMs": 24.173302
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.728335,
+            "atlasMs": 24.305867
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.267386,
+            "vsCodeMs": 24.456536
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.540799,
+            "atlasMs": 24.980095
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.272675,
+            "vsCodeMs": 24.191281
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.713067,
+            "atlasMs": 24.736159
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.693169,
+            "vsCodeMs": 24.963583
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.909348,
+            "atlasMs": 24.51161
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.23275,
+            "vsCodeMs": 24.330586
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.389893,
+            "atlasMs": 24.747793
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.207556,
+            "vsCodeMs": 24.508359
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.403154,
+            "atlasMs": 24.814926
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.171518,
+            "vsCodeMs": 24.459225
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.155796,
+            "atlasMs": 24.718739
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.022901,
+            "vsCodeMs": 24.044418
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.7399,
+            "atlasMs": 24.543171
+          }
+        ],
+        "atlasMs": {
+          "median": 24.6810505,
+          "p95": 51.183726
+        },
+        "vsCodeMs": {
+          "median": 24.525956,
+          "p95": 35.034712
+        }
+      },
+      {
+        "query": "cache_19362",
+        "count": 1,
+        "samples": [
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 113.858363,
+            "atlasMs": 46.468831
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 25.234361,
+            "vsCodeMs": 25.726509
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.360248,
+            "atlasMs": 24.761319
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.971097,
+            "vsCodeMs": 24.597265
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.40465,
+            "atlasMs": 24.811552
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.253121,
+            "vsCodeMs": 24.442607
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 42.708305,
+            "atlasMs": 42.780771
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.990233,
+            "vsCodeMs": 24.116684
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.323493,
+            "atlasMs": 24.827993
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.1518,
+            "vsCodeMs": 24.392221
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.247816,
+            "atlasMs": 35.761945
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.066331,
+            "vsCodeMs": 24.489392
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 27.197465,
+            "atlasMs": 25.709385
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.601378,
+            "vsCodeMs": 24.697579
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.365549,
+            "atlasMs": 24.697127
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.013552,
+            "vsCodeMs": 24.23771
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.464145,
+            "atlasMs": 26.277274
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.042145,
+            "vsCodeMs": 24.470451
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.377316,
+            "atlasMs": 25.447634
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.079294,
+            "vsCodeMs": 24.233014
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.936571,
+            "atlasMs": 24.748783
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.40386,
+            "vsCodeMs": 24.631051
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.276444,
+            "atlasMs": 24.669445
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.217765,
+            "vsCodeMs": 24.957191
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.956757,
+            "atlasMs": 24.706626
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.109722,
+            "vsCodeMs": 24.614895
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.134248,
+            "atlasMs": 24.401675
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 26.061404,
+            "vsCodeMs": 24.802332
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 38.479458,
+            "atlasMs": 24.576744
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 23.996742,
+            "vsCodeMs": 24.314969
+          }
+        ],
+        "atlasMs": {
+          "median": 24.701876499999997,
+          "p95": 42.780771
+        },
+        "vsCodeMs": {
+          "median": 24.453376,
+          "p95": 42.708305
+        }
+      },
+      {
+        "query": "no_such_module",
+        "count": 0,
+        "samples": [
+          {
+            "atlasFirst": true,
+            "atlasMs": 71.005077,
+            "vsCodeMs": 172.739319
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.582411,
+            "atlasMs": 25.841363
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.144007,
+            "vsCodeMs": 23.841503
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.924777,
+            "atlasMs": 24.63888
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.301221,
+            "vsCodeMs": 24.078435
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.775435,
+            "atlasMs": 24.663896
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 43.04769,
+            "vsCodeMs": 28.734899
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.600549,
+            "atlasMs": 25.298207
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 26.872419,
+            "vsCodeMs": 29.399796
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.198464,
+            "atlasMs": 25.111048
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 34.418847,
+            "vsCodeMs": 24.014555
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.181112,
+            "atlasMs": 24.579247
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 26.262382,
+            "vsCodeMs": 23.600844
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.66344,
+            "atlasMs": 24.942363
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.328309,
+            "vsCodeMs": 23.97101
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.420598,
+            "atlasMs": 24.97805
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.131071,
+            "vsCodeMs": 24.254381
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.450781,
+            "atlasMs": 24.481004
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.798396,
+            "vsCodeMs": 23.562368
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.425091,
+            "atlasMs": 24.450968
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.11932,
+            "vsCodeMs": 23.889062
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 31.256722,
+            "atlasMs": 24.487896
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.494769,
+            "vsCodeMs": 23.931979
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.994521,
+            "atlasMs": 24.743746
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.999944,
+            "vsCodeMs": 24.009914
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.40406,
+            "atlasMs": 24.750418
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.019064,
+            "vsCodeMs": 23.731535
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.226496,
+            "atlasMs": 24.546798
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.352485,
+            "vsCodeMs": 23.440212
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.660375,
+            "atlasMs": 24.499861
+          }
+        ],
+        "atlasMs": {
+          "median": 24.651388,
+          "p95": 43.04769
+        },
+        "vsCodeMs": {
+          "median": 23.9514945,
+          "p95": 31.256722
+        }
+      },
+      {
+        "query": "token",
+        "count": 1000,
+        "samples": [
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 151.879431,
+            "atlasMs": 51.100427
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 32.805235,
+            "vsCodeMs": 41.363537
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 35.394911,
+            "atlasMs": 24.441122
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.260233,
+            "vsCodeMs": 36.068283
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 33.379667,
+            "atlasMs": 24.465887
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.110934,
+            "vsCodeMs": 35.351758
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 42.596084,
+            "atlasMs": 24.957328
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.149015,
+            "vsCodeMs": 34.541017
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 31.978496,
+            "atlasMs": 24.601358
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.126223,
+            "vsCodeMs": 32.362528
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.745603,
+            "atlasMs": 24.444857
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.026777,
+            "vsCodeMs": 33.377012
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 29.771351,
+            "atlasMs": 24.617849
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.018642,
+            "vsCodeMs": 36.488574
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 40.798691,
+            "atlasMs": 25.383808
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.266604,
+            "vsCodeMs": 34.083886
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.867397,
+            "atlasMs": 24.420531
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.063284,
+            "vsCodeMs": 34.586222
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.645475,
+            "atlasMs": 24.2164
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.093451,
+            "vsCodeMs": 32.844404
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.880441,
+            "atlasMs": 25.276798
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 25.641679,
+            "vsCodeMs": 33.047513
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 31.837185,
+            "atlasMs": 24.407596
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 23.95787,
+            "vsCodeMs": 33.604361
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.976676,
+            "atlasMs": 24.439689
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.218757,
+            "vsCodeMs": 33.65098
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.897014,
+            "atlasMs": 24.393472
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.119281,
+            "vsCodeMs": 33.211561
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 31.368292,
+            "atlasMs": 24.23149
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.074868,
+            "vsCodeMs": 33.838477
+          }
+        ],
+        "atlasMs": {
+          "median": 24.330038000000002,
+          "p95": 32.805235
+        },
+        "vsCodeMs": {
+          "median": 33.378339499999996,
+          "p95": 42.596084
+        }
+      },
+      {
+        "query": "logger_1",
+        "count": 500,
+        "samples": [
+          {
+            "atlasFirst": true,
+            "atlasMs": 26.414191,
+            "vsCodeMs": 32.71629
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 33.408058,
+            "atlasMs": 24.709201
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 25.259658,
+            "vsCodeMs": 33.201533
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 47.459581,
+            "atlasMs": 24.911429
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.193229,
+            "vsCodeMs": 30.447933
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 30.336985,
+            "atlasMs": 24.668343
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.359067,
+            "vsCodeMs": 32.626069
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.839284,
+            "atlasMs": 28.830307
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.138576,
+            "vsCodeMs": 29.664324
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.754035,
+            "atlasMs": 24.828551
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.122646,
+            "vsCodeMs": 29.377507
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 29.161903,
+            "atlasMs": 25.55264
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.372762,
+            "vsCodeMs": 29.074592
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 29.287161,
+            "atlasMs": 24.507223
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.292953,
+            "vsCodeMs": 29.110158
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 29.541566,
+            "atlasMs": 25.014188
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.093401,
+            "vsCodeMs": 31.375806
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.641798,
+            "atlasMs": 24.815438
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.33427,
+            "vsCodeMs": 28.957363
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.376522,
+            "atlasMs": 24.437863
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 23.987432,
+            "vsCodeMs": 30.922245
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.864741,
+            "atlasMs": 24.53829
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.15742,
+            "vsCodeMs": 29.062442
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 45.590372,
+            "atlasMs": 24.911067
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.768532,
+            "vsCodeMs": 31.045411
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 29.075566,
+            "atlasMs": 24.580702
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.561235,
+            "vsCodeMs": 30.755873
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 29.270362,
+            "atlasMs": 24.553882
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.22576,
+            "vsCodeMs": 29.477025
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.138471,
+            "atlasMs": 24.538143
+          }
+        ],
+        "atlasMs": {
+          "median": 24.546086000000003,
+          "p95": 26.414191
+        },
+        "vsCodeMs": {
+          "median": 29.427266000000003,
+          "p95": 45.590372
+        }
+      },
+      {
+        "query": "client_090",
+        "count": 5,
+        "samples": [
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.034228,
+            "atlasMs": 25.024219
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.684081,
+            "vsCodeMs": 25.130587
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.8515,
+            "atlasMs": 28.584591
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.261656,
+            "vsCodeMs": 24.648526
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.197873,
+            "atlasMs": 24.911689
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 25.919764,
+            "vsCodeMs": 32.597136
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.242359,
+            "atlasMs": 25.767117
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 26.462365,
+            "vsCodeMs": 24.73261
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 34.983305,
+            "atlasMs": 24.669034
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.26475,
+            "vsCodeMs": 24.68959
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.310869,
+            "atlasMs": 24.515618
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.118989,
+            "vsCodeMs": 26.97622
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.512399,
+            "atlasMs": 24.478008
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.251186,
+            "vsCodeMs": 27.072006
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.36499,
+            "atlasMs": 24.487085
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.510499,
+            "vsCodeMs": 25.035939
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.318897,
+            "atlasMs": 30.45734
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.256381,
+            "vsCodeMs": 25.67891
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.762173,
+            "atlasMs": 24.533942
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.152952,
+            "vsCodeMs": 25.767183
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.72526,
+            "atlasMs": 24.614723
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.002351,
+            "vsCodeMs": 24.379648
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.759242,
+            "atlasMs": 24.890126
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.18264,
+            "vsCodeMs": 24.746143
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 26.127775,
+            "atlasMs": 24.758694
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.336886,
+            "vsCodeMs": 24.362046
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.056255,
+            "atlasMs": 26.243553
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.06531,
+            "vsCodeMs": 24.586031
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.977136,
+            "atlasMs": 24.482769
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 24.122767,
+            "vsCodeMs": 24.510367
+          }
+        ],
+        "atlasMs": {
+          "median": 24.5130585,
+          "p95": 28.584591
+        },
+        "vsCodeMs": {
+          "median": 24.752692500000002,
+          "p95": 32.597136
+        }
+      }
+    ],
+    "pairedQueries": 240,
+    "summary": {
+      "atlasMs": {
+        "median": 24.5535165,
+        "p95": 34.418847
+      },
+      "vsCodeMs": {
+        "median": 25.633373,
+        "p95": 44.185862
+      }
+    },
+    "atlasWins": 158
+  },
+  "vsCodeListMs": 154.08289,
+  "extensionCacheBuildMs": 0.998503,
+  "cached": {
+    "cases": [
+      {
+        "query": "router",
+        "count": 1000,
+        "samples": [
+          {
+            "atlasFirst": true,
+            "atlasMs": 2.030347,
+            "vsCodeMs": 32.769205,
+            "extensionCacheMs": 0.824568
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.806077,
+            "atlasMs": 1.982909,
+            "extensionCacheMs": 0.5631
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.899523,
+            "vsCodeMs": 31.778921,
+            "extensionCacheMs": 0.566186
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.727317,
+            "atlasMs": 1.948365,
+            "extensionCacheMs": 0.540338
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.969644,
+            "vsCodeMs": 31.914789,
+            "extensionCacheMs": 0.540759
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 33.145918,
+            "atlasMs": 1.943966,
+            "extensionCacheMs": 0.54119
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.992967,
+            "vsCodeMs": 33.586871,
+            "extensionCacheMs": 0.566346
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.78923,
+            "atlasMs": 1.944938,
+            "extensionCacheMs": 0.542281
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.971828,
+            "vsCodeMs": 33.347437,
+            "extensionCacheMs": 0.54175
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.317684,
+            "atlasMs": 1.985664,
+            "extensionCacheMs": 0.54164
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.92508,
+            "vsCodeMs": 33.436761,
+            "extensionCacheMs": 0.565364
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 35.096968,
+            "atlasMs": 1.941271,
+            "extensionCacheMs": 0.564052
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.951169,
+            "vsCodeMs": 32.081915,
+            "extensionCacheMs": 0.569172
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 34.36536,
+            "atlasMs": 1.975456,
+            "extensionCacheMs": 0.567319
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.931804,
+            "vsCodeMs": 33.871472,
+            "extensionCacheMs": 1.022687
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 31.847864,
+            "atlasMs": 1.974093,
+            "extensionCacheMs": 0.567679
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.914812,
+            "vsCodeMs": 32.576789,
+            "extensionCacheMs": 0.540849
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 33.62899,
+            "atlasMs": 1.924109,
+            "extensionCacheMs": 0.567678
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.335371,
+            "vsCodeMs": 31.140215,
+            "extensionCacheMs": 0.567308
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 33.717963,
+            "atlasMs": 2.013817,
+            "extensionCacheMs": 0.540698
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.78559,
+            "vsCodeMs": 41.448071,
+            "extensionCacheMs": 0.542212
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 35.288454,
+            "atlasMs": 3.38108,
+            "extensionCacheMs": 0.579531
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.669363,
+            "vsCodeMs": 30.978546,
+            "extensionCacheMs": 0.567639
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 31.455275,
+            "atlasMs": 1.894234,
+            "extensionCacheMs": 0.54178
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.156798,
+            "vsCodeMs": 30.389982,
+            "extensionCacheMs": 0.571456
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 34.215193,
+            "atlasMs": 1.886699,
+            "extensionCacheMs": 0.543554
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.273676,
+            "vsCodeMs": 31.660948,
+            "extensionCacheMs": 0.569092
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 31.429236,
+            "atlasMs": 1.899623,
+            "extensionCacheMs": 0.693824
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.83373,
+            "vsCodeMs": 35.054185,
+            "extensionCacheMs": 0.543444
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 31.520815,
+            "atlasMs": 1.883854,
+            "extensionCacheMs": 0.570124
+          }
+        ],
+        "atlasMs": {
+          "median": 1.9365375,
+          "p95": 2.030347
+        },
+        "vsCodeMs": {
+          "median": 32.7792175,
+          "p95": 35.288454
+        },
+        "extensionCacheMs": {
+          "median": 0.5657749999999999,
+          "p95": 0.824568
+        }
+      },
+      {
+        "query": "invoice_01",
+        "count": 50,
+        "samples": [
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.065611,
+            "atlasMs": 1.824894,
+            "extensionCacheMs": 0.797858
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.907673,
+            "vsCodeMs": 24.399811,
+            "extensionCacheMs": 0.570675
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.737113,
+            "atlasMs": 1.935401,
+            "extensionCacheMs": 0.479073
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.942318,
+            "vsCodeMs": 24.635911,
+            "extensionCacheMs": 0.505543
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 26.223217,
+            "atlasMs": 1.846896,
+            "extensionCacheMs": 0.479505
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.95405,
+            "vsCodeMs": 24.11897,
+            "extensionCacheMs": 0.478272
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.444788,
+            "atlasMs": 1.885136,
+            "extensionCacheMs": 0.479444
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.107817,
+            "vsCodeMs": 24.860583,
+            "extensionCacheMs": 0.503348
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.050796,
+            "atlasMs": 1.845099,
+            "extensionCacheMs": 0.479274
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.091545,
+            "vsCodeMs": 25.144052,
+            "extensionCacheMs": 0.478262
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.539763,
+            "atlasMs": 1.849139,
+            "extensionCacheMs": 0.547441
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.978976,
+            "vsCodeMs": 31.423619,
+            "extensionCacheMs": 0.64816
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.503305,
+            "atlasMs": 1.859649,
+            "extensionCacheMs": 0.479084
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.638596,
+            "vsCodeMs": 25.100539,
+            "extensionCacheMs": 0.480235
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 27.60352,
+            "atlasMs": 1.839261,
+            "extensionCacheMs": 0.480637
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.013671,
+            "vsCodeMs": 24.618933,
+            "extensionCacheMs": 0.479745
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.907435,
+            "atlasMs": 1.851163,
+            "extensionCacheMs": 0.521132
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.582191,
+            "vsCodeMs": 24.800409,
+            "extensionCacheMs": 0.478402
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.081483,
+            "atlasMs": 1.824703,
+            "extensionCacheMs": 0.478894
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.689251,
+            "vsCodeMs": 25.150224,
+            "extensionCacheMs": 0.503299
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.063868,
+            "atlasMs": 1.829963,
+            "extensionCacheMs": 0.508468
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.650465,
+            "vsCodeMs": 24.81691,
+            "extensionCacheMs": 0.477551
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.687877,
+            "atlasMs": 1.807011,
+            "extensionCacheMs": 0.478633
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.906571,
+            "vsCodeMs": 23.79978,
+            "extensionCacheMs": 0.480145
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.912153,
+            "atlasMs": 1.751474,
+            "extensionCacheMs": 0.478613
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.874551,
+            "vsCodeMs": 28.984784,
+            "extensionCacheMs": 0.812485
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.577869,
+            "atlasMs": 1.735958,
+            "extensionCacheMs": 0.509871
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.567444,
+            "vsCodeMs": 23.9312,
+            "extensionCacheMs": 0.47746
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.778108,
+            "atlasMs": 1.84959,
+            "extensionCacheMs": 0.507466
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.530485,
+            "vsCodeMs": 24.263347,
+            "extensionCacheMs": 0.489773
+          }
+        ],
+        "atlasMs": {
+          "median": 1.7126044999999999,
+          "p95": 1.885136
+        },
+        "vsCodeMs": {
+          "median": 24.7576105,
+          "p95": 28.984784
+        },
+        "extensionCacheMs": {
+          "median": 0.48019,
+          "p95": 0.797858
+        }
+      },
+      {
+        "query": "event_102",
+        "count": 5,
+        "samples": [
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.009222,
+            "vsCodeMs": 24.86807,
+            "extensionCacheMs": 1.095423
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.217443,
+            "atlasMs": 1.881677,
+            "extensionCacheMs": 0.601502
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.953127,
+            "vsCodeMs": 24.288373,
+            "extensionCacheMs": 0.678716
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.365372,
+            "atlasMs": 1.914892,
+            "extensionCacheMs": 0.630767
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.017307,
+            "vsCodeMs": 23.843226,
+            "extensionCacheMs": 0.654341
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.518686,
+            "atlasMs": 1.851165,
+            "extensionCacheMs": 0.63255
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.099922,
+            "vsCodeMs": 24.533283,
+            "extensionCacheMs": 0.710916
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.09373,
+            "atlasMs": 1.90847,
+            "extensionCacheMs": 0.649131
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.938571,
+            "vsCodeMs": 25.017414,
+            "extensionCacheMs": 0.710256
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.27423,
+            "atlasMs": 1.943638,
+            "extensionCacheMs": 0.630326
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.032506,
+            "vsCodeMs": 23.846369,
+            "extensionCacheMs": 0.704426
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.636095,
+            "atlasMs": 1.939748,
+            "extensionCacheMs": 0.602835
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.658704,
+            "vsCodeMs": 24.709802,
+            "extensionCacheMs": 0.65424
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.805864,
+            "atlasMs": 1.948935,
+            "extensionCacheMs": 0.635155
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.028238,
+            "vsCodeMs": 24.559989,
+            "extensionCacheMs": 0.690258
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.709363,
+            "atlasMs": 1.913439,
+            "extensionCacheMs": 0.682673
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.06165,
+            "vsCodeMs": 23.879784,
+            "extensionCacheMs": 0.695447
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.233714,
+            "atlasMs": 1.834863,
+            "extensionCacheMs": 0.602394
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.589766,
+            "vsCodeMs": 23.068621,
+            "extensionCacheMs": 0.839495
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.567314,
+            "atlasMs": 1.953714,
+            "extensionCacheMs": 0.603867
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.557035,
+            "vsCodeMs": 23.747766,
+            "extensionCacheMs": 0.709473
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.682644,
+            "atlasMs": 2.031479,
+            "extensionCacheMs": 0.601823
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.35666,
+            "vsCodeMs": 23.262178,
+            "extensionCacheMs": 0.708902
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 22.920575,
+            "atlasMs": 1.928738,
+            "extensionCacheMs": 0.774265
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.901832,
+            "vsCodeMs": 22.548179,
+            "extensionCacheMs": 0.705716
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 27.99995,
+            "atlasMs": 1.830534,
+            "extensionCacheMs": 0.635736
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.934402,
+            "vsCodeMs": 22.650872,
+            "extensionCacheMs": 0.678084
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.705354,
+            "atlasMs": 1.861152,
+            "extensionCacheMs": 0.646606
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.553478,
+            "vsCodeMs": 24.842935,
+            "extensionCacheMs": 0.706788
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.398076,
+            "atlasMs": 1.893242,
+            "extensionCacheMs": 0.663428
+          }
+        ],
+        "atlasMs": {
+          "median": 1.7446190000000001,
+          "p95": 1.953714
+        },
+        "vsCodeMs": {
+          "median": 24.253971999999997,
+          "p95": 25.017414
+        },
+        "extensionCacheMs": {
+          "median": 0.670756,
+          "p95": 0.839495
+        }
+      },
+      {
+        "query": "cache_19362",
+        "count": 1,
+        "samples": [
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 26.615264,
+            "atlasMs": 2.919426,
+            "extensionCacheMs": 1.063604
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.017729,
+            "vsCodeMs": 25.859056,
+            "extensionCacheMs": 0.697031
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.083584,
+            "atlasMs": 1.815556,
+            "extensionCacheMs": 0.638261
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.083482,
+            "vsCodeMs": 23.615,
+            "extensionCacheMs": 0.679016
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.945039,
+            "atlasMs": 1.877462,
+            "extensionCacheMs": 0.645104
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.966062,
+            "vsCodeMs": 24.379659,
+            "extensionCacheMs": 0.715945
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.179882,
+            "atlasMs": 1.972569,
+            "extensionCacheMs": 0.649161
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.947297,
+            "vsCodeMs": 24.046975,
+            "extensionCacheMs": 0.733989
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.405094,
+            "atlasMs": 1.858236,
+            "extensionCacheMs": 0.617532
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.033017,
+            "vsCodeMs": 24.137598,
+            "extensionCacheMs": 0.656684
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.552099,
+            "atlasMs": 1.880247,
+            "extensionCacheMs": 0.65934
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.062702,
+            "vsCodeMs": 25.112743,
+            "extensionCacheMs": 0.681181
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.807881,
+            "atlasMs": 1.934489,
+            "extensionCacheMs": 0.646926
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.682799,
+            "vsCodeMs": 25.791994,
+            "extensionCacheMs": 0.68643
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.376874,
+            "atlasMs": 1.966729,
+            "extensionCacheMs": 0.651355
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.970671,
+            "vsCodeMs": 24.257381,
+            "extensionCacheMs": 0.72362
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.461314,
+            "atlasMs": 1.895596,
+            "extensionCacheMs": 1.046442
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.641011,
+            "vsCodeMs": 26.824618,
+            "extensionCacheMs": 1.453962
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 22.846134,
+            "atlasMs": 1.801611,
+            "extensionCacheMs": 0.637048
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.545916,
+            "vsCodeMs": 24.796719,
+            "extensionCacheMs": 0.708271
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.840268,
+            "atlasMs": 1.840784,
+            "extensionCacheMs": 0.647988
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.489388,
+            "vsCodeMs": 23.427931,
+            "extensionCacheMs": 1.018891
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 22.783728,
+            "atlasMs": 1.67296,
+            "extensionCacheMs": 0.641497
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.84708,
+            "vsCodeMs": 22.618978,
+            "extensionCacheMs": 0.676151
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.395788,
+            "atlasMs": 1.807061,
+            "extensionCacheMs": 0.640234
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.844786,
+            "vsCodeMs": 23.191447,
+            "extensionCacheMs": 0.722738
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 22.870079,
+            "atlasMs": 1.886018,
+            "extensionCacheMs": 0.639182
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.440437,
+            "vsCodeMs": 24.53313,
+            "extensionCacheMs": 0.737736
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.901215,
+            "atlasMs": 1.776043,
+            "extensionCacheMs": 0.692792
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.548609,
+            "vsCodeMs": 34.830591,
+            "extensionCacheMs": 1.068924
+          }
+        ],
+        "atlasMs": {
+          "median": 1.6778795,
+          "p95": 1.972569
+        },
+        "vsCodeMs": {
+          "median": 24.2186315,
+          "p95": 26.824618
+        },
+        "extensionCacheMs": {
+          "median": 0.6800984999999999,
+          "p95": 1.068924
+        }
+      },
+      {
+        "query": "no_such_module",
+        "count": 0,
+        "samples": [
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.853227,
+            "vsCodeMs": 31.674204,
+            "extensionCacheMs": 0.527264
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.234621,
+            "atlasMs": 1.818862,
+            "extensionCacheMs": 0.433439
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.973496,
+            "vsCodeMs": 23.761626,
+            "extensionCacheMs": 0.567319
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.609109,
+            "atlasMs": 1.840734,
+            "extensionCacheMs": 0.463614
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.03986,
+            "vsCodeMs": 23.731578,
+            "extensionCacheMs": 0.524769
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 30.089427,
+            "atlasMs": 1.900085,
+            "extensionCacheMs": 0.46576
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.989717,
+            "vsCodeMs": 25.209876,
+            "extensionCacheMs": 0.554645
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.612045,
+            "atlasMs": 1.813713,
+            "extensionCacheMs": 0.4607
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.978756,
+            "vsCodeMs": 23.673502,
+            "extensionCacheMs": 0.553693
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.887804,
+            "atlasMs": 1.793696,
+            "extensionCacheMs": 0.526672
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.948119,
+            "vsCodeMs": 23.121652,
+            "extensionCacheMs": 0.655853
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.965684,
+            "atlasMs": 1.832338,
+            "extensionCacheMs": 0.432747
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.600346,
+            "vsCodeMs": 25.339266,
+            "extensionCacheMs": 0.557249
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.654392,
+            "atlasMs": 1.881069,
+            "extensionCacheMs": 0.466059
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.994034,
+            "vsCodeMs": 23.408715,
+            "extensionCacheMs": 0.521984
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.857379,
+            "atlasMs": 1.93032,
+            "extensionCacheMs": 0.44521
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.221288,
+            "vsCodeMs": 23.311454,
+            "extensionCacheMs": 0.522715
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.692497,
+            "atlasMs": 1.907288,
+            "extensionCacheMs": 0.449909
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.532478,
+            "vsCodeMs": 24.063968,
+            "extensionCacheMs": 0.564464
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.372952,
+            "atlasMs": 1.896199,
+            "extensionCacheMs": 0.458325
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.496341,
+            "vsCodeMs": 24.633961,
+            "extensionCacheMs": 0.578429
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 22.592659,
+            "atlasMs": 1.838118,
+            "extensionCacheMs": 0.432477
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.842441,
+            "vsCodeMs": 22.136222,
+            "extensionCacheMs": 0.566497
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 22.049227,
+            "atlasMs": 1.533431,
+            "extensionCacheMs": 0.431815
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.845206,
+            "vsCodeMs": 21.909297,
+            "extensionCacheMs": 0.493941
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 22.420269,
+            "atlasMs": 1.614772,
+            "extensionCacheMs": 0.469616
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.704539,
+            "vsCodeMs": 24.006519,
+            "extensionCacheMs": 0.583559
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.203039,
+            "atlasMs": 2.006183,
+            "extensionCacheMs": 0.486066
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.614721,
+            "vsCodeMs": 23.804191,
+            "extensionCacheMs": 0.548203
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 26.77327,
+            "atlasMs": 1.802552,
+            "extensionCacheMs": 0.46094
+          }
+        ],
+        "atlasMs": {
+          "median": 1.6596555,
+          "p95": 1.93032
+        },
+        "vsCodeMs": {
+          "median": 23.782908499999998,
+          "p95": 30.089427
+        },
+        "extensionCacheMs": {
+          "median": 0.5079625,
+          "p95": 0.583559
+        }
+      },
+      {
+        "query": "token",
+        "count": 1000,
+        "samples": [
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 33.464312,
+            "atlasMs": 1.909322,
+            "extensionCacheMs": 0.52046
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.960171,
+            "vsCodeMs": 36.417441,
+            "extensionCacheMs": 0.500353
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.079327,
+            "atlasMs": 1.943425,
+            "extensionCacheMs": 0.481198
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.186083,
+            "vsCodeMs": 31.665455,
+            "extensionCacheMs": 0.506945
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 43.260394,
+            "atlasMs": 1.951751,
+            "extensionCacheMs": 0.500333
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.100223,
+            "vsCodeMs": 33.027936,
+            "extensionCacheMs": 0.477881
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 34.090317,
+            "atlasMs": 1.891899,
+            "extensionCacheMs": 0.481007
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.981722,
+            "vsCodeMs": 37.491134,
+            "extensionCacheMs": 0.508508
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.472422,
+            "atlasMs": 2.628372,
+            "extensionCacheMs": 0.819879
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.223472,
+            "vsCodeMs": 33.63488,
+            "extensionCacheMs": 0.478663
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.241011,
+            "atlasMs": 1.95691,
+            "extensionCacheMs": 0.477621
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.988104,
+            "vsCodeMs": 33.300427,
+            "extensionCacheMs": 0.506675
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 33.87056,
+            "atlasMs": 1.879776,
+            "extensionCacheMs": 0.505843
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.686546,
+            "vsCodeMs": 34.475321,
+            "extensionCacheMs": 0.48235
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 36.095564,
+            "atlasMs": 1.904232,
+            "extensionCacheMs": 0.501926
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.996158,
+            "vsCodeMs": 52.71989,
+            "extensionCacheMs": 0.477551
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.220272,
+            "atlasMs": 1.893723,
+            "extensionCacheMs": 0.47746
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.625091,
+            "vsCodeMs": 34.215474,
+            "extensionCacheMs": 0.506094
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 34.874881,
+            "atlasMs": 1.89771,
+            "extensionCacheMs": 0.47744
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.65146,
+            "vsCodeMs": 32.293148,
+            "extensionCacheMs": 0.480656
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 34.232382,
+            "atlasMs": 1.895486,
+            "extensionCacheMs": 0.478874
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.542197,
+            "vsCodeMs": 31.818627,
+            "extensionCacheMs": 0.478362
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.516842,
+            "atlasMs": 1.836866,
+            "extensionCacheMs": 0.477791
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.822785,
+            "vsCodeMs": 34.854012,
+            "extensionCacheMs": 0.504551
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 30.975157,
+            "atlasMs": 2.945544,
+            "extensionCacheMs": 0.47729
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.824267,
+            "vsCodeMs": 31.220307,
+            "extensionCacheMs": 0.918764
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 34.322741,
+            "atlasMs": 1.968412,
+            "extensionCacheMs": 0.477521
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.779189,
+            "vsCodeMs": 34.14537,
+            "extensionCacheMs": 0.505864
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 32.77662,
+            "atlasMs": 1.856483,
+            "extensionCacheMs": 0.505352
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.560961,
+            "vsCodeMs": 32.315374,
+            "extensionCacheMs": 0.503048
+          }
+        ],
+        "atlasMs": {
+          "median": 1.8080275000000001,
+          "p95": 2.628372
+        },
+        "vsCodeMs": {
+          "median": 33.549596,
+          "p95": 43.260394
+        },
+        "extensionCacheMs": {
+          "median": 0.4913415,
+          "p95": 0.819879
+        }
+      },
+      {
+        "query": "logger_1",
+        "count": 500,
+        "samples": [
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.982362,
+            "vsCodeMs": 29.004396,
+            "extensionCacheMs": 0.646055
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.505101,
+            "atlasMs": 1.85505,
+            "extensionCacheMs": 0.469035
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.949291,
+            "vsCodeMs": 27.978773,
+            "extensionCacheMs": 0.467883
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.308976,
+            "atlasMs": 1.803264,
+            "extensionCacheMs": 0.470638
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.977944,
+            "vsCodeMs": 28.687935,
+            "extensionCacheMs": 0.498179
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 29.004667,
+            "atlasMs": 1.840153,
+            "extensionCacheMs": 0.499
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.04494,
+            "vsCodeMs": 29.74661,
+            "extensionCacheMs": 0.492389
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 31.119435,
+            "atlasMs": 1.823441,
+            "extensionCacheMs": 0.471229
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 2.036358,
+            "vsCodeMs": 38.778605,
+            "extensionCacheMs": 0.48791
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 27.708944,
+            "atlasMs": 1.547957,
+            "extensionCacheMs": 0.491527
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.203034,
+            "vsCodeMs": 29.611556,
+            "extensionCacheMs": 0.495816
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.476861,
+            "atlasMs": 1.854909,
+            "extensionCacheMs": 0.471229
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.620002,
+            "vsCodeMs": 42.985011,
+            "extensionCacheMs": 0.467673
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.693932,
+            "atlasMs": 1.877712,
+            "extensionCacheMs": 0.4882
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.905369,
+            "vsCodeMs": 28.860435,
+            "extensionCacheMs": 0.467502
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.922377,
+            "atlasMs": 1.858867,
+            "extensionCacheMs": 0.51486
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.880042,
+            "vsCodeMs": 43.908422,
+            "extensionCacheMs": 0.614175
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.234614,
+            "atlasMs": 2.70751,
+            "extensionCacheMs": 0.495043
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.612027,
+            "vsCodeMs": 28.903756,
+            "extensionCacheMs": 0.47175
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 27.596171,
+            "atlasMs": 1.887221,
+            "extensionCacheMs": 0.491166
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.671087,
+            "vsCodeMs": 29.302016,
+            "extensionCacheMs": 0.467753
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.166019,
+            "atlasMs": 1.914391,
+            "extensionCacheMs": 0.467382
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.865314,
+            "vsCodeMs": 28.337416,
+            "extensionCacheMs": 0.491606
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.408102,
+            "atlasMs": 1.839882,
+            "extensionCacheMs": 0.490605
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.006969,
+            "vsCodeMs": 28.106173,
+            "extensionCacheMs": 0.465809
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 29.140031,
+            "atlasMs": 1.84388,
+            "extensionCacheMs": 0.493961
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.548448,
+            "vsCodeMs": 29.487349,
+            "extensionCacheMs": 0.467382
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.916536,
+            "atlasMs": 1.842927,
+            "extensionCacheMs": 0.494171
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.54407,
+            "vsCodeMs": 27.86874,
+            "extensionCacheMs": 0.465448
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 28.813505,
+            "atlasMs": 1.950368,
+            "extensionCacheMs": 0.498009
+          }
+        ],
+        "atlasMs": {
+          "median": 1.7371755,
+          "p95": 2.036358
+        },
+        "vsCodeMs": {
+          "median": 28.83697,
+          "p95": 42.985011
+        },
+        "extensionCacheMs": {
+          "median": 0.4894025,
+          "p95": 0.614175
+        }
+      },
+      {
+        "query": "client_090",
+        "count": 5,
+        "samples": [
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 29.38337,
+            "atlasMs": 2.028143,
+            "extensionCacheMs": 0.652457
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.120691,
+            "vsCodeMs": 24.453995,
+            "extensionCacheMs": 0.704745
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.302392,
+            "atlasMs": 1.792473,
+            "extensionCacheMs": 0.687012
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.944071,
+            "vsCodeMs": 24.169154,
+            "extensionCacheMs": 0.716777
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.209319,
+            "atlasMs": 1.96373,
+            "extensionCacheMs": 0.658899
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.906401,
+            "vsCodeMs": 23.896135,
+            "extensionCacheMs": 0.832112
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.123999,
+            "atlasMs": 1.877983,
+            "extensionCacheMs": 0.659801
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.062432,
+            "vsCodeMs": 24.655107,
+            "extensionCacheMs": 0.712629
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.789681,
+            "atlasMs": 1.87641,
+            "extensionCacheMs": 0.650453
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.998132,
+            "vsCodeMs": 24.274818,
+            "extensionCacheMs": 0.742134
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.215177,
+            "atlasMs": 1.95174,
+            "extensionCacheMs": 0.65457
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.980218,
+            "vsCodeMs": 24.283838,
+            "extensionCacheMs": 0.691179
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.577463,
+            "atlasMs": 1.906726,
+            "extensionCacheMs": 0.653729
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.996639,
+            "vsCodeMs": 24.508426,
+            "extensionCacheMs": 0.696139
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.116539,
+            "atlasMs": 1.944637,
+            "extensionCacheMs": 0.626308
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.053566,
+            "vsCodeMs": 25.888909,
+            "extensionCacheMs": 0.69164
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.038816,
+            "atlasMs": 1.912919,
+            "extensionCacheMs": 0.661884
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.003251,
+            "vsCodeMs": 24.117918,
+            "extensionCacheMs": 0.716607
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 25.924676,
+            "atlasMs": 1.912216,
+            "extensionCacheMs": 0.68051
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.876636,
+            "vsCodeMs": 23.843193,
+            "extensionCacheMs": 0.706929
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 34.604294,
+            "atlasMs": 1.869336,
+            "extensionCacheMs": 0.721626
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.577212,
+            "vsCodeMs": 23.745953,
+            "extensionCacheMs": 0.716466
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.260173,
+            "atlasMs": 1.790039,
+            "extensionCacheMs": 0.66502
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.855235,
+            "vsCodeMs": 23.096243,
+            "extensionCacheMs": 0.719913
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.30534,
+            "atlasMs": 1.972328,
+            "extensionCacheMs": 0.674708
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 0.82562,
+            "vsCodeMs": 23.122597,
+            "extensionCacheMs": 0.628021
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 24.771896,
+            "atlasMs": 1.870589,
+            "extensionCacheMs": 0.65984
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.532438,
+            "vsCodeMs": 24.64669,
+            "extensionCacheMs": 0.729922
+          },
+          {
+            "atlasFirst": false,
+            "vsCodeMs": 23.736194,
+            "atlasMs": 1.820996,
+            "extensionCacheMs": 0.659631
+          },
+          {
+            "atlasFirst": true,
+            "atlasMs": 1.825465,
+            "vsCodeMs": 25.624349,
+            "extensionCacheMs": 0.690788
+          }
+        ],
+        "atlasMs": {
+          "median": 1.791256,
+          "p95": 1.972328
+        },
+        "vsCodeMs": {
+          "median": 24.293115,
+          "p95": 29.38337
+        },
+        "extensionCacheMs": {
+          "median": 0.6889,
+          "p95": 0.742134
+        }
+      }
+    ],
+    "pairedQueries": 240,
+    "summary": {
+      "atlasMs": {
+        "median": 1.8051374999999998,
+        "p95": 1.985664
+      },
+      "vsCodeMs": {
+        "median": 25.106641,
+        "p95": 34.874881
+      },
+      "extensionCacheMs": {
+        "median": 0.5642579999999999,
+        "p95": 0.812485
+      }
+    },
+    "atlasWins": 240
+  },
+  "firstPair": {
+    "atlasFirst": true,
+    "atlasMs": 163.075152,
+    "vsCodeMs": 312.656967,
+    "query": "router"
+  },
+  "plan": {
+    "queries": [
+      "router",
+      "invoice_01",
+      "event_102",
+      "cache_19362",
+      "no_such_module",
+      "token",
+      "logger_1",
+      "client_090"
+    ],
+    "warmups": 0,
+    "files": 20000,
+    "runs": 30
+  },
+  "inputSHA256": {
+    "probe.py": "e30911e7d8b596a47e4aa07ce0347c8481cda5801a1f05e4bd08750c1fb009f6",
+    "quick_open.py": "6e33b52f71f6d1ec7dc2c47b0c81198848da0ad3f8263b4d6a70178eb37277a6",
+    "benchmark.py": "34812dd02065dd97310e021565b704f9f267fbbeb3c5935d3b6043bb82341a93",
+    "search.cjs": "1646ee72585ffec08708871b0a986f5ce7de3af56254d5a9cedc6c8cadbea851",
+    "run.py": "4e65b4694d311a6bead378e68979ef5e4852fd69735b703e87d0b559a172c149",
+    "product.json": "94467f297eb080cfb7803630aa62955cb60678bf6c9651091a9bc54fa2674429"
+  },
+  "inventorySHA256": "dca0172d4e62211e5e6518a72a4822dbbc31ce5e3cf088f3122f7f8ac27061e0",
+  "vsCodeCommit": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "system": "Linux",
+  "release": "7.0.0-1020-azure",
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "utc": "2027-01-01T15:47:16.554175+00:00"
+}

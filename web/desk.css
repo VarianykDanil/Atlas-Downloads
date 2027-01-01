@@ -93,3 +93,10 @@ dialog #reset,#create .line{margin-top:15px}
   #bar input{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.page button{padding:4px 9px;font-size:12px}
+#pager[hidden]{display:none}
+#filters{width:min(410px,94vw)}
+#filters p{line-height:1.5;font-size:13px;color:var(--soft)}
+#filters input,#filters select{min-width:0;flex:1}
+#feedback:empty{display:none}
+@media(max-height:600px){aside section{display:none}aside{gap:6px}}

@@ -1,0 +1,659 @@
+{
+  "macDebug": {
+    "measured": {
+      "lookupMs": [
+        41.38,
+        87.602792,
+        59.087792,
+        56.184042,
+        31.01225,
+        28.138291,
+        51.332708,
+        40.390666,
+        37.218125,
+        58.326916,
+        33.085417,
+        54.109291,
+        38.450875,
+        31.551375,
+        31.683458,
+        44.501291,
+        41.401334,
+        44.877709,
+        35.083417,
+        30.148,
+        30.209875,
+        27.770917,
+        39.306833,
+        26.448875,
+        35.3615,
+        36.941375,
+        42.133875,
+        27.314,
+        32.423583,
+        27.86725
+      ],
+      "lookupAndLayoutMs": [
+        41.432125,
+        87.653625,
+        59.105167,
+        56.225208,
+        31.034083,
+        28.155208,
+        51.365083,
+        40.509666,
+        37.23325,
+        63.08875,
+        33.097458,
+        54.251541,
+        38.466084,
+        31.580791,
+        31.703,
+        44.512916,
+        41.422625,
+        44.889292,
+        35.132167,
+        30.169959,
+        30.25175,
+        27.783667,
+        39.3215,
+        26.503375,
+        35.394792,
+        46.04,
+        42.147291,
+        27.330542,
+        32.436542,
+        27.883708
+      ],
+      "fullBitmapMs": [
+        605.460041,
+        825.235209,
+        811.693208,
+        805.438,
+        611.542875,
+        534.1465,
+        681.517333,
+        602.93275,
+        550.865833,
+        753.306666,
+        618.259917,
+        627.535041,
+        670.364167,
+        523.536416,
+        503.509541,
+        457.15425,
+        455.774,
+        445.433834,
+        449.732917,
+        418.389917,
+        468.316917,
+        457.134209,
+        460.79325,
+        449.055417,
+        449.958667,
+        505.065792,
+        461.200166,
+        449.020042,
+        437.75775,
+        461.907417
+      ]
+    },
+    "unloaded": {
+      "lookupMs": [
+        25.000917,
+        22.51775,
+        24.395792,
+        22.892708,
+        23.3665,
+        23.5265,
+        23.230625,
+        25.947292,
+        25.279417,
+        26.669125,
+        22.981416,
+        25.526666,
+        28.884083,
+        23.5405,
+        23.249917,
+        22.976458,
+        23.558834,
+        23.978667,
+        24.188875,
+        23.252458,
+        23.95625,
+        22.915792,
+        23.237542,
+        23.75025,
+        22.979625,
+        23.594667,
+        23.288417,
+        23.332042,
+        23.4395,
+        24.157792
+      ],
+      "lookupAndLayoutMs": [
+        25.014959,
+        22.5275,
+        24.407334,
+        22.902208,
+        23.376708,
+        23.537083,
+        23.238458,
+        25.959333,
+        25.289958,
+        26.677792,
+        22.99075,
+        25.538083,
+        28.892708,
+        23.549958,
+        23.26025,
+        22.985416,
+        23.567334,
+        23.988083,
+        24.198583,
+        23.262166,
+        24.0125,
+        22.924959,
+        23.247209,
+        23.759875,
+        22.989041,
+        23.604083,
+        23.297667,
+        23.341167,
+        23.448625,
+        24.167542
+      ],
+      "fullBitmapMs": [
+        258.073167,
+        250.426416,
+        251.495709,
+        253.040583,
+        248.669417,
+        249.987958,
+        252.9405,
+        275.607292,
+        257.783,
+        266.2645,
+        251.720625,
+        256.927666,
+        268.572666,
+        245.615166,
+        265.885167,
+        247.641708,
+        251.711084,
+        252.852542,
+        255.492583,
+        249.303,
+        252.906166,
+        254.189375,
+        253.831625,
+        253.79175,
+        261.962583,
+        249.278042,
+        252.311458,
+        251.850209,
+        256.409667,
+        252.773667
+      ]
+    }
+  },
+  "macUnsaved": [
+    {
+      "completeMs": 2017.104666,
+      "firstMs": 2.126333
+    },
+    {
+      "completeMs": 8.818375,
+      "firstMs": 0.176166
+    },
+    {
+      "completeMs": 5.844166,
+      "firstMs": 0.103833
+    },
+    {
+      "completeMs": 6.862917,
+      "firstMs": 0.1115
+    },
+    {
+      "completeMs": 6.359208,
+      "firstMs": 0.139625
+    },
+    {
+      "completeMs": 6.241208,
+      "firstMs": 0.0865
+    },
+    {
+      "completeMs": 5.976084,
+      "firstMs": 0.130917
+    },
+    {
+      "completeMs": 6.187208,
+      "firstMs": 0.101083
+    },
+    {
+      "completeMs": 6.197792,
+      "firstMs": 0.100208
+    },
+    {
+      "completeMs": 6.081042,
+      "firstMs": 0.086333
+    },
+    {
+      "completeMs": 6.184125,
+      "firstMs": 0.126666
+    },
+    {
+      "completeMs": 6.213834,
+      "firstMs": 0.117584
+    },
+    {
+      "completeMs": 6.503459,
+      "firstMs": 0.107959
+    },
+    {
+      "completeMs": 6.519875,
+      "firstMs": 0.113792
+    },
+    {
+      "completeMs": 6.173667,
+      "firstMs": 0.088042
+    },
+    {
+      "completeMs": 6.222625,
+      "firstMs": 0.082333
+    },
+    {
+      "completeMs": 6.130917,
+      "firstMs": 0.119667
+    },
+    {
+      "completeMs": 5.97025,
+      "firstMs": 0.100209
+    },
+    {
+      "completeMs": 5.977083,
+      "firstMs": 0.094791
+    },
+    {
+      "completeMs": 6.049791,
+      "firstMs": 0.099958
+    },
+    {
+      "completeMs": 5.986083,
+      "firstMs": 0.122792
+    },
+    {
+      "completeMs": 5.843833,
+      "firstMs": 0.081875
+    },
+    {
+      "completeMs": 5.947208,
+      "firstMs": 0.107291
+    },
+    {
+      "completeMs": 5.768,
+      "firstMs": 0.096958
+    },
+    {
+      "completeMs": 5.797791,
+      "firstMs": 0.075916
+    },
+    {
+      "completeMs": 5.756709,
+      "firstMs": 0.102042
+    },
+    {
+      "completeMs": 5.698833,
+      "firstMs": 0.078666
+    },
+    {
+      "completeMs": 5.813,
+      "firstMs": 0.091583
+    },
+    {
+      "completeMs": 5.793042,
+      "firstMs": 0.10225
+    },
+    {
+      "completeMs": 5.7105,
+      "firstMs": 0.104291
+    }
+  ],
+  "linuxInstalledFresh": [
+    {
+      "editorReady": 460.797,
+      "querySubmitted": 468.275,
+      "complete": 539.847,
+      "firstSelectable": 553.49,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 610.186,
+      "peakBytes": 141950976,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 253.796,
+      "querySubmitted": 264.096,
+      "complete": 343.477,
+      "firstSelectable": 348.356,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 403.667,
+      "peakBytes": 142012416,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 343.424,
+      "querySubmitted": 355.18,
+      "complete": 438.207,
+      "firstSelectable": 441.467,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 498.291,
+      "peakBytes": 141860864,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 232.928,
+      "querySubmitted": 239.965,
+      "complete": 313.223,
+      "firstSelectable": 325.799,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 379.042,
+      "peakBytes": 142004224,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 277.22,
+      "querySubmitted": 285.995,
+      "firstSelectable": 374.915,
+      "complete": 375.657,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 441.54,
+      "peakBytes": 142008320,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 248.278,
+      "querySubmitted": 254.329,
+      "complete": 321.686,
+      "firstSelectable": 322.34,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 377.649,
+      "peakBytes": 142127104,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 224.68,
+      "querySubmitted": 231.901,
+      "complete": 306.706,
+      "firstSelectable": 319.464,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 375.413,
+      "peakBytes": 141844480,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 229.656,
+      "querySubmitted": 236.59,
+      "complete": 309.782,
+      "firstSelectable": 321.503,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 380.667,
+      "peakBytes": 142012416,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 343.401,
+      "querySubmitted": 351.587,
+      "complete": 458.988,
+      "firstSelectable": 461.677,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 533.897,
+      "peakBytes": 141910016,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 298.318,
+      "querySubmitted": 305.575,
+      "complete": 392.805,
+      "firstSelectable": 399.893,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 474.018,
+      "peakBytes": 142004224,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 237.669,
+      "querySubmitted": 246.037,
+      "complete": 326.061,
+      "firstSelectable": 333.126,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 390.465,
+      "peakBytes": 142012416,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 269.344,
+      "querySubmitted": 281.697,
+      "complete": 373.662,
+      "firstSelectable": 377.191,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 449.8,
+      "peakBytes": 142012416,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 255.767,
+      "querySubmitted": 263.043,
+      "complete": 332.386,
+      "firstSelectable": 347.597,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 407.327,
+      "peakBytes": 142024704,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 317.966,
+      "querySubmitted": 327.252,
+      "firstSelectable": 415.491,
+      "complete": 416.113,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 516.628,
+      "peakBytes": 142008320,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 263.698,
+      "querySubmitted": 269.732,
+      "firstSelectable": 331.644,
+      "complete": 332.203,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 385.129,
+      "peakBytes": 141971456,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 232.346,
+      "querySubmitted": 239.992,
+      "firstSelectable": 305.04,
+      "complete": 305.707,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 358.955,
+      "peakBytes": 141881344,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 249.926,
+      "querySubmitted": 256.896,
+      "firstSelectable": 324.851,
+      "complete": 325.579,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 387.847,
+      "peakBytes": 141975552,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 254.135,
+      "querySubmitted": 262.236,
+      "firstSelectable": 327.302,
+      "complete": 327.787,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 406.99,
+      "peakBytes": 142000128,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 247.503,
+      "querySubmitted": 255.486,
+      "complete": 320.571,
+      "firstSelectable": 323.981,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 381.076,
+      "peakBytes": 142008320,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 263.744,
+      "querySubmitted": 287.324,
+      "firstSelectable": 404.928,
+      "complete": 406.074,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 470.63,
+      "peakBytes": 141848576,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 251.854,
+      "querySubmitted": 258.0,
+      "firstSelectable": 323.083,
+      "complete": 323.721,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 373.557,
+      "peakBytes": 142004224,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 212.963,
+      "querySubmitted": 219.126,
+      "complete": 282.756,
+      "firstSelectable": 283.653,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 336.191,
+      "peakBytes": 142045184,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 257.417,
+      "querySubmitted": 264.546,
+      "firstSelectable": 328.417,
+      "complete": 331.692,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 382.701,
+      "peakBytes": 142200832,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 234.245,
+      "querySubmitted": 242.283,
+      "complete": 313.818,
+      "firstSelectable": 324.962,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 384.901,
+      "peakBytes": 142073856,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 244.613,
+      "querySubmitted": 250.587,
+      "complete": 321.211,
+      "firstSelectable": 334.211,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 398.656,
+      "peakBytes": 142069760,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 212.832,
+      "querySubmitted": 219.08,
+      "complete": 286.46,
+      "firstSelectable": 287.126,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 338.224,
+      "peakBytes": 142045184,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 213.987,
+      "querySubmitted": 219.33,
+      "complete": 285.544,
+      "firstSelectable": 286.394,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 338.917,
+      "peakBytes": 141877248,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 287.679,
+      "querySubmitted": 297.558,
+      "complete": 374.586,
+      "firstSelectable": 381.284,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 434.609,
+      "peakBytes": 142077952,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 282.251,
+      "querySubmitted": 287.935,
+      "firstSelectable": 352.31,
+      "complete": 354.775,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 407.874,
+      "peakBytes": 142069760,
+      "path": "beta/src/zz/late70.ts"
+    },
+    {
+      "editorReady": 243.387,
+      "querySubmitted": 250.437,
+      "complete": 319.499,
+      "firstSelectable": 321.985,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 376.045,
+      "peakBytes": 142008320,
+      "path": "beta/src/zz/late70.ts"
+    }
+  ],
+  "linuxInstalledWarm": {
+    "firstSelectableMs": [
+      28.738125,
+      36.562542,
+      34.399917,
+      35.705083,
+      33.820083,
+      29.60275,
+      33.870042,
+      32.083875,
+      32.430083,
+      34.943375,
+      35.144291,
+      31.271875,
+      35.622333,
+      38.483375,
+      38.394125,
+      34.473709,
+      33.412333,
+      33.374333,
+      36.320666,
+      30.943083,
+      35.429875,
+      31.47925,
+      35.5115,
+      32.213125,
+      36.946875,
+      30.817375,
+      37.089917,
+      37.3085,
+      36.156542,
+      33.533125
+    ],
+    "renamed": "beta/src/zz/renamed70.ts"
+  }
+}

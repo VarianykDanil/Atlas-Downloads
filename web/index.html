@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>Atlas Web · Local code editor</title>
 <link rel="icon" href="../media/icon.webp">
-<link rel="stylesheet" href="desk.css?v=69">
-<script type="module" src="desk.js?v=69"></script>
+<link rel="stylesheet" href="desk.css?v=70">
+<script type="module" src="desk.js?v=70"></script>
 </head>
 <body>
 <header>
@@ -27,7 +27,11 @@
 <button id="sensitive" aria-pressed="false" title="Match case">Aa</button>
 <button id="names" aria-pressed="false" title="Match file names only">Name</button>
 </div>
-<small id="count"></small><div id="files"></div>
+<div class="line page"><small id="count" aria-live="polite"></small>
+<button id="rules" aria-label="File filters and presets">Filters</button></div>
+<div id="files"></div>
+<div class="line page" id="pager" hidden>
+<button id="prev" aria-label="Previous page">←</button><small id="range"></small><button id="next" aria-label="Next page">→</button></div>
 <section><strong><i data-lucide="shield-check"></i>Local workspace</strong><p>File contents stay in this tab. Save or download your changes before leaving.</p></section>
 </aside>
 <article>
@@ -44,6 +48,15 @@
 </main>
 <input type="file" multiple hidden id="pick">
 <input type="file" multiple webkitdirectory hidden id="tree">
+<dialog id="filters">
+<div class="line"><strong>File filters</strong><button aria-label="Close" data-close>×</button></div>
+<label>Exclude extensions<input id="exclude" maxlength="160" placeholder="log, min.js" autocomplete="off"></label>
+<p>Use commas to separate up to 16 extensions. Presets save these exclusions and your matching options in this browser. Search text stays out of presets.</p>
+<div class="line"><input id="title" aria-label="Preset name" placeholder="Preset name" maxlength="32" autocomplete="off"><button id="store">Save preset</button></div>
+<div class="line"><select id="presets" aria-label="Saved presets"></select><button id="use">Load</button><button id="erase">Delete</button></div>
+<p id="feedback" role="status"></p>
+<div class="line"><button id="clearRules">Reset filters</button><button class="primary" id="apply">Apply</button></div>
+</dialog>
 <dialog id="prefs">
 <div class="line"><strong>Editor settings</strong><button aria-label="Close" autofocus data-close>×</button></div>
 <label>Theme<select id="theme"><option value="dusk">Dusk</option><option value="day">Daylight</option><option value="ink">High contrast</option></select></label>

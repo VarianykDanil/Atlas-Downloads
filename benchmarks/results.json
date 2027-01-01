@@ -2,6 +2,90 @@
   "tests": [
     {
       "id": "first-mac",
+      "group": "First request",
+      "name": "Mac · first filename search",
+      "version": "RC 26",
+      "atlas": 11.046270499999999,
+      "other": 43.362167,
+      "p95": 15.841334,
+      "otherP95": 72.421875,
+      "baseline": "VS Code file API",
+      "unit": "ms",
+      "detail": "Each of 30 fresh processes found all 1,000 paths matching “router” among 20,000 files. Atlas finished sooner in 30 pairs against VS Code 1.148.0. This measures query to complete results with warm filesystem caches. Startup and rendering are excluded.",
+      "source": "./benchmarks/rc26-mac.json"
+    },
+    {
+      "id": "first-windows",
+      "group": "First request",
+      "name": "Windows · first filename search",
+      "version": "RC 26",
+      "atlas": 40.45745,
+      "other": 350.56395,
+      "p95": 65.4675,
+      "otherP95": 493.8449,
+      "baseline": "VS Code file API",
+      "unit": "ms",
+      "detail": "Each of 30 fresh processes found all 1,000 paths matching “router” among 20,000 files. Atlas finished sooner in 30 pairs against VS Code 1.151.1. This measures query to complete results with warm filesystem caches. Startup and rendering are excluded.",
+      "source": "./benchmarks/rc26-windows.json"
+    },
+    {
+      "id": "first-linux",
+      "group": "First request",
+      "name": "Linux · first filename search",
+      "version": "RC 26",
+      "atlas": 26.2313745,
+      "other": 396.320313,
+      "p95": 40.382645,
+      "otherP95": 774.863297,
+      "baseline": "VS Code file API",
+      "unit": "ms",
+      "detail": "Each of 30 fresh processes found all 1,000 paths matching “router” among 20,000 files. Atlas finished sooner in 30 pairs against VS Code 1.151.1. This measures query to complete results with warm filesystem caches. Startup and rendering are excluded.",
+      "source": "./benchmarks/rc26-linux.json"
+    },
+    {
+      "id": "reindex-mac",
+      "group": "Fresh index",
+      "name": "Mac · eight filename queries",
+      "version": "RC 26",
+      "atlas": 7.4280835,
+      "other": 21.950457999999998,
+      "p95": 9.429084,
+      "otherP95": 27.73025,
+      "baseline": "VS Code file API",
+      "unit": "ms",
+      "detail": "Both processes stayed open. Atlas rebuilt its index on each query across 20,000 files. All answers matched, including empty results. Atlas finished sooner in 240 of 240 pairs.",
+      "source": "./benchmarks/rc26-mac-mixed.json"
+    },
+    {
+      "id": "reindex-windows",
+      "group": "Fresh index",
+      "name": "Windows · eight filename queries",
+      "version": "RC 26",
+      "atlas": 29.4215,
+      "other": 79.2844,
+      "p95": 46.796,
+      "otherP95": 152.4066,
+      "baseline": "VS Code file API",
+      "unit": "ms",
+      "detail": "Both processes stayed open. Atlas rebuilt its index on each query across 20,000 files. All answers matched, including empty results. Atlas finished sooner in 238 of 240 pairs.",
+      "source": "./benchmarks/rc26-windows-mixed.json"
+    },
+    {
+      "id": "reindex-linux",
+      "group": "Fresh index",
+      "name": "Linux · eight filename queries",
+      "version": "RC 26",
+      "atlas": 24.5535165,
+      "other": 25.633373,
+      "p95": 34.418847,
+      "otherP95": 44.185862,
+      "baseline": "VS Code file API",
+      "unit": "ms",
+      "detail": "Both processes stayed open. Atlas rebuilt its index on each query across 20,000 files. All answers matched, including empty results. Atlas finished sooner in 158 of 240 pairs.",
+      "source": "./benchmarks/rc26-linux-mixed.json"
+    },
+    {
+      "id": "first-mac-rc25",
       "group": "Fresh index",
       "name": "Mac · filename search",
       "version": "RC 25",
@@ -15,7 +99,7 @@
       "source": "./benchmarks/rc25.json"
     },
     {
-      "id": "first-windows",
+      "id": "first-windows-rc25",
       "group": "Fresh index",
       "name": "Windows · filename search",
       "version": "RC 25",
@@ -29,7 +113,7 @@
       "source": "./benchmarks/rc25-windows.json"
     },
     {
-      "id": "first-linux",
+      "id": "first-linux-rc25",
       "group": "Fresh index",
       "name": "Linux · filename search",
       "version": "RC 25",

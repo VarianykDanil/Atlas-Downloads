@@ -1,0 +1,1038 @@
+{
+  "utc": "2027-01-01T15:42:44.763010+00:00",
+  "system": "Linux",
+  "release": "7.0.0-1020-azure",
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "cache": "OS cache retained, fresh processes",
+  "warmups": 0,
+  "vsCodeCommit": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "acceptance": {
+    "files": 100000,
+    "excluded": 4,
+    "inventorySHA256": "4f88fe03cc2eeb15562c2f394d73ce5a99355680882bb9b3f0f822826e3a4596",
+    "before": {
+      "scanMs": 121.688036,
+      "matchMs": 3.6761060000000043,
+      "firstAvailableMs": 121.681624,
+      "firstHit": "beta/src/zz/late70.ts",
+      "elapsedMs": 125.364142,
+      "peakBytes": 41074688,
+      "launchEpochMs": 1798818172197.1018,
+      "launchToQueryMs": 28.782470703125,
+      "count": 1,
+      "warm": [
+        {
+          "query": "duplicate70",
+          "elapsedMs": 3.783196,
+          "count": 2
+        },
+        {
+          "query": "東京70",
+          "elapsedMs": 2.951364,
+          "count": 1
+        },
+        {
+          "query": "deep70",
+          "elapsedMs": 3.450796,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.720028,
+          "count": 1
+        },
+        {
+          "query": "renamed70",
+          "elapsedMs": 3.545072,
+          "count": 0
+        },
+        {
+          "query": "hidden70",
+          "elapsedMs": 3.594631,
+          "count": 0
+        },
+        {
+          "query": "ignored70",
+          "elapsedMs": 3.78549,
+          "count": 0
+        },
+        {
+          "query": "missing70",
+          "elapsedMs": 3.552525,
+          "count": 0
+        },
+        {
+          "query": "entry_0000",
+          "elapsedMs": 3.972249,
+          "count": 20
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.546244,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 4.239928,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 7.021165,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 7.128114,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 6.728699,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 5.96256,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 4.826181,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.815125,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.649667,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.553146,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.52279,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.505819,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.582521,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 5.288554,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 4.669532,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 4.351516,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 5.251584,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 5.306086,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 4.698704,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 4.244336,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 4.041829,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.848648,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.679232,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.578605,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.557665,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.510026,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.508704,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 3.755785,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 4.113542,
+          "count": 1
+        }
+      ]
+    },
+    "warmLateMs": {
+      "median": 3.9452385,
+      "p95": 7.021165
+    },
+    "ui": {
+      "editorReady": 3489.266,
+      "querySubmitted": 3507.703,
+      "complete": 3661.958,
+      "firstSelectable": 3665.148,
+      "status": "Ready  ·  1–1 of 1  ·  100,000 files  ·  4 excluded",
+      "opened": 3766.659,
+      "peakBytes": 140627968,
+      "path": "beta/src/zz/late70.ts"
+    },
+    "afterRename": {
+      "scanMs": 174.228677,
+      "matchMs": 5.660556999999983,
+      "firstAvailableMs": 174.220632,
+      "firstHit": "beta/src/zz/renamed70.ts",
+      "elapsedMs": 179.889234,
+      "peakBytes": 46428160,
+      "launchEpochMs": 1798818176678.5615,
+      "launchToQueryMs": 36.916015625,
+      "count": 1,
+      "warm": [
+        {
+          "query": "duplicate70",
+          "elapsedMs": 5.307228,
+          "count": 2
+        },
+        {
+          "query": "東京70",
+          "elapsedMs": 3.677829,
+          "count": 1
+        },
+        {
+          "query": "deep70",
+          "elapsedMs": 5.099782,
+          "count": 1
+        },
+        {
+          "query": "late70",
+          "elapsedMs": 5.204867,
+          "count": 0
+        },
+        {
+          "query": "renamed70",
+          "elapsedMs": 5.288133,
+          "count": 1
+        },
+        {
+          "query": "hidden70",
+          "elapsedMs": 4.998983,
+          "count": 0
+        },
+        {
+          "query": "ignored70",
+          "elapsedMs": 5.292303,
+          "count": 0
+        },
+        {
+          "query": "missing70",
+          "elapsedMs": 4.988454,
+          "count": 0
+        },
+        {
+          "query": "entry_0000",
+          "elapsedMs": 6.077255,
+          "count": 20
+        }
+      ]
+    },
+    "renamedSHA256": "b25315046e34f8b61e9f4947f7d7c526cccff84a6c0844e0f92001a002aba219"
+  },
+  "comparison": {
+    "files": 20000,
+    "inventorySHA256": "dca0172d4e62211e5e6518a72a4822dbbc31ce5e3cf088f3122f7f8ac27061e0",
+    "query": "router",
+    "count": 1000,
+    "atlasWins": 30,
+    "samples": [
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.545033,
+          "matchMs": 0.7608789999999992,
+          "firstAvailableMs": 0.941907,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.305912,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818179099.9414,
+          "launchToQueryMs": 27.922607421875,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 512.384079,
+          "peakBytes": 180924416,
+          "firstAvailableMs": 512.384079,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818179168.2737,
+          "launchToQueryMs": 6863.726318359375
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 38.772051,
+          "matchMs": 1.610593999999999,
+          "firstAvailableMs": 1.370335,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 40.382645,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818195501.226,
+          "launchToQueryMs": 41.987548828125,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 450.301996,
+          "peakBytes": 174223360,
+          "firstAvailableMs": 450.301996,
+          "firstHit": "packages/p082/src/router_16560.ts",
+          "launchEpochMs": 1798818186878.914,
+          "launchToQueryMs": 7789.0859375
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 40.130334,
+          "matchMs": 1.5367260000000016,
+          "firstAvailableMs": 1.353424,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 41.66706,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818195624.616,
+          "launchToQueryMs": 37.69677734375,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 774.863297,
+          "peakBytes": 172195840,
+          "firstAvailableMs": 774.863297,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818195753.877,
+          "launchToQueryMs": 7690.123046875
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.580158,
+          "matchMs": 0.8748909999999981,
+          "firstAvailableMs": 0.940214,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.455049,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818212005.9883,
+          "launchToQueryMs": 35.05615234375,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 542.008624,
+          "peakBytes": 173355008,
+          "firstAvailableMs": 542.008624,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818204640.8645,
+          "launchToQueryMs": 6581.135498046875
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.212762,
+          "matchMs": 0.8962519999999969,
+          "firstAvailableMs": 0.970951,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.109014,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818212123.9736,
+          "launchToQueryMs": 27.963134765625,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 387.048151,
+          "peakBytes": 173547520,
+          "firstAvailableMs": 387.048151,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818212242.3179,
+          "launchToQueryMs": 6111.68212890625
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.330404,
+          "matchMs": 0.9687369999999973,
+          "firstAvailableMs": 0.941806,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.299141,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818226026.8271,
+          "launchToQueryMs": 28.412109375,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 371.837649,
+          "peakBytes": 174608384,
+          "firstAvailableMs": 371.837649,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818219013.6062,
+          "launchToQueryMs": 6166.393798828125
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.209499,
+          "matchMs": 0.9762710000000006,
+          "firstAvailableMs": 0.933231,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.18577,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818226144.6958,
+          "launchToQueryMs": 28.254150390625,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 405.592475,
+          "peakBytes": 179802112,
+          "firstAvailableMs": 405.592475,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818226262.9841,
+          "launchToQueryMs": 5730.015869140625
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.600425,
+          "matchMs": 0.8024169999999984,
+          "firstAvailableMs": 0.986079,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.402842,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818240289.3137,
+          "launchToQueryMs": 33.13232421875,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 455.689695,
+          "peakBytes": 174620672,
+          "firstAvailableMs": 455.689695,
+          "firstHit": "packages/p082/src/router_16560.ts",
+          "launchEpochMs": 1798818233123.7712,
+          "launchToQueryMs": 6496.228759765625
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.207663,
+          "matchMs": 0.9522459999999988,
+          "firstAvailableMs": 0.936456,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.159909,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818240407.4646,
+          "launchToQueryMs": 28.175537109375,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 359.625049,
+          "peakBytes": 174817280,
+          "firstAvailableMs": 359.625049,
+          "firstHit": "packages/p082/src/router_16560.ts",
+          "launchEpochMs": 1798818240525.7324,
+          "launchToQueryMs": 6132.267578125
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.389974,
+          "matchMs": 0.9173710000000028,
+          "firstAvailableMs": 0.930135,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.307345,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818254197.5376,
+          "launchToQueryMs": 28.384765625,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 342.39086,
+          "peakBytes": 175001600,
+          "firstAvailableMs": 342.39086,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818247290.89,
+          "launchToQueryMs": 6226.110107421875
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.810879,
+          "matchMs": 0.8999179999999996,
+          "firstAvailableMs": 0.965811,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.710797,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818254316.2961,
+          "launchToQueryMs": 29.75830078125,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 369.189382,
+          "peakBytes": 173940736,
+          "firstAvailableMs": 369.189382,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818254434.6023,
+          "launchToQueryMs": 6045.397705078125
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.385642,
+          "matchMs": 0.7614099999999979,
+          "firstAvailableMs": 0.949732,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.147052,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818268102.7136,
+          "launchToQueryMs": 28.3447265625,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 243.080926,
+          "peakBytes": 172736512,
+          "firstAvailableMs": 243.080926,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818261292.8435,
+          "launchToQueryMs": 6197.156494140625
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.498304,
+          "matchMs": 0.8819859999999977,
+          "firstAvailableMs": 0.939753,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.38029,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818268220.5364,
+          "launchToQueryMs": 27.82373046875,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 792.18588,
+          "peakBytes": 173789184,
+          "firstAvailableMs": 792.18588,
+          "firstHit": "packages/p082/src/router_16560.ts",
+          "launchEpochMs": 1798818268338.9165,
+          "launchToQueryMs": 5912.08349609375
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.209667,
+          "matchMs": 0.8164030000000011,
+          "firstAvailableMs": 0.92794,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.02607,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818282691.2131,
+          "launchToQueryMs": 37.6015625,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 368.777665,
+          "peakBytes": 173936640,
+          "firstAvailableMs": 368.777665,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818275411.4219,
+          "launchToQueryMs": 6630.578125
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.453463,
+          "matchMs": 1.0639140000000005,
+          "firstAvailableMs": 0.931077,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.517377,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818282810.5947,
+          "launchToQueryMs": 27.8720703125,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 319.703632,
+          "peakBytes": 172527616,
+          "firstAvailableMs": 319.703632,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818282929.047,
+          "launchToQueryMs": 6350.952880859375
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.230472,
+          "matchMs": 0.8205799999999996,
+          "firstAvailableMs": 0.943019,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.051052,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818297115.8857,
+          "launchToQueryMs": 30.114013671875,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 411.704889,
+          "peakBytes": 179089408,
+          "firstAvailableMs": 411.704889,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818289946.3726,
+          "launchToQueryMs": 6458.62744140625
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.274163,
+          "matchMs": 0.7949219999999997,
+          "firstAvailableMs": 0.968957,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.069085,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818297235.3835,
+          "launchToQueryMs": 28.76513671875,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 537.878941,
+          "peakBytes": 174653440,
+          "firstAvailableMs": 537.878941,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818297354.8833,
+          "launchToQueryMs": 6193.11669921875
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.637747,
+          "matchMs": 0.8551749999999991,
+          "firstAvailableMs": 0.967224,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.492922,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818311237.0498,
+          "launchToQueryMs": 28.47314453125,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 475.95795,
+          "peakBytes": 178524160,
+          "firstAvailableMs": 475.95795,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818304323.5237,
+          "launchToQueryMs": 5885.476318359375
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.385466,
+          "matchMs": 0.8443749999999994,
+          "firstAvailableMs": 0.972334,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.229841,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818311355.0222,
+          "launchToQueryMs": 27.69775390625,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 374.819401,
+          "peakBytes": 176304128,
+          "firstAvailableMs": 374.819401,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818311473.3594,
+          "launchToQueryMs": 5815.640625
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.46281,
+          "matchMs": 0.7497189999999989,
+          "firstAvailableMs": 0.967875,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.212529,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818324956.7114,
+          "launchToQueryMs": 28.37451171875,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 493.398681,
+          "peakBytes": 171950080,
+          "firstAvailableMs": 493.398681,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818318102.3416,
+          "launchToQueryMs": 6135.658447265625
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.100535,
+          "matchMs": 0.7599370000000008,
+          "firstAvailableMs": 0.925476,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 25.860472,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818325074.914,
+          "launchToQueryMs": 27.69873046875,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 355.296086,
+          "peakBytes": 176357376,
+          "firstAvailableMs": 355.296086,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818325142.879,
+          "launchToQueryMs": 6425.12109375
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.41105,
+          "matchMs": 0.7583349999999989,
+          "firstAvailableMs": 0.942537,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.169385,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818339277.094,
+          "launchToQueryMs": 32.902587890625,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 359.801666,
+          "peakBytes": 172781568,
+          "firstAvailableMs": 359.801666,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818332203.264,
+          "launchToQueryMs": 6411.736083984375
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 26.824098,
+          "matchMs": 1.3267740000000003,
+          "firstAvailableMs": 0.971061,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 28.150872,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818339394.9019,
+          "launchToQueryMs": 27.691162109375,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 440.542537,
+          "peakBytes": 179109888,
+          "firstAvailableMs": 440.542537,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818339512.8794,
+          "launchToQueryMs": 5703.12060546875
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.564184,
+          "matchMs": 0.8922139999999992,
+          "firstAvailableMs": 0.943079,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.456398,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818352790.2166,
+          "launchToQueryMs": 28.28466796875,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 320.303362,
+          "peakBytes": 173785088,
+          "firstAvailableMs": 320.303362,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818346077.6985,
+          "launchToQueryMs": 6026.301513671875
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.341117,
+          "matchMs": 0.8980150000000009,
+          "firstAvailableMs": 0.948258,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.239132,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818352908.1863,
+          "launchToQueryMs": 27.92529296875,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 551.231326,
+          "peakBytes": 172810240,
+          "firstAvailableMs": 551.231326,
+          "firstHit": "packages/p082/src/router_16560.ts",
+          "launchEpochMs": 1798818353027.0994,
+          "launchToQueryMs": 6003.900634765625
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.313304,
+          "matchMs": 0.8232160000000022,
+          "firstAvailableMs": 0.944672,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.13652,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818366653.7861,
+          "launchToQueryMs": 28.111328125,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 295.487068,
+          "peakBytes": 171044864,
+          "firstAvailableMs": 295.487068,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818359890.812,
+          "launchToQueryMs": 6109.18798828125
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.243705,
+          "matchMs": 0.7774500000000018,
+          "firstAvailableMs": 0.926488,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.021155,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818366771.505,
+          "launchToQueryMs": 28.594970703125,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 594.465881,
+          "peakBytes": 173821952,
+          "firstAvailableMs": 594.465881,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818366889.8826,
+          "launchToQueryMs": 5697.117431640625
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.209832,
+          "matchMs": 0.71875,
+          "firstAvailableMs": 0.940073,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 25.928582,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818380455.8389,
+          "launchToQueryMs": 34.720458984375,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 284.12841,
+          "peakBytes": 174190592,
+          "firstAvailableMs": 284.12841,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818373695.635,
+          "launchToQueryMs": 6197.364990234375
+        }
+      },
+      {
+        "atlasFirst": true,
+        "atlas": {
+          "scanMs": 25.153547,
+          "matchMs": 0.7263149999999996,
+          "firstAvailableMs": 0.93808,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 25.879862,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818380574.4805,
+          "launchToQueryMs": 28.37158203125,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 286.79471,
+          "peakBytes": 172331008,
+          "firstAvailableMs": 286.79471,
+          "firstHit": "packages/p082/src/router_16560.ts",
+          "launchEpochMs": 1798818380692.6174,
+          "launchToQueryMs": 5953.382568359375
+        }
+      },
+      {
+        "atlasFirst": false,
+        "atlas": {
+          "scanMs": 25.40837,
+          "matchMs": 0.8245379999999969,
+          "firstAvailableMs": 0.93822,
+          "firstHit": "packages/p000/src/router_00000.ts",
+          "elapsedMs": 26.232908,
+          "peakBytes": 46432256,
+          "launchEpochMs": 1798818394213.7131,
+          "launchToQueryMs": 27.9111328125,
+          "count": 1000
+        },
+        "vsCode": {
+          "vsCode": "1.151.1",
+          "elapsedMs": 515.593261,
+          "peakBytes": 173580288,
+          "firstAvailableMs": 515.593261,
+          "firstHit": "packages/p034/src/router_06860.ts",
+          "launchEpochMs": 1798818387253.1436,
+          "launchToQueryMs": 6093.8564453125
+        }
+      }
+    ],
+    "summary": {
+      "atlas": {
+        "launchToQueryMs": {
+          "median": 28.373046875,
+          "p95": 37.69677734375
+        },
+        "firstAvailableMs": {
+          "median": 0.942778,
+          "p95": 1.353424
+        },
+        "elapsedMs": {
+          "median": 26.2313745,
+          "p95": 40.382645
+        },
+        "peakBytes": {
+          "median": 46432256.0,
+          "p95": 46432256
+        }
+      },
+      "vsCode": {
+        "launchToQueryMs": {
+          "median": 6151.026123046875,
+          "p95": 7690.123046875
+        },
+        "firstAvailableMs": {
+          "median": 396.320313,
+          "p95": 774.863297
+        },
+        "elapsedMs": {
+          "median": 396.320313,
+          "p95": 774.863297
+        },
+        "peakBytes": {
+          "median": 173938688.0,
+          "p95": 179802112
+        }
+      }
+    }
+  },
+  "inputSHA256": {
+    "probe.py": "df5b6ddb3133cf737b346762be81157ab9572add8c392172769324dc789563b5",
+    "quick_open.py": "6e33b52f71f6d1ec7dc2c47b0c81198848da0ad3f8263b4d6a70178eb37277a6",
+    "benchmark.py": "60daf0fdc49d48026db3e6624d92602cf15722fff4160add3fd16a714405910f",
+    "fixture.py": "d8b9e88e1264866a0e3f523f27449560ef9eba396fed7ab3e9fc4b439aaeba07",
+    "run.py": "4e65b4694d311a6bead378e68979ef5e4852fd69735b703e87d0b559a172c149",
+    "search70.py": "dd94138c7753223003e1d730e6be1a2b9ebf0503c750fbb4db2e180e9b74d57d",
+    "search.cjs": "8942b7f586939ca71fa159f4c9fc1d6f20af2303fc4e95ab7f63215b51e0e405",
+    "product.json": "94467f297eb080cfb7803630aa62955cb60678bf6c9651091a9bc54fa2674429"
+  }
+}
