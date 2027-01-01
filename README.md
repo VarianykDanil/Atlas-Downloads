@@ -4,11 +4,11 @@
 
 [**Tour Atlas IDE for Mac**](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground) · [Developer tools](https://atlas.norynsystem.com/#tools) · [Installation FAQ](https://atlas.norynsystem.com/#faq)
 
-[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.20/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.20) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.20/Atlas.zip.sha256)
+[**Download Atlas.zip**](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.21/Atlas.zip) · [Release notes](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.21) · [SHA-256](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.21/Atlas.zip.sha256)
 
-**Developer preview 2.0 RC 20 (build 65)** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
+**Developer preview 2.0 RC 21 (build 66)** for **Apple silicon, macOS 26 or later**. The app is ad hoc signed. It has no Apple Developer ID signature or notarization, so macOS may block it. Read [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app. Only install it if you trust the source.
 
-Find a branch, verify a commit, push it and review specific lines on GitHub. Type a dot to explore fields and methods. Debug a Python test, inspect variables and rerun after a save. Set up TypeScript, React, Python and Swift with Language Packs. Jump to declarations across a workspace, choose the changes you want and undo a replacement across files. Search large projects with a reusable index and step through large logs a page at a time. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
+[Explore six tools](#download-project-tools) with native test reports, project permissions and one-step rollback. Find a branch, verify a commit, push it and review specific lines on GitHub. Type a dot to explore fields and methods. Debug a Python test, inspect variables and rerun after a save. Set up TypeScript, React, Python and Swift with Language Packs. Jump to declarations across a workspace, choose the changes you want and undo a replacement across files. Search large projects with a reusable index and step through large logs a page at a time. Atlas combines a native code editor, terminals, Git, project tasks and a live browser in a customizable workspace. Arrange tools in splits, save your layouts and remap the keyboard shortcuts.
 
 ![Atlas Home with a customizable set of developer tools](Home.png)
 
@@ -63,7 +63,7 @@ These examples run in your tab with sample data. Deployments, pair programming, 
 3. Open Atlas and choose the Summit example. Some development tools require a separate language toolchain.
 
 ```text
-df312004e6e16160eed322bc5842de0d0fbdd991624463dfdfbfeab47575c864  Atlas.zip
+453c16428aa4e8a26ccf82735bdc1757887f66a595c4c11243cdcde37e8f16ef  Atlas.zip
 ```
 
 ## Import from VS Code
@@ -329,14 +329,32 @@ Use **Customize** to choose the active roles, code size, glass, color palette, f
 
 ## Download project tools
 
-[See the native Tool Gallery](Gallery.png) · [Download tools for Atlas](https://atlas.norynsystem.com/#tools) or inspect each package here. The Mac preview also includes these four tools.
+[See the native Tool Gallery](ToolProviders.png) · [Download tools for Atlas](https://atlas.norynsystem.com/#tools) or inspect each package here. The Mac preview includes all six tools. Star commands in **Workflows** and filter by availability. Use **… → Review Update…** to inspect a new JSON file for the same tool or restore the previous version with **Roll Back**. Both actions clear all permissions.
 
+- [Line Works](tools/LineWorks.json) — Sort blocks, convert indentation, find merge and task markers, view document statistics and list Markdown headings.
+- [Test Lens](tools/TestLens.json) — Filter and copy results from existing flat TAP or Jest JSON reports. It reads the active document without running test binaries.
 - [Clean Lines](tools/CleanLines.json) — Find trailing spaces and review a cleaned-up file.
 - [JSON Lens](tools/JSONLens.json) — Find duplicate keys, then format or compact JSON.
 - [Duplicate Radar](tools/DuplicateRadar.json) — Spot repeated blocks of code in the active file.
 - [Name Craft](tools/NameCraft.json) — Compare six naming styles for a selected identifier.
 
 Open a project and choose **Develop → Extension Engine 2.0**. Choose **Gallery** for a bundled copy, or **New Tool → Import JSON…** for a downloaded package. Review the script, commands and requested permissions before installing. Grant only the access you want for this project and choose **Run**. These packages use the Atlas JSON format. Atlas doesn’t support VS Code’s VSIX packages.
+
+### JSON formatting proposals
+
+The [performance dial](https://atlas.norynsystem.com/#performance/format-1024) compares seven document sizes. Each pair used the same compact JSON and produced identical UTF-8 text. Atlas ran JSON Lens in a fresh sandbox process using the RC 21 executable. VS Code used its built-in JSON provider, which also works to minimize edits. These numbers exclude review, application and rendering.
+
+[Raw samples](benchmarks/rc21.json) · 30 alternating pairs per size after four warm-ups · Apple M3 Pro · VS Code 1.148.0
+
+| Records | Input bytes | Changed lines | Atlas median (ms) | Atlas p95 | VS Code median (ms) | VS Code p95 | VS Code edits |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 411 | 55 | 48.36 | 58.63 | 2.26 | 20.21 | 81 |
+| 16 | 1,659 | 211 | 47.06 | 50.36 | 2.98 | 3.71 | 321 |
+| 26 | 2,703 | 341 | 49.39 | 110.72 | 3.96 | 5.41 | 521 |
+| 128 | 13,461 | 1,667 | 54.14 | 66.29 | 12.83 | 14.73 | 2,561 |
+| 256 | 27,370 | 3,331 | 60.59 | 77.36 | 23.20 | 26.07 | 5,121 |
+| 512 | 55,189 | 6,659 | 64.35 | 74.88 | 1008.75 | 1010.29 | 1 |
+| 1,024 | 110,899 | 13,315 | 87.67 | 96.89 | 1015.40 | 1020.38 | 1 |
 
 ## Workspace Canvas
 
@@ -495,7 +513,7 @@ This repository hosts the download page and public Mac preview. The release incl
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.20` accompanies the Mac preview `v2.0.0-rc.20`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.21` accompanies the Mac preview `v2.0.0-rc.21`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 

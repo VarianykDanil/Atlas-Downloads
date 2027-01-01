@@ -1,0 +1,127 @@
+{
+  "schema": 2,
+  "id": "atlas.line-works",
+  "name": "Line Works",
+  "version": "1.0.0",
+  "summary": "Preview block sorting and indentation changes, locate Git conflicts and task markers, or read a file summary and Markdown heading index.",
+  "capabilities": [
+    "document",
+    "proposeEdit",
+    "diagnostics",
+    "viewRows"
+  ],
+  "commands": [
+    {
+      "id": "sort",
+      "name": "Sort nonblank blocks",
+      "provider": "formatter"
+    },
+    {
+      "id": "indent",
+      "name": "Convert leading indentation",
+      "provider": "formatter"
+    },
+    {
+      "id": "conflicts",
+      "name": "Find Git conflict markers",
+      "provider": "diagnostics"
+    },
+    {
+      "id": "tasks",
+      "name": "Find task markers",
+      "provider": "diagnostics"
+    },
+    {
+      "id": "metrics",
+      "name": "Document metrics",
+      "provider": "view"
+    },
+    {
+      "id": "outline",
+      "name": "Markdown ATX headings",
+      "provider": "view"
+    }
+  ],
+  "settings": [
+    {
+      "id": "order",
+      "name": "Sort order",
+      "choices": [
+        "Ascending",
+        "Descending"
+      ],
+      "initial": "Ascending"
+    },
+    {
+      "id": "case",
+      "name": "Sort case",
+      "choices": [
+        "Match",
+        "Ignore"
+      ],
+      "initial": "Match"
+    },
+    {
+      "id": "duplicates",
+      "name": "Duplicate lines",
+      "choices": [
+        "Keep",
+        "Remove exact duplicates"
+      ],
+      "initial": "Keep"
+    },
+    {
+      "id": "indent",
+      "name": "Indentation",
+      "choices": [
+        "Spaces",
+        "Tabs"
+      ],
+      "initial": "Spaces"
+    },
+    {
+      "id": "width",
+      "name": "Tab width",
+      "choices": [
+        "4",
+        "2",
+        "8"
+      ],
+      "initial": "4"
+    },
+    {
+      "id": "tasks",
+      "name": "Task markers",
+      "choices": [
+        "TODO and FIXME",
+        "TODO",
+        "FIXME"
+      ],
+      "initial": "TODO and FIXME"
+    },
+    {
+      "id": "severity",
+      "name": "Task severity",
+      "choices": [
+        "Warning",
+        "Info",
+        "Error"
+      ],
+      "initial": "Warning"
+    },
+    {
+      "id": "depth",
+      "name": "Maximum heading level",
+      "choices": [
+        "6",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "initial": "6"
+    }
+  ],
+  "script": "const {text} = atlas.document();\nconst {command, settings} = atlas;\nconst ends = text.match(/\\r\\n?|\\n/g) || [];\nconst lines = text.split(/\\r\\n?|\\n/);\nif (lines[lines.length - 1] === \"\") lines.pop();\nconst ending = i => ends[i] || \"\";\nfunction bytes(value) {\n  let n = 0;\n  for (const c of value) {\n    const x = c.codePointAt(0);\n    n += x < 128 ? 1 : x < 2048 ? 2 : x < 65536 ? 3 : 4;\n  }\n  return n;\n}\nfunction preview(result, note) {\n  if (result === text) atlas.finish(\"No changes needed.\");\n  else if (bytes(result) > 262144) atlas.finish(\"Result exceeds 256 KiB. No edit proposed.\");\n  else {\n    atlas.proposeEdit(result);\n    atlas.finish(note + \" Review the full document before applying.\");\n  }\n}\nfunction visible(value) {\n  const clean = value.replace(/[\\p{Cc}\\p{Cf}\\p{Default_Ignorable_Code_Point}\\p{Zl}\\p{Zp}]/gu, \" \").trim();\n  const chars = Array.from(clean);\n  return chars.length > 500 ? chars.slice(0, 500).join(\"\") + \"…\" : clean;\n}\nfunction report(count, unit) {\n  atlas.finish(count + \" \" + unit + (count > 200 ? \" · Showing the first 200.\" : \".\"));\n}\nif (command === \"sort\") {\n  let i = 0, removed = 0, blocks = 0;\n  const output = [];\n  while (i < lines.length) {\n    if (!lines[i].trim()) {\n      output.push(lines[i] + ending(i));\n      i++;\n      continue;\n    }\n    const start = i;\n    while (i < lines.length && lines[i].trim()) i++;\n    let block = lines.slice(start, i);\n    if (block.length > 1) blocks++;\n    if (settings.duplicates !== \"Keep\") block = Array.from(new Set(block));\n    removed += i - start - block.length;\n    const direction = settings.order === \"Descending\" ? -1 : 1;\n    const sorted = block.map(line => ({line, key: settings.case === \"Match\" ? line : line.toLowerCase()}));\n    sorted.sort((a,b) => a.key === b.key ? 0 : a.key < b.key ? -direction : direction);\n    sorted.forEach(({line}, j) => output.push(line + ending(j === sorted.length - 1 ? i - 1 : start + j)));\n  }\n  preview(output.join(\"\"), \"Blocks sorted: \" + blocks + \". Exact duplicates removed: \" + removed + \".\");\n} else if (command === \"indent\") {\n  const width = Number(settings.width);\n  let changed = 0;\n  const output = lines.map((line, i) => {\n    const prefix = /^[ \\t]*/.exec(line)[0];\n    let column = 0;\n    for (const ch of prefix) column += ch === \"\\t\" ? width - column % width : 1;\n    const next = settings.indent === \"Tabs\" ? \"\\t\".repeat(Math.floor(column / width)) + \" \".repeat(column % width) : \" \".repeat(column);\n    if (next !== prefix) changed++;\n    return next + line.slice(prefix.length) + ending(i);\n  });\n  preview(output.join(\"\"), \"Lines reindented: \" + changed + \". Check string literals.\");\n} else if (command === \"conflicts\" || command === \"tasks\") {\n  let count = 0, open = 0;\n  lines.forEach((line, i) => {\n    let message;\n    if (command === \"conflicts\") {\n      if (/^<{7,}(?:\\s|$)/.test(line)) { open++; message = \"Git conflict start\"; }\n      else if (/^>{7,}(?:\\s|$)/.test(line)) { open = Math.max(0, open - 1); message = \"Git conflict end\"; }\n      else if (open && /^\\|{7,}(?:\\s|$)/.test(line)) message = \"Git conflict base\";\n      else if (open && /^={7,}\\s*$/.test(line)) message = \"Git conflict separator\";\n    } else {\n      const match = settings.tasks === \"TODO\" ? /\\bTODO\\b/i : settings.tasks === \"FIXME\" ? /\\bFIXME\\b/i : /\\b(?:TODO|FIXME)\\b/i;\n      if (match.test(line)) message = visible(line);\n    }\n    if (message && ++count <= 200) atlas.diagnostic(i + 1, message, command === \"conflicts\" ? \"error\" : settings.severity.toLowerCase());\n  });\n  report(count, command === \"conflicts\" ? \"Git marker lines\" : \"task lines\");\n} else if (command === \"metrics\") {\n  const kinds = new Set(ends);\n  atlas.row(\"Lines\", String(lines.length));\n  atlas.row(\"Nonblank lines\", String(lines.filter(line => line.trim()).length));\n  atlas.row(\"Words\", String((text.match(/\\S+/g) || []).length));\n  atlas.row(\"UTF-8 bytes\", String(bytes(text)));\n  atlas.row(\"Line endings\", kinds.size > 1 ? \"Mixed\" : kinds.has(\"\\r\\n\") ? \"CRLF\" : kinds.has(\"\\r\") ? \"CR\" : kinds.has(\"\\n\") ? \"LF\" : \"None\");\n  atlas.finish(\"Document metrics. Words are separated by whitespace.\");\n} else if (command === \"outline\") {\n  let fence = \"\", count = 0;\n  lines.forEach((line, i) => {\n    const marker = /^ {0,3}(\\x60{3,}|~{3,})(.*)$/.exec(line);\n    if (fence) {\n      if (marker && marker[1].startsWith(fence) && !marker[2].trim()) fence = \"\";\n      return;\n    }\n    if (marker) { fence = marker[1]; return; }\n    const heading = /^ {0,3}(#{1,6})(?:[ \\t]+(.*)|$)/.exec(line);\n    if (!heading || heading[1].length > Number(settings.depth)) return;\n    const title = visible(heading[2] || \"\").replace(/(?:^|\\s)#+$/, \"\").trimEnd();\n    if (++count <= 200) atlas.row(\"L\" + (i + 1) + \" · H\" + heading[1].length, title || \"Untitled\");\n  });\n  report(count, \"Markdown headings\");\n}"
+}

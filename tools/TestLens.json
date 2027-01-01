@@ -1,0 +1,81 @@
+{
+  "schema": 2,
+  "id": "atlas.test-lens",
+  "name": "Test Lens",
+  "version": "1.0.0",
+  "summary": "Read a flat TAP or Jest JSON report from the current document. Filter test results or review totals without running any tests.",
+  "capabilities": [
+    "document",
+    "testResults",
+    "viewRows"
+  ],
+  "commands": [
+    {
+      "id": "tap",
+      "name": "Read flat TAP report",
+      "provider": "tests"
+    },
+    {
+      "id": "jest",
+      "name": "Read Jest JSON report",
+      "provider": "tests"
+    },
+    {
+      "id": "summary",
+      "name": "Summarize test report",
+      "provider": "view"
+    }
+  ],
+  "settings": [
+    {
+      "id": "filter",
+      "name": "Show results",
+      "choices": [
+        "All",
+        "Failures",
+        "Failures and skipped"
+      ],
+      "initial": "All"
+    },
+    {
+      "id": "messages",
+      "name": "Failure messages",
+      "choices": [
+        "First line",
+        "Full",
+        "Hide"
+      ],
+      "initial": "First line"
+    },
+    {
+      "id": "names",
+      "name": "Jest names",
+      "choices": [
+        "Full name",
+        "Title"
+      ],
+      "initial": "Full name"
+    },
+    {
+      "id": "todo",
+      "name": "TAP TODO",
+      "choices": [
+        "Mark skipped",
+        "Use reported status"
+      ],
+      "initial": "Mark skipped"
+    },
+    {
+      "id": "limit",
+      "name": "Maximum displayed",
+      "choices": [
+        "200",
+        "100",
+        "50",
+        "20"
+      ],
+      "initial": "200"
+    }
+  ],
+  "script": "const {command, settings} = atlas;\nconst source = atlas.document().text.replace(/^\\uFEFF/, \"\");\nconst format = command === \"summary\" ? (source.trimStart().startsWith(\"{\") ? \"jest\" : \"tap\") : command;\nconst results = [];\nconst totals = {passed: 0, failed: 0, skipped: 0};\nlet clipped = false;\nfunction check(ok, message) {\n  if (!ok) throw new Error(message);\n}\nfunction display(value, max) {\n  const clean = value.replace(/\\x1b\\[[0-9;]*m/g, \"\").replace(/[\\p{Cc}\\p{Cf}\\p{Default_Ignorable_Code_Point}\\p{Zl}\\p{Zp}\\p{Cs}]/gu, \" \").trim();\n  let result = \"\", size = 0;\n  for (const ch of clean) {\n    const code = ch.codePointAt(0);\n    size += code < 128 ? 1 : code < 2048 ? 2 : code < 65536 ? 3 : 4;\n    if (size > max - 3) { clipped = true; return result.trimEnd() + \"…\"; }\n    result += ch;\n  }\n  return result;\n}\nfunction record(name, status, message = \"\") {\n  totals[status]++;\n  if (command === \"summary\") return;\n  if (settings.filter === \"Failures\" && status !== \"failed\") return;\n  if (settings.filter === \"Failures and skipped\" && status === \"passed\") return;\n  results.push({name, status, message});\n}\nfunction tap() {\n  let plan, count = 0, last = false;\n  const lines = source.split(/\\r\\n?|\\n/);\n  lines.forEach((line, index) => {\n    const error = \"Invalid or unsupported flat TAP at line \" + (index + 1) + \".\";\n    if (index === 0 && /^TAP version 1[34]\\s*$/.test(line)) return;\n    if (/^\\s*$/.test(line) || /^\\s*#/.test(line)) return;\n    check(!/^Bail out!/i.test(line), \"TAP bailed out. The report is incomplete.\");\n    check(!last, error);\n    const range = /^1\\.\\.(\\d+)(?:\\s+#.*)?\\s*$/.exec(line);\n    if (range) {\n      check(plan === undefined, error);\n      plan = Number(range[1]);\n      last = count > 0;\n      return;\n    }\n    const result = /^(not ok|ok)(?:\\s+(.*))?$/.exec(line);\n    check(result, error);\n    count++;\n    let name = (result[2] || \"\").trim();\n    const number = /^(\\d+)(?:\\s+|$)/.exec(name);\n    if (number) {\n      check(Number(number[1]) === count, \"Out-of-order TAP number at line \" + (index + 1) + \".\");\n      name = name.slice(number[0].length);\n    }\n    let status = result[1] === \"ok\" ? \"passed\" : \"failed\";\n    const directive = /(?:^|\\s)#\\s*(SKIP|TODO)\\b(.*)$/i.exec(name);\n    if (directive) {\n      name = name.slice(0, directive.index);\n      if (directive[1].toUpperCase() === \"SKIP\" || settings.todo === \"Mark skipped\") status = \"skipped\";\n    }\n    record(name.replace(/^-\\s+/, \"\").trim(), status, directive ? directive[0].trim() : \"\");\n  });\n  check(plan !== undefined, \"A complete flat TAP report needs a 1..N plan.\");\n  check(plan === count, \"Incomplete TAP report. Expected \" + plan + \" results and found \" + count + \".\");\n}\nfunction jest() {\n  let data;\n  try { data = JSON.parse(source); }\n  catch { throw new Error(\"Invalid JSON. Open a Jest JSON report.\"); }\n  check(data && Array.isArray(data.testResults), \"Expected a Jest testResults array.\");\n  for (const suite of data.testResults) {\n    check(suite && Array.isArray(suite.assertionResults), \"Missing Jest assertionResults array.\");\n    let failed = false;\n    for (const item of suite.assertionResults) {\n      check(item && [\"passed\", \"failed\", \"pending\", \"todo\", \"disabled\", \"skipped\"].includes(item.status), \"Unknown Jest assertion status.\");\n      const status = item.status === \"passed\" || item.status === \"failed\" ? item.status : \"skipped\";\n      if (status === \"failed\") failed = true;\n      const name = settings.names === \"Title\" ? item.title || item.fullName : item.fullName || item.title;\n      check(typeof name === \"string\" && name.trim(), \"Missing Jest assertion name.\");\n      const messages = item.failureMessages || [];\n      check(Array.isArray(messages) && messages.every(m => typeof m === \"string\"), \"Invalid Jest failureMessages.\");\n      record(name, status, messages.join(\"\\n\"));\n    }\n    check(!suite.testExecError && !(suite.status === \"failed\" && !failed), \"Jest reported a suite error. Inspect the original report.\");\n  }\n  const counts = {numTotalTests: totals.passed + totals.failed + totals.skipped, numFailedTests: totals.failed, numPassedTests: totals.passed};\n  for (const key of Object.keys(counts)) {\n    check(data[key] === undefined || data[key] === counts[key], \"Jest totals do not match the assertions.\");\n  }\n  check(data.success !== false || totals.failed > 0, \"Jest reported a failure outside the listed assertions.\");\n  check(data.success !== true || totals.failed === 0, \"Jest success flag conflicts with failed assertions.\");\n}\nlet issue;\ntry { if (format === \"tap\") tap(); else jest(); }\ncatch (error) { issue = error.message; }\nif (issue) {\n  atlas.finish(\"No results imported. \" + issue);\n} else {\n  const total = totals.passed + totals.failed + totals.skipped;\n  const summary = (format === \"tap\" ? \"TAP\" : \"Jest\") + \" report · \" + totals.passed + \" passed, \" + totals.failed + \" failed, \" + totals.skipped + \" skipped.\";\n  if (command === \"summary\") {\n    atlas.row(\"Format\", format === \"tap\" ? \"Flat TAP\" : \"Jest JSON\");\n    atlas.row(\"Total\", String(total));\n    atlas.row(\"Passed\", String(totals.passed));\n    atlas.row(\"Failed\", String(totals.failed));\n    atlas.row(\"Skipped\", String(totals.skipped));\n    atlas.finish(summary);\n  } else {\n    const shown = results.slice(0, Number(settings.limit));\n    shown.forEach(({name, status, message}, i) => {\n      if (settings.messages === \"Hide\") message = \"\";\n      else if (settings.messages === \"First line\") message = message.split(/\\r|\\n/, 1)[0];\n      atlas.test(display(name, 128) || \"Result \" + (i + 1), status, display(message, 2048));\n    });\n    atlas.finish(summary + \" Showing \" + shown.length + \" of \" + results.length + \" matching tests.\" + (clipped ? \" Long text shortened.\" : \"\"));\n  }\n}"
+}

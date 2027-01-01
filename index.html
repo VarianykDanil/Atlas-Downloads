@@ -85,11 +85,11 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Integrated development environment",
       "operatingSystem": "macOS 26 or later on Apple silicon",
-      "softwareVersion": "2.0.0-rc.20",
+      "softwareVersion": "2.0.0-rc.21",
       "image": "https://atlas.norynsystem.com/atlas.png",
       "screenshot": "https://atlas.norynsystem.com/media/Summit.jpg",
-      "downloadUrl": "https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.20/Atlas.zip",
-      "releaseNotes": "https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.20",
+      "downloadUrl": "https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.21/Atlas.zip",
+      "releaseNotes": "https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.21",
       "sameAs": "https://github.com/VarianykDanil/Atlas-Downloads"
     }
   ]
@@ -175,7 +175,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <a href="#installation" class="cta shine" data-download><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download for Mac</a>
 <a href="#playground" class="cta frost"><svg aria-hidden="true" class="icon "><use href="#play"/></svg>Try the demos</a>
 </div>
-<div class="compat">Apple silicon <span></span> macOS 26+ <span></span> 2.0 RC 20 preview</div>
+<div class="compat">Apple silicon <span></span> macOS 26+ <span></span> 2.0 RC 21 preview</div>
 <div class="hero-credit">Built by the team at <a href="https://norynsystem.com/">Noryn System Ltd</a></div>
 </div>
 <div class="sculpture" aria-hidden="true">
@@ -274,7 +274,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
   <div class="eyebrow">Performance　/　Apple M3 Pro</div>
   <div class="heading">
     <h2 id="perf-title">Atlas on the clock.</h2>
-    <p>Compare 41 timings across Atlas releases. Each test ran 30 or 40 times on one Mac. Results apply to the selected task.</p>
+    <p>Compare 48 timings across Atlas releases. Each test ran 30 or 40 times on one Mac. Results apply to the selected task.</p>
   </div>
   <div class="instruments" hidden>
     <div class="bench-modes" role="group" aria-label="Featured benchmarks">
@@ -321,7 +321,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
       </div>
     </div>
     <details id="bench-all">
-      <summary>All benchmark results <span>41</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></summary>
+      <summary>All benchmark results <span>48</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></summary>
       <p>Lower times are faster. Median is the middle time. P95 is the time at or below which 95% of runs finished. Select a test for the full setup. A dash marks an Atlas-only result.</p>
       <table>
         <thead><tr><th scope="col">Test</th><th scope="col">Atlas (ms)</th><th scope="col">Comparison</th><th scope="col">Time (ms)</th></tr></thead>
@@ -406,8 +406,18 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 
 <section class="section wrap" id="tools" aria-labelledby="tools-title">
 <div class="eyebrow">Extension Engine 2.0</div>
-<div class="heading"><h2 id="tools-title">Download project tools.</h2><p>Choose an Atlas JSON extension for your project. All four also come with this Mac preview. Atlas doesn’t load VS Code’s VSIX packages.</p></div>
+<div class="heading"><h2 id="tools-title">Download project tools.</h2><p>Choose an Atlas JSON extension for your project. All six come with this Mac preview. Star the workflows you use and review any update before installing it. Atlas doesn’t load VS Code’s VSIX packages.</p></div>
 <ul class="tool-shelf">
+<li>
+<span class="tool-glyph" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h7m8-6v9m-3-3 3 3 3-3"/></svg></span>
+<div><h3>Line Works</h3><p>Sort lines, adjust indentation and find task or merge markers.</p></div>
+<a class="frost" href="./tools/LineWorks.json" download="LineWorks.json" aria-label="Download Line Works JSON"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> JSON</a>
+</li>
+<li>
+<span class="tool-glyph" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6l2 2 4-4m3 2h9M3 13l2 2 4-4m3 2h9M3 20h6m3 0h9"/></svg></span>
+<div><h3>Test Lens</h3><p>Filter test outcomes from flat TAP or Jest JSON reports.</p></div>
+<a class="frost" href="./tools/TestLens.json" download="TestLens.json" aria-label="Download Test Lens JSON"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> JSON</a>
+</li>
 <li>
 <span class="tool-glyph" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h9M4 18h6m4-1 2.3 2.3L21 14"/></svg></span>
 <div><h3>Clean Lines</h3><p>Find trailing spaces and review a cleaned-up file.</p></div>
@@ -430,7 +440,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 </li>
 </ul>
 <div class="tool-guide">
-<p>Open a project in Atlas. Choose <b>Develop → Extension Engine 2.0</b>. Use <b>Gallery</b> for a bundled copy or <b>New Tool → Import JSON…</b> for a download. Review the code and install. Grant only the permissions you want before choosing <b>Run</b>.</p>
+<p>Open a project in Atlas. Choose <b>Develop → Extension Engine 2.0</b>. Use <a href="./ToolProviders.png">Gallery</a> for a bundled copy or <b>New Tool → Import JSON…</b> for a download. Review the code and install. Grant only the permissions you want before choosing <b>Run</b>.</p>
 <a class="textlink" href="#demo-42">Try permissions <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
 </div>
 </section>
@@ -450,7 +460,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <div class="questions">
 <details open><summary>What is Atlas IDE and which Macs can run it?</summary>
 <p>Atlas IDE is a native integrated development environment for macOS built by Noryn System Ltd. Open a local project in the code editor, run a test in the terminal and review the changes in Git without switching apps.</p>
-<p>The 2.0 RC 20 preview requires an Apple silicon Mac running macOS 26 or later. It doesn’t run on Intel Macs.</p></details>
+<p>The 2.0 RC 21 preview requires an Apple silicon Mac running macOS 26 or later. It doesn’t run on Intel Macs.</p></details>
 <details><summary>Why might macOS block Atlas?</summary><p>This preview is ad hoc signed. It has no Developer ID signature or Apple notarization. Gatekeeper may block it. Read <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> and open software only if you trust its source.</p></details>
 <details><summary>Can I bring my VS Code setup to Atlas?</summary><p>Open a project and choose <b>File → Import from VS Code…</b>. Preview a local profile or project, then select settings, shortcuts, snippets, colors and folders. Review each task and launch profile individually. Importing won’t run commands, install extensions or edit your original files.</p>
 <p>Reopen the importer to undo your last batch before the next import or quitting Atlas. <a href="./ProfileTransfer.png">View the import window</a> or <a href="#performance/shortcuts">see shortcut file timings</a>.</p></details>
@@ -493,7 +503,8 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <details><summary>Can I jump from a preview to my code?</summary><p>Yes, when Atlas has a source location. Press <b>⌘N</b>, choose <b>Web Starter</b> and click <b>Create</b>. Run <b>Serve Website</b>, then choose <b>Run → Live UI Inspector</b>. Pick <b>Night view</b> to find its button in <code>index.html</code>. You can still inspect dimensions and styles without a source link. <a href="#demo-36">Try the simulation</a>.</p></details>
 <details><summary>How can I see what calls a function?</summary><p>Choose <b>Navigate → Visual Code Explorer</b> and select <b>Try Prism</b> from the welcome view or folder menu. Find <code>legend</code> and follow the arrows to see which functions it calls. Verified links match references from a connected language server. Inferred links are estimates from the source. Neither proves that a call runs. <a href="#demo-35">Explore the simulation</a> or <a href="./Explorer.png">see the Mac app</a>.</p></details>
 <details><summary>How do I switch between coding and debugging?</summary><p>Open a project and choose <b>Pane → Saved Layouts</b>. Select <b>Add Coding &amp; Debugging</b> to start with your open tabs. Choose a layout to restore it. You can keep the window in place, fit it to your current display or return it to the saved display. <a href="#demo-34">Try it in your browser</a> or <a href="./Layouts.png">see the Mac controls</a>.</p></details>
-<details><summary>How do I update without creating another copy?</summary><p>Quit Atlas, extract the ZIP and replace the existing Atlas.app in its current Applications folder. Keep an older ZIP if you want to roll back. See the <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.20">release notes</a> for this version.</p></details>
+<details><summary>How do I update or roll back a tool?</summary><p>Open the <a href="./ToolProviders.png">Tool Gallery</a> under <b>Develop → Extension Engine 2.0</b>. In the installed tool’s <b>…</b> menu, choose <b>Review Update…</b> and select the new JSON file with the same ID. Check its script and permissions. Atlas keeps one previous version for <b>Roll Back</b>. Both actions clear all permissions. <a href="#tools">Browse the six packs</a>.</p></details>
+<details><summary>How do I update without creating another copy?</summary><p>Quit Atlas, extract the ZIP and replace the existing Atlas.app in its current Applications folder. Keep an older ZIP if you want to roll back. See the <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.21">release notes</a> for this version.</p></details>
 </div>
 </section>
 
@@ -501,12 +512,12 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <div class="wrap">
 <img loading="lazy" width="88" height="88" src="./media/icon.webp" alt="">
 <h2>Download Atlas IDE for Mac</h2>
-<p>Developer preview 2.0 RC 20 · Build 65 · Apple silicon · macOS 26+</p>
-<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.20/Atlas.zip"><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download Atlas.zip</a>
+<p>Developer preview 2.0 RC 21 · Build 66 · Apple silicon · macOS 26+</p>
+<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.21/Atlas.zip"><svg aria-hidden="true" class="icon "><use href="#apple"/></svg>Download Atlas.zip</a>
 <p class="warning">Apple hasn’t notarized this build. macOS may block it. <a href="https://support.apple.com/en-us/102445">Read Apple’s guidance</a>.</p>
 <details id="verify"><summary>Verify and install the download</summary>
-<div><p>In the download folder, run <code>shasum -a 256 Atlas.zip</code> and compare the result with this <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.20/Atlas.zip.sha256">SHA-256 checksum</a>.</p>
-<code class="digest">df312004e6e16160eed322bc5842de0d0fbdd991624463dfdfbfeab47575c864</code>
+<div><p>In the download folder, run <code>shasum -a 256 Atlas.zip</code> and compare the result with this <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.21/Atlas.zip.sha256">SHA-256 checksum</a>.</p>
+<code class="digest">453c16428aa4e8a26ccf82735bdc1757887f66a595c4c11243cdcde37e8f16ef</code>
 <p>Quit Atlas. Unzip the archive and move Atlas.app to Applications, replacing your existing copy if you’re updating.</p></div></details>
 </div>
 </section>
@@ -538,14 +549,14 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <button class="round frost dismiss" data-close aria-label="Close download"><svg aria-hidden="true" class="icon "><use href="#close"/></svg></button>
 <img src="./media/icon.webp" alt="" width="76" height="76">
 <h2 id="get-title">Atlas IDE for Mac</h2>
-<p>2.0 RC 20 preview · 65.8 MB ZIP</p>
+<p>2.0 RC 21 preview · 65.9 MB ZIP</p>
 <ul><li>Apple silicon Mac with macOS 26 or later</li><li>Quit Atlas and replace your existing copy when updating.</li></ul>
 <p class="caution">This preview is ad hoc signed and has no Apple notarization. macOS may block it. <a href="https://support.apple.com/en-us/102445">Apple’s guidance <svg aria-hidden="true" class="icon "><use href="#external"/></svg></a></p>
-<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.20/Atlas.zip"><svg aria-hidden="true" class="icon "><use href="#download"/></svg>Download Atlas.zip</a>
+<a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.21/Atlas.zip"><svg aria-hidden="true" class="icon "><use href="#download"/></svg>Download Atlas.zip</a>
 <a href="#verify" id="check-link">Checksum and installation steps <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
 </dialog>
 <div id="toast" role="status"></div>
 <script type="module" src="./mosaic.js?v=63.5"></script>
-<script type="module" src="./preview.js?v=64.0"></script>
+<script type="module" src="./preview.js?v=65.0"></script>
 </body>
 </html>
