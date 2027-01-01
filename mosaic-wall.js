@@ -14,10 +14,13 @@ export function mountWall(root) {
     ${tile('mw-remote', ['Multiplayer',1.05,2,2])}
     ${tile('mw-models', ['Home',2.05,0,23])}
     ${tile('mw-voice', ['Explorer',1.64,42,54])}
-    ${tile('mw-art', ['Builder',1.12,49,56])}
+    <button id="artwork" type="button" class="mw-art" aria-label="Replay the Atlas crystal animation">
+      <span class="stars" aria-hidden="true"></span>
+      <span class="sculpture" aria-hidden="true"></span>
+    </button>
     ${tile('mw-permissions', ['Engine',2.56,100,18])}
     ${tile('mw-sessions', ['GitStudio',1.11,0,8])}
-    ${tile('mw-inspector', ['Inspector',1.07,10,48])}
+    ${tile('mw-inspector', ['Inspector',1.07,10,48,'Inspector'], ['Builder',1.12,49,56,'App Builder'])}
     ${tile('mw-commit', ['GitWorkflow',1.78,31,61])}
     ${tile('mw-merge', ['MergeStudio',1.05,35,6])}
     ${tile('mw-dictate', ['Database',1.28,0,46])}
@@ -28,5 +31,4 @@ export function mountWall(root) {
     ${tile('mw-nightfall', ['Canvas',1.68,90,12])}
     ${tile('mw-chart', ['ReleaseStudio',1.4,37,52])}
   </div>`
-  root.querySelector('.mw-art').id = 'artwork'
 }

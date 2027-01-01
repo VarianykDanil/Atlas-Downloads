@@ -1,7 +1,8 @@
 import {tile,icon} from './mosaic-screens.js?v=63.4'
 
 const actions = `<div class="me-cta">
-  <h2 id="me-title">Happy coding!</h2>
+  <h2 id="me-title">${icon('next')}<span>Happy coding!</span></h2>
+  <p>It’s time to put <a class="me-privacy" href="#privacy">privacy first</a>.<br>Edit, search and review offline with Atlas IDE.</p>
   <div class="me-links">
     <div class="me-split">
       <a href="#installation" data-download>${icon('apple')}Download for Mac</a>

@@ -29,10 +29,10 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <link rel="stylesheet" href="./atlas.css?v=63.1">
 <link rel="stylesheet" href="./tour.css?v=63.4">
 <link rel="stylesheet" href="./performance.css?v=63.1">
-<link rel="stylesheet" href="./mosaic.css?v=63.4">
+<link rel="stylesheet" href="./mosaic.css?v=63.5">
 <link rel="stylesheet" href="./mosaic-languages.css?v=63.4">
-<link rel="stylesheet" href="./mosaic-wall.css?v=63.4">
-<link rel="stylesheet" href="./mosaic-end.css?v=63.4">
+<link rel="stylesheet" href="./mosaic-wall.css?v=63.5">
+<link rel="stylesheet" href="./mosaic-end.css?v=63.5">
 <link rel="modulepreload" href="./crystal.js?v=33.1.2">
 <link rel="modulepreload" href="./playground.js?v=63.0">
 <script type="application/ld+json">
@@ -224,7 +224,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
       </div>
     </div>
   </section>
-  <section id="finish" class="mosaic" aria-label="Happy coding"></section>
+  <section id="finish" class="mosaic"></section>
 </section>
 
 <section id="performance" class="wrap" aria-labelledby="perf-title">
@@ -408,7 +408,10 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <details open><summary>Which Macs can run Atlas?</summary><p>The 2.0 RC 19 preview runs on Apple silicon Macs with macOS 26 or later. Intel Macs aren’t supported by this build.</p></details>
 <details><summary>Why might macOS block Atlas?</summary><p>This preview is ad hoc signed. It has no Developer ID signature or Apple notarization. Gatekeeper may block it. Read <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> and open software only if you trust its source.</p></details>
 <details><summary>Do I need to install language tools?</summary><p>You can start with the built-in editor and examples. Running, debugging and semantic coloring depend on the language. Install the relevant compiler or interpreter and connect a compatible server under Develop → Language Servers.</p></details>
-<details><summary>What stays on my Mac?</summary><p>Atlas opens local folders and saves workspace settings on your Mac. Terminals and tasks run code with your user permissions. Only run projects you trust. Live API requests, remote builds, Git remotes and websites can use the network.</p></details>
+<details id="privacy"><summary>What stays on my Mac?</summary>
+<p>You can edit files, search a project and review local Git changes offline. Atlas saves workspace settings and review notes on your Mac.</p>
+<p>Git remotes, live API requests, remote builds and websites can use the network. If you choose a cloud model, check the destination and the files in the request before approving it. The server may keep a copy. Terminals and tasks run with your user permissions, so only run projects you trust.</p>
+</details>
 <details><summary>Is the Linux desktop included?</summary><p>The public ZIP contains the Mac IDE. The standalone Linux edition and virtual desktop image are separate experiments and aren’t in this public release. The Linux environment workflow on Mac requires a compatible container runtime.</p></details>
 <details><summary>How do I check a commit before I push?</summary><p>Choose <b>Git → GitHub Workflow</b> (⌃⌥⇧G) and inspect the staged changes. Review the commit, verify the resulting revision and check the destination before you push. Use a separate worktree to keep your current files in place. <a href="#demo-63">Try the Parcels simulation</a> or <a href="./GitWorkflow.png">see the Mac app</a>.</p></details>
 <details><summary>What happens when I type a dot?</summary><p>Atlas can suggest fields and methods from local code as you type. A connected language server can add more precise results. In <b>Develop → Member Completion</b> (⌃⌥⇧M), choose triggers, tune the delay and add names for your own types. Suggestions depend on the language and project. <a href="#demo-62">Try the simulated editor</a>.</p></details>
@@ -495,7 +498,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <a href="#verify" id="check-link">Checksum and installation steps <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
 </dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="./mosaic.js?v=63.4"></script>
-<script type="module" src="./preview.js?v=63.4"></script>
+<script type="module" src="./mosaic.js?v=63.5"></script>
+<script type="module" src="./preview.js?v=63.5"></script>
 </body>
 </html>

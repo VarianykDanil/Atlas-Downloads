@@ -23,8 +23,33 @@
 .me-right { left:calc(6 * var(--pitch)) }
 .me-left .me-config { grid-row:span 2 }
 .me-left .me-tests,.me-right .me-explorer { width:var(--cell) }
-.me-cta { grid-area:3 / 1 / span 1 / span 2; align-self:center; z-index:3 }
-.me-cta h2 { font-size:21px; font-weight:600; line-height:26px; color:#e4e4e4; letter-spacing:-.045em; margin-bottom:24px }
+/* Keep the full heading in the document while the terminal cursor types. */
+.me-cta {
+  grid-area:3 / 1 / span 1 / span 2;align-self:center;z-index:3;
+  container-type:inline-size;min-width:0
+}
+.me-cta h2 {
+  display:flex;gap:.23em;align-items:center;
+  font:600 clamp(20px,6.6cqw,30px)/1.22 var(--mono);color:#f1f6ff
+}
+.me-cta h2 .icon {
+  width:.95em;height:.95em;margin-left:-.25em;color:#72efd2;stroke-width:3
+}
+.me-cta h2 span {
+  white-space:nowrap;overflow:hidden;max-width:max-content;
+  border-right:.45em solid #72efd2;letter-spacing:0;line-height:1.08
+}
+.me-cta p {
+  margin:clamp(6px,2.2cqw,12px) 0 clamp(10px,4.4cqw,21px);color:var(--mx-copy);
+  font-size:clamp(14px,4cqw,17px);line-height:1.42;letter-spacing:-.012em
+}
+.me-privacy {color:#d3e5ff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#829dc8}
+.me-privacy:hover {color:white}
+.motion-on .me-cta.in-view h2 span {
+  animation:me-type .96s steps(13,end) .16s backwards,me-caret .94s step-end 1.12s 3
+}
+@keyframes me-type {from{width:.45em}to{width:calc(13ch + .45em)}}
+@keyframes me-caret {50%{border-color:transparent}}
 .me-links,.me-links a,.me-split,.me-split button { display:flex; align-items:center }
 .me-links { gap:20px; flex-wrap:wrap; font-size:15px; font-weight:500; color:#4daafc }
 .me-links > a { gap:6px }
@@ -43,7 +68,13 @@
   .me-links { gap:9px; font-size:14px }
   .me-split { font-size:13px }
   .me-split > a { padding-inline:10px 4px; gap:6px }
-  .me-cta h2 { margin-bottom:16px }
+  .me-split button { width:35px }
+  .me-grid { grid-template-rows:var(--cell) var(--cell) minmax(var(--cell),auto) var(--cell) }
+}
+@container (max-width:282px) {
+  .me-links > a .icon {display:none}
+  .me-links {font-size:13px;gap:9px}
+  .me-cta p {text-wrap:balance}
 }
 @media (max-width:959px) {
   .mx-grid.me-grid {
@@ -64,7 +95,8 @@
   .me-grid > .me-chat,.me-grid > .me-environments,.me-grid > .me-continuation { display:none }
   .me-grid > .me-diff { grid-area:4 / 1 / span 2 / span 2 }
   .me-grid > .me-browser { grid-area:6 / 1 / span 2 / span 2 }
-  .me-cta { margin-inline:auto; text-align:center }
+  .me-cta { text-align:center }
+  .me-cta h2 { width:calc(13ch + 1.38em);margin-inline:auto }
   .me-links { justify-content:center }
   .me-split button,.me-split > a { height:44px }
 }

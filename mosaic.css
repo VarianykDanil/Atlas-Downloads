@@ -87,13 +87,6 @@
 .motion-on .mx-rotate:is(:hover,:focus-within) .mx-frames {animation-play-state:paused}
 @keyframes mx-cycle {from,to {visibility:visible}}
 @keyframes mx-photo {from {opacity:.45;scale:1.04}}
-/* Show the whole app builder canvas, then focus on the phone preview. */
-.motion-on .mw-art .mx-frames img {animation:mx-orbit 10s ease-in-out infinite}
-.motion-on .mw-art:hover .mx-frames img {animation-play-state:paused}
-@keyframes mx-orbit {
-  0%,16%,95%,100% {transform:scale(1)}
-  43%,68% {transform:scale(1.64)}
-}
 /* One play state for all screenshots. Hidden documents and distant
    groups keep their place. Paused visits use the complete resting frames. */
 .mx-card:not(.in-view) *, .mx-card:not(.in-view) *::before, .mx-card:not(.in-view) *::after,

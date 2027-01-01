@@ -1,7 +1,7 @@
 import {screens, loadScreen} from './mosaic-screens.js?v=63.4'
 import {mountLanguages} from './mosaic-languages.js?v=63.4'
-import {mountWall} from './mosaic-wall.js?v=63.4'
-import {mountEnd} from './mosaic-end.js?v=63.4'
+import {mountWall} from './mosaic-wall.js?v=63.5'
+import {mountEnd} from './mosaic-end.js?v=63.5'
 
 const page = document.documentElement
 const features = document.getElementById('features')
@@ -42,7 +42,7 @@ features.querySelectorAll('.mx-card').forEach(card=>arrival.observe(card))
 const visibility = new IntersectionObserver(entries => {
   for(const {target,isIntersecting} of entries) target.classList.toggle('in-view',isIntersecting)
 }, {rootMargin:'-108px 0px -16px 0px'})
-features.querySelectorAll('.mx-card').forEach(group=>visibility.observe(group))
+features.querySelectorAll('.mx-card,.mw-art,.me-cta').forEach(group=>visibility.observe(group))
 
 // Load screenshots near the viewport only. Multiple cards may share a file.
 // Keep the PNG originals out of the page until a reader requests one.

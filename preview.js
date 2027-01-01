@@ -37,7 +37,29 @@ motionKey.onclick=()=>{
 try{userPaused=localStorage.getItem('atlas-web-motion')==='pause'}catch{}
 setMotion(userPaused || reduce.matches)
 reduce.addEventListener('change',()=>setMotion(userPaused || reduce.matches))
-crystal(one('.sculpture'),motion)
+// The wall uses the hero's three cached prisms, with its own pointer plane.
+const heroCrystal=one('.hero .sculpture')
+crystal(heroCrystal,motion)
+const artwork=one('#artwork')
+if(artwork){
+  const mark=artwork.querySelector('.sculpture')
+  mark.replaceChildren(...[...heroCrystal.children].map(piece=>piece.cloneNode(true)))
+  crystal(mark,motion)
+  const syncMark=()=>{
+    artwork.disabled=motion.paused
+    artwork.setAttribute('aria-label',motion.paused?'Atlas crystal logo':'Replay the Atlas crystal animation')
+  }
+  syncMark()
+  document.addEventListener('atlas-motion',syncMark)
+  artwork.addEventListener('click',()=>{
+    for(const animation of mark.getAnimations({subtree:true})){
+      if(animation.animationName==='mw-assemble'){
+        animation.currentTime=0
+        animation.play()
+      }
+    }
+  })
+}
 
 // Browser-managed crossings instead of measuring and tilting the page on scroll.
 if('IntersectionObserver' in window){
@@ -237,6 +259,24 @@ more.onclick=()=>{
   if(!expanded)one('#faq').scrollIntoView()
 }
 questions()
+
+// A filtered FAQ can hide the target. Restore it before the browser jumps.
+const privacy=one('#privacy')
+function revealPrivacy() {
+  if(privacy.hidden){
+    query.value=''
+    questions()
+  }
+  privacy.open=true
+}
+one('.me-privacy')?.addEventListener('click',revealPrivacy)
+function privacyLink(){
+  if(location.hash!=='#privacy')return
+  revealPrivacy()
+  privacy.scrollIntoView({block:'center'})
+}
+window.addEventListener('hashchange',privacyLink)
+privacyLink()
 
 tour(motion)
 languages(motion)

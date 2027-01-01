@@ -16,7 +16,7 @@ Find a branch, verify a commit, push it and review specific lines on GitHub. Typ
 
 Follow the £50 delivery rule across four native Atlas windows in the [animated tour](https://atlas.norynsystem.com/?v=63.4#write). Inspect the [performance dashboard](https://atlas.norynsystem.com/?v=63.4#performance) for medians and 95th percentiles. The [benchmark guide](benchmarks/README.md) covers hardware, different comparison methods and where Atlas takes longer.
 
-Switch between Swift, TypeScript and Python in the [editor snapshots](https://atlas.norynsystem.com/#languages). Open a window on the [Atlas wall](https://atlas.norynsystem.com/#artwork) to browse 40 Mac captures, view the original PNG or try the related interactive demo.
+Switch between Swift, TypeScript and Python in the [editor snapshots](https://atlas.norynsystem.com/#languages). Select the crystal in the centre of the [Atlas wall](https://atlas.norynsystem.com/#artwork) to replay its animation. Open a surrounding window to browse 40 Mac captures, view the original PNG or try the related interactive demo. See [what stays on your Mac](https://atlas.norynsystem.com/#privacy) when you work offline or connect a service.
 
 The [website](https://atlas.norynsystem.com/) includes a [46-image gallery](https://atlas.norynsystem.com/#showcase) and 65 interactive examples. Start with one of these projects.
 

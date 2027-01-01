@@ -46,10 +46,10 @@
   .mw-agent {grid-area:2/3/3/5}
   .mw-schedule {grid-area:3/1/5/3}
   .mw-container {grid-area:3/3/5/5}
-  .mw-art {grid-area:5/1/7/3}
-  .mw-permissions {grid-area:5/3}
+  .mw-art {grid-area:5/2/7/4}
+  .mw-permissions {grid-area:5/1}
   .mw-sessions {grid-area:5/4/7/5}
-  .mw-commit {grid-area:6/3}
+  .mw-commit {grid-area:6/1}
   .mw-models {grid-area:7/1}
   .mw-voice {grid-area:7/2}
   .mw-remote {grid-area:7/3/8/5}
@@ -78,4 +78,35 @@
   .mw-inspector {grid-area:14/1/16/3}
   .mw-merge {grid-area:16/1/17/3}
   .mw-dictate {grid-area:17/1/18/3}
+}
+
+/* A separate hit plane keeps the pointer steady while the three prisms move. */
+.mw-art {
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:0;
+  border-radius:clamp(8px,.85vw,14px);
+  background:radial-gradient(ellipse at 48% 55%,#23417d 0%,#101f46 51%,#060e20 88%);
+  box-shadow:0 0 0 1px #adccff35,0 16px 32px #02040d60
+}
+.mw-art:disabled {opacity:1;cursor:default}
+.mw-art::before,.mw-art::after {content:"";position:absolute;inset:0;pointer-events:none}
+.mw-art::before {
+  background:linear-gradient(to bottom,#16244a40,#080e2299),url("./media/dawn.webp") 75% 50% / cover;
+  mask-image:linear-gradient(transparent 41%,#000 78%)
+}
+.mw-art::after {
+  border-radius:inherit;box-shadow:inset 0 1px 1px #d7e5ff26,inset 0 -18px 32px #00021e35
+}
+.mw-art .stars {height:66%;pointer-events:none}
+.mw-art .sculpture {width:70%;top:46%;right:16%;margin:0;position:absolute;transform:translateY(-50%)}
+.mw-art .left {--start:-28% -13%;--turn:-17deg}
+.mw-art .right {--start:32% 0%;--turn:19deg}
+.mw-art .center {--start:3% 52%;--turn:11deg}
+.motion-on .mw-art.in-view .piece {
+  animation:mw-assemble .96s var(--ease) both
+}
+.motion-on .mw-art.in-view .right {animation-delay:.09s}
+.motion-on .mw-art.in-view .center {animation-delay:.18s}
+@keyframes mw-assemble {
+  from {opacity:.18;translate:var(--start);rotate:var(--turn);scale:.78}
+  to {opacity:1;translate:0 0;rotate:0deg;scale:1}
 }
