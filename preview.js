@@ -290,10 +290,11 @@ function revealQuestion(answer) {
 }
 one('.me-privacy')?.addEventListener('click',()=>revealQuestion(one('#privacy')))
 function questionLink(){
-  if(!['#privacy','#portable-workspace','#safe-editing','#task-profiles','#desktop-features','#language-intelligence','#test-at-cursor'].includes(location.hash))return
+  if(!['#privacy','#portable-workspace','#safe-editing','#task-profiles','#desktop-features','#language-intelligence','#test-at-cursor','#git-desk'].includes(location.hash))return
   const answer=one(location.hash)
   revealQuestion(answer)
-  answer.scrollIntoView({block:'center'})
+  // Long answers should start below the fixed header on smaller screens.
+  answer.scrollIntoView({block:answer.offsetHeight + mast.offsetHeight > innerHeight ? 'start' : 'center'})
 }
 window.addEventListener('hashchange',questionLink)
 questionLink()
