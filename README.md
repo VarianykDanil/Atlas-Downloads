@@ -2,15 +2,15 @@
 
 [Atlas IDE](https://atlas.norynsystem.com/) is a local code editor for macOS, Windows and Linux by [Noryn System Ltd](https://norynsystem.com/about#new-software). [Compare desktop features](https://atlas.norynsystem.com/#desktop-features) or [see Atlas vs VS Code benchmarks](https://atlas.norynsystem.com/#performance) for all three platforms. The visual tour shows the Mac edition.
 
-[**Open Atlas Web**](https://atlas.norynsystem.com/web/) · [**Choose your download**](https://atlas.norynsystem.com/#installation) · [Release files](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.35) · [Tour Atlas for Mac](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground)
+[**Open Atlas Web**](https://atlas.norynsystem.com/web/) · [**Choose your download**](https://atlas.norynsystem.com/#installation) · [Release files](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.36) · [Tour Atlas for Mac](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground)
 
-**Developer preview 2.0 RC 35** · [Extensions](https://atlas.norynsystem.com/#extensions) · [Live Share](https://atlas.norynsystem.com/#live-share) · [Git Desk](https://atlas.norynsystem.com/#git-desk) · Each setup asks before downloading the app. Pick a single installation method for your system. GitHub’s automatic source archives contain this website.
+**Developer preview 2.0 RC 36** · [Extensions](https://atlas.norynsystem.com/#extensions) · [Live Share](https://atlas.norynsystem.com/#live-share) · [Git Desk](https://atlas.norynsystem.com/#git-desk) · Each setup asks before downloading the app. Pick a single installation method for your system. GitHub’s automatic source archives contain this website.
 
 | Desktop | Setup | Other formats | SHA-256 |
 |---|---|---|---|
-| Apple silicon · macOS 26+ | [Mac Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.35/Atlas-Setup.dmg) | [Offline launcher](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.35/Atlas-Launcher.dmg) | [Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.35/Atlas-Setup.dmg.sha256) · [Offline](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.35/Atlas-Launcher.dmg.sha256) |
-| Windows 10/11 x64 · .NET Framework 4.8+ | [Windows Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.35/Atlas-Setup.exe) | [Portable ZIP](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.35/Atlas-Windows-x64.zip) | [Windows](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.35/Atlas-Windows.sha256) |
-| Linux · GTK 3 and Python 3.10+ | [Linux Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.35/Atlas-Setup-Linux.py) | [Debian / Ubuntu](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.35/Atlas-Linux.deb) · [Portable](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.35/Atlas-Linux.tar.gz) | [Linux](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.35/Atlas-Linux.sha256) |
+| Apple silicon · macOS 26+ | [Mac Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.36/Atlas-Setup.dmg) | [Offline launcher](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.36/Atlas-Launcher.dmg) | [Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.36/Atlas-Setup.dmg.sha256) · [Offline](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.36/Atlas-Launcher.dmg.sha256) |
+| Windows 10/11 x64 · .NET Framework 4.8+ | [Windows Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.36/Atlas-Setup.exe) | [Portable ZIP](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.36/Atlas-Windows-x64.zip) | [Windows](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.36/Atlas-Windows.sha256) |
+| Linux · GTK 3 and Python 3.10+ | [Linux Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.36/Atlas-Setup-Linux.py) | [Debian / Ubuntu](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.36/Atlas-Linux.deb) · [Portable](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.36/Atlas-Linux.tar.gz) | [Linux](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.36/Atlas-Linux.sha256) |
 
 **Atlas Web** works without an installer or account. Use **Settings → Import** to choose appearance settings from a desktop or web profile. Export saves a web-only settings file. Open a file or folder, use F1 to search commands and review changes before saving. Only appearance, editor settings and explicitly saved search presets persist in the browser. Where direct file access is unavailable, download a copy. Keep the page open until you have saved your work. The browser editor accepts UTF-8 files up to 2 MiB and does not execute project code. [Third-party notices](web/NOTICE.txt).
 
@@ -26,7 +26,7 @@ Preview replacements across files, select individual matches and save when ready
 
 **First filename search on RC 31** · Search while Atlas scans a folder. Save matching options, page through results and pick up renamed files. Windows and Linux project text search prefers your unsaved edits. [Compare all three](benchmarks/README.md#rc-31-first-search).
 
-**Mac recovery** · To return to RC 34 from the exact RC 35 preview, quit Atlas. In the RC 35 offline launcher, choose **Restore RC34…**, select the original Mac ZIP from the [preceding release](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.34) and review the separate confirmation. Preserve your project backups. The launcher verifies the archive, keeps RC 35 as a ZIP and swaps the app in place.
+**Mac recovery** · To return to RC 35 from the exact RC 36 preview, quit Atlas. In the RC 36 offline launcher, choose **Restore RC35…**, select the original Mac ZIP from the [preceding release](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.35) and review the separate confirmation. Preserve your project backups. The launcher verifies the archive, keeps RC 36 as a ZIP and swaps the app in place.
 
 **Checkout Replay on Mac** · Open **Runtime Explorer → Replay**. Calculate the total for a £50 Metro basket. Follow the extra £4.95 through a local request, Python and SQLite. **Test fix** replays the bundled checkout with the corrected threshold. [See the comparison](CheckoutReplay.png).
 
@@ -69,17 +69,21 @@ Choose **Return to Atlas** and review the proposed edit. Undo is available befor
 Press **Cmd+Shift+Y** on Mac or **Ctrl+Shift+Y** on Windows and Linux. The same [desktop requirements](#extensions-on-macos-windows-and-linux) apply.
 
 1. As host, include a single draft or choose a project folder. For a project, save open tabs first and select the files to share. Check every selected file for secrets. Your guest can keep copies. Atlas accepts up to 1,500 eligible saved text files and 16 MiB in total. Hidden files, links, large files and some sensitive files are skipped.
-2. Choose **Direct** or **Relay** as described below. Choose **Invite to project** for selected files or **Create invite** for a draft. Send the invite privately. Verify your teammate before choosing **Connect & share**. The guest starts in view mode. Choose **Allow editing** to collaborate.
+2. Choose **Atlas Tunnel**, **Direct** or **Relay** as described below. Choose **Invite to project** for selected files or **Create invite** for a draft. Send the invite privately. Verify your teammate before choosing **Connect & share**. The guest starts in view mode. Choose **Allow editing** to collaborate.
 3. Chat and work side by side. In a project, open files independently. Edits stay in memory until the host chooses **Review changes → Review save** and approves each file. If a file has changed on disk, copy your edits and merge manually. Check for unsaved changes in other tabs first.
 4. For a single draft, choose **Review changes → Use shared draft** and then **Return to Atlas**. Save separately in the editor. Copy anything you want to keep before closing Live Share.
 
 **Shared terminal** starts off in a project. Choose **Share terminal** to show commands and output to your teammate. A guest can suggest a command. The host must review and approve every run. Use only trusted commands and projects. Runs use the host’s permissions and can read or change files outside the project. Each starts in the project folder using the saved files on disk, with no interactive input and a 90-second limit. Output can contain secrets.
 
+**Atlas Tunnel** lets your computer host one guest without a separate VPN or a public Atlas server. Keep Atlas open. Give your guest the private five-minute invite. They choose **Join**, paste it and select **Join Atlas Tunnel**. Compare the codes on both screens through a trusted channel. Only choose **Codes match · Connect & share** if they agree.
+
+Both sides approve contacting [PeerJS Cloud](https://peerjs.com/server/getting-started) to exchange connection details. It sees IP addresses and WebRTC session descriptions. Google STUN also sees your IP when enabled. Atlas authenticates both descriptions with a private invite key. Project contents, chat and terminal data travel through an encrypted peer connection. Restrictive networks may require a team TURN relay.
+
 **Direct** works without an Atlas server. Try a local network or shared VPN. For separate networks, turn on **Internet pairing** at both ends before creating codes. This contacts Google STUN to help find a direct route. Codes may reveal IP addresses. The guest chooses **Join**, pastes the invite and sends an answer back. The host pastes the answer. Some networks block direct connections.
 
 **Relay** uses your team’s signaling and TURN server. There is no public Atlas relay. Enter the HTTPS address and your private host access key before inviting a guest. Share only the single-use invite, which expires in five minutes. The guest chooses **Join via relay** and verifies the address. The answer returns automatically. Atlas encrypts the offer and answer. The server can see IP addresses, timing and traffic volume. TURN credentials last one hour. Save your work before reconnecting.
 
-[See a shared project and terminal](LiveShare79.png)
+[See a shared project and terminal](LiveShare80.png)
 
 ## Git Desk on macOS, Windows and Linux
 
@@ -203,7 +207,7 @@ Only run software you trust. Compare the file’s SHA-256 with the release check
 Open **Atlas-Setup.dmg**, double-click **Atlas Setup**, then choose **Download Atlas**. Choose **Install & Open** to install to `~/Applications/Atlas.app`. For an upgrade, quit Atlas first and choose **Update & Open**. Eject the disk image after opening the app. The offline launcher includes the app. Mac builds are ad hoc signed without Apple notarization and macOS may block them. [Apple’s guidance](https://support.apple.com/en-us/102445).
 
 ```text
-e40bd3092fd3908b5016a590def075d804760d39786baecf65835808b169d8f8  Atlas-Setup.dmg
+7e006d302f4eb2858c3d2f910239fb4738f24cd6bedffa8054187501d1103dc8  Atlas-Setup.dmg
 ```
 
 ### Windows
@@ -671,7 +675,7 @@ This repository hosts the download page and desktop previews. The Mac app includ
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.35` accompanies the desktop previews `v2.0.0-rc.35`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.36` accompanies the desktop previews `v2.0.0-rc.36`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 

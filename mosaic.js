@@ -1,5 +1,5 @@
 import {screens, loadScreen} from './mosaic-screens.js?v=63.4'
-import {mountLanguages} from './mosaic-languages.js?v=79.1'
+import {mountLanguages} from './mosaic-languages.js?v=80.1'
 import {mountWall} from './mosaic-wall.js?v=63.5'
 import {mountEnd} from './mosaic-end.js?v=70.0'
 
