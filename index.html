@@ -85,15 +85,15 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
       },
       "description": "Download Atlas IDE by Noryn System Ltd for macOS, Windows and Linux. Compare first filename search and TSX completion with VS Code.",
       "applicationCategory": "DeveloperApplication",
-      "featureList": ["Project search", "Code completion", "Go to definition", "Rename preview", "Terminal and tasks", "Python unittest debugging and line coverage", "Git Desk for staging, commits, worktrees and GitHub reviews"],
+      "featureList": ["Project search", "Code completion", "Go to definition", "Rename preview", "Terminal and tasks", "Python unittest debugging and line coverage", "Git Desk for staging, commits, worktrees and GitHub reviews", "Extensions marketplace with Open VSX search and static VSIX imports", "Live Share for two people editing a shared draft"],
       "applicationSubCategory": "Integrated development environment",
       "operatingSystem": ["macOS 26 or later on Apple silicon", "Windows 10 or 11 x64", "Linux with GTK 3"],
-      "softwareVersion": "2.0.0-rc.32",
+      "softwareVersion": "2.0.0-rc.33",
       "image": "https://atlas.norynsystem.com/atlas.png",
       "logo": "https://atlas.norynsystem.com/atlas.png",
       "screenshot": "https://atlas.norynsystem.com/media/Summit.jpg",
       "downloadUrl": "https://atlas.norynsystem.com/#installation",
-      "releaseNotes": "https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.32",
+      "releaseNotes": "https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.33",
       "sameAs": "https://github.com/VarianykDanil/Atlas-Downloads"
     }
   ]
@@ -182,7 +182,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <a href="./web/" class="cta frost"><svg aria-hidden="true" class="icon "><use href="#play"/></svg>Open Atlas Web</a>
 </div>
 <div class="compat"><a href="#download-mac"><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>macOS</a><a href="#download-win"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Windows</a><a href="#download-linux"><svg class="icon" aria-hidden="true"><use href="#linux"/></svg>Linux</a></div>
-<div class="hero-credit"><a href="#git-desk">RC 32 preview · Git Desk</a> · Built by <a href="https://norynsystem.com/about#new-software">Noryn System Ltd</a></div>
+<div class="hero-credit">RC 33 · <a href="#extensions">Extensions</a> · <a href="#live-share">Live Share</a> · <a href="#git-desk">Git Desk</a> · <a href="https://norynsystem.com/about#new-software">Noryn System Ltd</a></div>
 </div>
 <div class="sculpture" aria-hidden="true">
 <img class="piece left" src="media/left.webp" width="569" height="792" alt="" draggable="false" fetchpriority="high">
@@ -431,7 +431,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 
 <section class="section wrap" id="tools" aria-labelledby="tools-title">
 <div class="eyebrow">Extension Engine 2.0</div>
-<div class="heading"><h2 id="tools-title">Download project tools.</h2><p>Choose an Atlas JSON extension for your project. All six come with this Mac preview. Star the workflows you use and review any update before installing it. Atlas doesn’t load VS Code’s VSIX packages.</p></div>
+<div class="heading"><h2 id="tools-title">Download project tools.</h2><p>Open <a class="textlink" href="#extensions">Extensions</a> on Mac, Windows or Linux to try seven Atlas tools, search Open VSX or import a VSIX. These six JSON downloads also work in the native Mac Extension Engine.</p></div>
 <ul class="tool-shelf">
 <li>
 <span class="tool-glyph" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h7m8-6v9m-3-3 3 3 3-3"/></svg></span>
@@ -465,7 +465,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 </li>
 </ul>
 <div class="tool-guide">
-<p>Open a project in Atlas. Choose <b>Develop → Extension Engine 2.0</b>. Use <a href="./ToolProviders.png">Gallery</a> for a bundled copy or <b>New Tool → Import JSON…</b> for a download. Review the code and install. Grant only the permissions you want before choosing <b>Run</b>.</p>
+<p>On Mac, open a project and choose <b>Develop → Extension Engine 2.0</b>. Use <a href="./ToolProviders.png">Gallery</a> for a bundled copy or <b>New Tool → Import JSON…</b> for a download. Review the code and install. Grant only the permissions you want before choosing <b>Run</b>.</p>
 <a class="textlink" href="#demo-42">Try permissions <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
 </div>
 </section>
@@ -484,7 +484,19 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <div><div class="eyebrow">FAQ</div><h2>Before you install.</h2><label class="lookup" hidden><svg aria-hidden="true" class="icon"><use href="#search"/></svg><input type="search" id="faq-search" aria-label="Search questions and answers" placeholder="Search questions" autocomplete="off"></label></div>
 <div class="questions">
 <details open><summary>Which edition of Atlas IDE should I use?</summary>
-<p>Atlas IDE is a desktop code editor by Noryn System Ltd for macOS, Windows and Linux. The tour shows the Mac workbench for Apple silicon with macOS 26 or later. All three desktops include split editing, project search, terminals and <a href="#git-desk">Git Desk</a>. Linux also includes a read-only SQLite inspector. The native editions have different features. <a href="#installation">Compare downloads</a>.</p></details>
+<p>Atlas IDE is a desktop code editor by Noryn System Ltd for macOS, Windows and Linux. The tour shows the Mac workbench for Apple silicon with macOS 26 or later. All three desktops include split editing, terminals, <a href="#git-desk">Git Desk</a>, <a href="#extensions">Extensions</a> and <a href="#live-share">Live Share</a>. Linux also includes a read-only SQLite inspector. The native editions have different features. <a href="#installation">Compare downloads</a>.</p></details>
+<details id="extensions"><summary>Which extensions can I install in Atlas?</summary>
+<p>Open <b>Extensions</b> with <b>Cmd+Shift+X</b> on Mac or <b>Ctrl+Shift+X</b> on Windows and Linux. Choose an empty draft or include your current file’s name and text. Atlas opens a local workspace in your browser. It needs Python 3.9+ on Mac and Windows or 3.10+ on Linux.</p>
+<p>Choose from seven bundled Atlas tools, search <b>Open VSX</b> online or inspect a local <b>VSIX</b>. Review the features Atlas can import before installing. Compatible snippets, color palettes and simple language rules work in this workspace. Atlas leaves VS Code extension programs disabled.</p>
+<p>Try <b>Record Forge</b> to convert a JSON array to JSON Lines. Review the 1.1 update, pin a version or switch back to an earlier installed version. Check the draft, then choose <b>Return to Atlas</b> to approve an undoable edit. On Mac, use <b>Copy draft</b> if you opened a blank workspace instead of including a file.</p>
+<p><a href="./Studio77.png" target="_blank" rel="noopener">See the Extensions marketplace</a></p>
+</details>
+<details id="live-share"><summary>How do I code with a teammate in Live Share?</summary>
+<p>Both people open <b>Live Share</b> from Atlas with <b>Cmd+Shift+Y</b> on Mac or <b>Ctrl+Shift+Y</b> on Windows and Linux. The host previews one draft and its filename. Check for secrets first. Your guest can keep a copy of anything you share.</p>
+<p>Choose <b>Host → Create invite</b>. Send the invite privately. Your teammate chooses <b>Join</b>, pastes the invite and sends an answer back. Paste their answer and select <b>Connect &amp; share</b>. The guest starts in view mode. Choose <b>Allow editing</b> to work together and use room chat.</p>
+<p>The direct WebRTC connection shares no folder or terminal access. Optional STUN can help across networks. There is no relay, so some networks will block a connection. The host can review changes and return the draft to Atlas for approval before saving.</p>
+<p><a href="./LiveShare77.png" target="_blank" rel="noopener">See a Live Share session</a></p>
+</details>
 <details id="git-desk"><summary>How do I stage a change and review it in Git Desk?</summary>
 <p>Open the root of a trusted Git repository and save your tabs. Press <b>Ctrl+Option+B</b> on Mac or <b>Ctrl+Alt+G</b> on Windows and Linux. Git Desk needs Git. On Windows, put Git and Python 3.9+ on PATH outside the project.</p>
 <p>Select a changed file and choose <b>Review</b>. Stage the whole file or pick one block of changes with <b>Stage hunk</b>. You can also unstage a file or hunk. Choose <b>Review staged</b> to see everything that will go into the commit, then enter a message and confirm.</p>
@@ -509,7 +521,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 </details>
 <details id="desktop-features"><summary>Which tools work across all three desktops?</summary>
 <p><b>Mac, Windows and Linux</b> share project search, split editing, draft recovery, replacement previews, portable layouts, task profiles and language intelligence. On all three you can <a href="#test-at-cursor">debug one Python test</a>, inspect variables, rerun it and check line coverage in the terminal.</p>
-<p>All three include <a href="#git-desk">Git Desk</a> for staging, commits, branches, worktrees, pushes and GitHub reviews. <b>Mac</b> also includes visual breakpoints, time travel debugging and dedicated GitHub studios.</p>
+<p>All three offer <a href="#extensions">Extensions</a> and <a href="#live-share">Live Share</a> through the desktop app’s local browser workspace. They also include <a href="#git-desk">Git Desk</a> for staging, commits, branches, worktrees, pushes and GitHub reviews. <b>Mac</b> also includes visual breakpoints, time travel debugging and dedicated GitHub studios.</p>
 <p><b>Mac and Linux</b> also have integrated test discovery and profiling tools. <b>Windows</b> supports interactive line input for shells and command-line debuggers on Windows 10 version 1809 or later. Full-screen terminal tools may display incorrectly.</p>
 </details>
 <details id="task-profiles"><summary>How can I run the same task on Mac, Windows and Linux?</summary>
@@ -562,10 +574,10 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <details><summary>Can I customize Atlas Home?</summary><p>Press <b>⌃⇧⌘B</b> to open the Tool Launcher from a project. Choose Build, Debug or Deliver, pin favorites and change their order. Choose Recovery on Home to save your settings before experimenting. <a href="#demo-45">Try the browser simulation</a> with sample tools.</p></details>
 <details><summary>What can I try without a project?</summary><p>Choose <b>Try Dispatch Lab → Record Checkout</b> on Home. Trace a £55 order through SQLite and Swift. Change the free shipping rule to <b>At least</b> and replay the same cart to see why the price drops to £50. The sample runs offline. <a href="./Dispatch.png">See the checkout trace</a>.</p></details>
 <details><summary>Where does Infrastructure Studio deploy?</summary><p>Use the built-in rehearsal to practice offline. For a real deployment, Atlas uses an image already in Docker Desktop on your Mac. Preview the changes and confirm before starting the containers. You can also export a Kubernetes Deployment as JSON. Atlas leaves your cluster untouched. <a href="#demo-44">Try the simulation</a>.</p></details>
-<details><summary>What can a teammate see in Multiplayer Workspace?</summary><p>You choose one document. After you approve a guest, they can see the shared draft, including unsaved text. Choose Viewer or Editor and revoke access when you’re done. Guests can keep text they already received. Share invitations privately. <a href="#demo-43">Try the simulation</a>.</p></details>
+<details><summary>What can a teammate see in Multiplayer Workspace on Mac?</summary><p>You choose one document. After you approve a guest, they can see the shared draft, including unsaved text. Choose Viewer or Editor and revoke access when you’re done. Guests can keep text they already received. Share invitations privately. <a href="#demo-43">Try the simulation</a>.</p></details>
 <details><summary>Can I plan a change across files?</summary><p>Choose <b>Navigate → Atlas Intelligence 2.0</b> (⌃⇧⌘G). Pick the files to read and unlock the ones you want to change. Scout finds references, Builder suggests edits and Reviewer points out risks. Revise the plan, choose the edits to apply and review the test commands. <a href="#demo-49">Try a two-file rename</a> or <a href="./Intelligence2.png">see the Mac app</a>.</p></details>
 <details><summary>Do I need an AI account?</summary><p>Offline search, rename, text replacement and code checks work without a model. For open-ended requests, each agent can use a supported Apple on-device model or a compatible local or cloud server. Review the request and destination before you approve. Only select files you’re comfortable sharing. A server can retain or forward them.</p></details>
-<details><summary>How do I control what an extension can read?</summary><p>Open <b>Develop → Extension Engine 2.0</b> (⌃⇧⌘X) and choose <b>Try Trailhead</b>. Allow this JavaScript tool to read the active document, then run it to find TODO and FIXME comments in a Swift example. Change the marker or severity and run it again. Use <b>Test Recovery</b> to see Atlas restart the extension worker. <a href="#demo-42">Try the simulation</a> or <a href="./Gallery.png">see the Tool Gallery</a>.</p></details>
+<details><summary>How do I control what a Mac Extension Engine tool can read?</summary><p>Open <b>Develop → Extension Engine 2.0</b> (⌃⇧⌘X) and choose <b>Try Trailhead</b>. Allow this JavaScript tool to read the active document, then run it to find TODO and FIXME comments in a Swift example. Change the marker or severity and run it again. Use <b>Test Recovery</b> to see Atlas restart the extension worker. <a href="#demo-42">Try the simulation</a> or <a href="./Gallery.png">see the Tool Gallery</a>.</p></details>
 <details><summary>Can Atlas Intelligence explain a failed test offline?</summary><p>Yes. Choose <b>Navigate → Atlas Intelligence 2.0 → Test diagnosis</b> and <b>Try Beacon</b> to find out why a Saturday check fails. Review the proposed change before applying it, then rerun the tests or undo the edit. Local analysis is the default. You can also use an on-device model on supported Macs or connect a model server. Cloud access is optional. Review the destination and request before each send. <a href="#demo-41">Try the simulation</a> or <a href="./Intelligence.png">see the Mac app</a>.</p></details>
 <details><summary>Can I step backward through my code?</summary><p>Open <b>Navigate → Time Travel Debugger</b> and choose <b>Try Checkout</b> to compare two Python runs. For your own projects, record a trusted Python script and select which local values to capture. The debugger follows the main thread in the entry file. Stepping back inspects recorded values without undoing changes to files or external services. <a href="#demo-40">Try the simulation</a> or <a href="./TimeTravel.png">see the Mac app</a>.</p></details>
 <details><summary>Can I follow a click through my own app?</summary><p>In <b>Navigate → Runtime Explorer</b>, open an OTLP JSON trace from your instrumented project. Parent links connect the stages. Recorded source paths and line numbers let you jump into the code. Choose <b>Try Relay</b> to run a local example on Mac, or <a href="#demo-39">explore the browser simulation</a>.</p></details>
@@ -574,9 +586,9 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <details><summary>Can I jump from a preview to my code?</summary><p>Yes, when Atlas has a source location. Press <b>⌘N</b>, choose <b>Web Starter</b> and click <b>Create</b>. Run <b>Serve Website</b>, then choose <b>Run → Live UI Inspector</b>. Pick <b>Night view</b> to find its button in <code>index.html</code>. You can still inspect dimensions and styles without a source link. <a href="#demo-36">Try the simulation</a>.</p></details>
 <details><summary>How can I see what calls a function?</summary><p>Choose <b>Navigate → Visual Code Explorer</b> and select <b>Try Prism</b> from the welcome view or folder menu. Find <code>legend</code> and follow the arrows to see which functions it calls. Verified links match references from a connected language server. Inferred links are estimates from the source. Neither proves that a call runs. <a href="#demo-35">Explore the simulation</a> or <a href="./Explorer.png">see the Mac app</a>.</p></details>
 <details><summary>How do I switch between coding and debugging?</summary><p>Open a project and choose <b>Pane → Saved Layouts</b>. Select <b>Add Coding &amp; Debugging</b> to start with your open tabs. Choose a layout to restore it. You can keep the window in place, fit it to your current display or return it to the saved display. <a href="#demo-34">Try it in your browser</a> or <a href="./Layouts.png">see the Mac controls</a>.</p></details>
-<details><summary>How do I update or roll back a tool?</summary><p>Open the <a href="./ToolProviders.png">Tool Gallery</a> under <b>Develop → Extension Engine 2.0</b>. In the installed tool’s <b>…</b> menu, choose <b>Review Update…</b> and select the new JSON file with the same ID. Check its script and permissions. Atlas keeps one previous version for <b>Roll Back</b>. Both actions clear all permissions. <a href="#tools">Browse the six packs</a>.</p></details>
+<details><summary>How do I update or roll back a Mac Extension Engine tool?</summary><p>Open the <a href="./ToolProviders.png">Tool Gallery</a> under <b>Develop → Extension Engine 2.0</b>. In the installed tool’s <b>…</b> menu, choose <b>Review Update…</b> and select the new JSON file with the same ID. Check its script and permissions. Atlas keeps one previous version for <b>Roll Back</b>. Both actions clear all permissions. <a href="#tools">Browse the six packs</a>.</p></details>
 <details><summary>Can I edit a project over SSH or inside a container?</summary><p>Open a local workspace and choose <b>Workspace → Remote Projects</b>. Pair an SSH host or choose a running Docker Desktop container. The target needs Python 3.9 or later. Open a file to review Git changes, request symbols, run tests or a command, or stop at a Python breakpoint. If the connection drops, keep the workspace open and reconnect to compare your draft with the target. <a href="./RemoteProjects.png">See the project editor</a>.</p></details>
-<details><summary>How do I update my Mac without creating another copy?</summary><p>Quit Atlas and open Atlas Launcher from the disk image. Choose <b>Update &amp; Open</b>. It backs up the previous version and updates <code>~/Applications/Atlas.app</code> in place. If Atlas is already current, choose <b>Open Atlas</b>. See the <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.32">release notes</a> for this version.</p></details>
+<details><summary>How do I update my Mac without creating another copy?</summary><p>Quit Atlas and open Atlas Launcher from the disk image. Choose <b>Update &amp; Open</b>. It backs up the previous version and updates <code>~/Applications/Atlas.app</code> in place. If Atlas is already current, choose <b>Open Atlas</b>. See the <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.33">release notes</a> for this version.</p></details>
 </div>
 </section>
 
@@ -584,8 +596,8 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <div class="wrap">
 <img loading="lazy" width="88" height="88" src="./media/icon.webp" alt="">
 <h2>Download Atlas IDE</h2>
-<p>Choose a desktop installer for Atlas IDE 2.0 RC 32. Each launcher asks before downloading the app.</p>
-<nav class="download-links" aria-label="Installation guides"><a href="#desktop-features">Compare platforms</a><a href="#git-desk">Git Desk</a><a href="#test-at-cursor">Test at Cursor</a><a href="#language-intelligence">Language Intelligence</a><a href="#task-profiles">Run a task</a><a href="#safe-editing">Recover drafts</a><a href="#portable-workspace">Move a workspace</a></nav>
+<p>Choose a desktop installer for Atlas IDE 2.0 RC 33. Each launcher asks before downloading the app.</p>
+<nav class="download-links" aria-label="Installation guides"><a href="#extensions">Extensions</a><a href="#live-share">Live Share</a><a href="#desktop-features">Compare platforms</a><a href="#git-desk">Git Desk</a><a href="#test-at-cursor">Test at Cursor</a><a href="#language-intelligence">Language Intelligence</a><a href="#task-profiles">Run a task</a><a href="#safe-editing">Recover drafts</a><a href="#portable-workspace">Move a workspace</a></nav>
 <p><a class="textlink" href="./web/">Open Atlas Web without installing anything →</a></p>
 <div class="platforms">
   <article id="download-mac" data-os="mac">
@@ -593,32 +605,32 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
     <p class="need">Apple silicon · macOS 26 or later</p>
     <p class="how">Open the DMG and double-click Atlas Setup. Choose Download Atlas, then Install &amp; Open or Update &amp; Open.</p>
     <p class="warning">Apple hasn’t notarized this preview. macOS may block it. <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a></p>
-    <a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Setup.dmg">Mac Setup · DMG</a>
-    <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Launcher.dmg">Offline installer</a>
+    <a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Setup.dmg">Mac Setup · DMG</a>
+    <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Launcher.dmg">Offline installer</a>
   </article>
   <article id="download-win" data-os="win">
     <h3><svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Windows</h3>
     <p class="need">10 or 11 x64 · .NET Framework 4.8+</p>
     <p class="how">Run Atlas-Setup.exe. Review the location and choose Download &amp; Install to add the editor to your account.</p>
     <p class="warning">This preview is unsigned. Windows may warn or block it. Language Intelligence, Test at Cursor and Git Desk need Python 3.9+ on PATH. Git Desk also needs Git.</p>
-    <a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Setup.exe">Windows Setup · EXE</a>
-    <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Windows-x64.zip">Portable editor</a>
+    <a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Setup.exe">Windows Setup · EXE</a>
+    <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Windows-x64.zip">Portable editor</a>
   </article>
   <article id="download-linux" data-os="linux">
     <h3><svg class="icon" aria-hidden="true"><use href="#linux"/></svg>Linux</h3>
     <p class="need">GTK 3 desktop · Python 3.10+</p>
     <p class="how">In the download folder run <code>/usr/bin/python3 -I -B Atlas-Setup-Linux.py</code> and choose Download &amp; Install.</p>
     <p class="warning">Requires PyGObject, Cairo, GtkSourceView 4 and VTE. On Ubuntu, the .deb installs dependencies.</p>
-    <a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Setup-Linux.py">Linux Setup · PY</a>
-    <div><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Linux.deb">Debian / Ubuntu</a> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Linux.tar.gz">Portable</a></div>
+    <a class="cta shine" href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Setup-Linux.py">Linux Setup · PY</a>
+    <div><a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Linux.deb">Debian / Ubuntu</a> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Linux.tar.gz">Portable</a></div>
   </article>
 </div>
 <details id="verify"><summary>Verify your download</summary>
 <div><p>Compare your installer’s SHA-256 with the matching release file. Download only from the official Atlas release.</p>
-<p><b>Mac</b> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Setup.dmg.sha256">Setup checksum</a> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Launcher.dmg.sha256">Offline checksum</a><br><code>shasum -a 256 Atlas-Setup.dmg</code></p>
-<code class="digest">831e581ff0a3b514473d40431d6d2a96fee8c9d7afb4c8a2571be30179cb8039</code>
-<p><b>Windows</b> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Windows.sha256">Windows checksums</a><br><code>Get-FileHash .&#92;Atlas-Setup.exe -Algorithm SHA256</code></p>
-<p><b>Linux</b> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Linux.sha256">Linux checksums</a><br><code>sha256sum Atlas-Setup-Linux.py</code></p></div></details>
+<p><b>Mac</b> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Setup.dmg.sha256">Setup checksum</a> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Launcher.dmg.sha256">Offline checksum</a><br><code>shasum -a 256 Atlas-Setup.dmg</code></p>
+<code class="digest">d3a73922fd5a89c44b27e8c84b86f58e4743340aa83ce52f6b151d2401eb419e</code>
+<p><b>Windows</b> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Windows.sha256">Windows checksums</a><br><code>Get-FileHash .&#92;Atlas-Setup.exe -Algorithm SHA256</code></p>
+<p><b>Linux</b> · <a href="https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Linux.sha256">Linux checksums</a><br><code>sha256sum Atlas-Setup-Linux.py</code></p></div></details>
 </div>
 </section>
 </main>
@@ -649,7 +661,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <button class="round frost dismiss" data-close aria-label="Close download"><svg aria-hidden="true" class="icon "><use href="#close"/></svg></button>
 <img src="./media/icon.webp" alt="" width="76" height="76">
 <h2 id="get-title">Download Atlas</h2>
-<p>2.0 RC 32 preview · <a class="textlink" href="./web/">Open Atlas Web</a></p>
+<p>2.0 RC 33 preview · <a class="textlink" href="./web/">Open Atlas Web</a></p>
 <div class="systems" role="group" aria-label="Operating system">
   <button type="button" data-system="mac"><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>macOS</button>
   <button type="button" data-system="win"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Windows</button>
@@ -660,7 +672,7 @@ if (/^#(?:demo-|performance\/|write$|test$|review$|push$)/.test(location.hash) &
 <a href="#verify" id="check-link">Checksums and offline installers <svg aria-hidden="true" class="icon "><use href="#arrow"/></svg></a>
 </dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="./mosaic.js?v=70.0"></script>
-<script type="module" src="./preview.js?v=76.1"></script>
+<script type="module" src="./mosaic.js?v=77.1"></script>
+<script type="module" src="./preview.js?v=77.1"></script>
 </body>
 </html>

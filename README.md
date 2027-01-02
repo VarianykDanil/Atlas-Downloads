@@ -1,16 +1,16 @@
 # Atlas IDE
 
-[Atlas IDE](https://atlas.norynsystem.com/) is a local code editor for macOS, Windows and Linux by [Noryn System Ltd](https://norynsystem.com/about#new-software). [Compare desktop features](https://atlas.norynsystem.com/#desktop-features) or [see Atlas vs VS Code benchmarks](https://atlas.norynsystem.com/#performance) for all three platforms. The tour and workflow guides below show the Mac edition.
+[Atlas IDE](https://atlas.norynsystem.com/) is a local code editor for macOS, Windows and Linux by [Noryn System Ltd](https://norynsystem.com/about#new-software). [Compare desktop features](https://atlas.norynsystem.com/#desktop-features) or [see Atlas vs VS Code benchmarks](https://atlas.norynsystem.com/#performance) for all three platforms. The visual tour shows the Mac edition.
 
-[**Open Atlas Web**](https://atlas.norynsystem.com/web/) · [**Choose your download**](https://atlas.norynsystem.com/#installation) · [Release files](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.32) · [Tour Atlas for Mac](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground)
+[**Open Atlas Web**](https://atlas.norynsystem.com/web/) · [**Choose your download**](https://atlas.norynsystem.com/#installation) · [Release files](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.33) · [Tour Atlas for Mac](https://atlas.norynsystem.com/#tour) · [Interactive playground](https://atlas.norynsystem.com/#playground)
 
-**Developer preview 2.0 RC 32** · [Git Desk on all three desktops](https://atlas.norynsystem.com/#git-desk) · Each setup asks before downloading the app. Pick a single installation method for your system. GitHub’s automatic source archives contain this website.
+**Developer preview 2.0 RC 33** · [Extensions](https://atlas.norynsystem.com/#extensions) · [Live Share](https://atlas.norynsystem.com/#live-share) · [Git Desk](https://atlas.norynsystem.com/#git-desk) · Each setup asks before downloading the app. Pick a single installation method for your system. GitHub’s automatic source archives contain this website.
 
 | Desktop | Setup | Other formats | SHA-256 |
 |---|---|---|---|
-| Apple silicon · macOS 26+ | [Mac Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Setup.dmg) | [Offline launcher](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Launcher.dmg) | [Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Setup.dmg.sha256) · [Offline](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Launcher.dmg.sha256) |
-| Windows 10/11 x64 · .NET Framework 4.8+ | [Windows Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Setup.exe) | [Portable ZIP](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Windows-x64.zip) | [Windows](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Windows.sha256) |
-| Linux · GTK 3 and Python 3.10+ | [Linux Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Setup-Linux.py) | [Debian / Ubuntu](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Linux.deb) · [Portable](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Linux.tar.gz) | [Linux](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.32/Atlas-Linux.sha256) |
+| Apple silicon · macOS 26+ | [Mac Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Setup.dmg) | [Offline launcher](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Launcher.dmg) | [Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Setup.dmg.sha256) · [Offline](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Launcher.dmg.sha256) |
+| Windows 10/11 x64 · .NET Framework 4.8+ | [Windows Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Setup.exe) | [Portable ZIP](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Windows-x64.zip) | [Windows](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Windows.sha256) |
+| Linux · GTK 3 and Python 3.10+ | [Linux Setup](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Setup-Linux.py) | [Debian / Ubuntu](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Linux.deb) · [Portable](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Linux.tar.gz) | [Linux](https://github.com/VarianykDanil/Atlas-Downloads/releases/download/v2.0.0-rc.33/Atlas-Linux.sha256) |
 
 **Atlas Web** works without an installer or account. Use **Settings → Import** to choose appearance settings from a desktop or web profile. Export saves a web-only settings file. Open a file or folder, use F1 to search commands and review changes before saving. Only appearance, editor settings and explicitly saved search presets persist in the browser. Where direct file access is unavailable, download a copy. Keep the page open until you have saved your work. The browser editor accepts UTF-8 files up to 2 MiB and does not execute project code. [Third-party notices](web/NOTICE.txt).
 
@@ -26,7 +26,7 @@ Preview replacements across files, select individual matches and save when ready
 
 **First filename search on RC 31** · Search while Atlas scans a folder. Save matching options, page through results and pick up renamed files. Windows and Linux project text search prefers your unsaved edits. [Compare all three](benchmarks/README.md#rc-31-first-search).
 
-**Mac recovery** · To return to RC 31 from the exact RC 32 preview, quit Atlas. In the RC 32 offline launcher, choose **Restore RC31…**, select the original Mac ZIP from the [preceding release](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.31) and review the separate confirmation. Preserve your project backups. The launcher verifies the archive, keeps RC 32 as a ZIP and swaps the app in place.
+**Mac recovery** · To return to RC 32 from the exact RC 33 preview, quit Atlas. In the RC 33 offline launcher, choose **Restore RC32…**, select the original Mac ZIP from the [preceding release](https://github.com/VarianykDanil/Atlas-Downloads/releases/tag/v2.0.0-rc.32) and review the separate confirmation. Preserve your project backups. The launcher verifies the archive, keeps RC 33 as a ZIP and swaps the app in place.
 
 **Checkout Replay on Mac** · Open **Runtime Explorer → Replay**. Calculate the total for a £50 Metro basket. Follow the extra £4.95 through a local request, Python and SQLite. **Test fix** replays the bundled checkout with the corrected threshold. [See the comparison](CheckoutReplay.png).
 
@@ -39,6 +39,30 @@ In **Workspace → Parallel Experiments**, compare your hand-written fix with a 
 ![Atlas Home with a customizable set of developer tools](Home.png)
 
 [Compare desktop capabilities](https://atlas.norynsystem.com/#desktop-features) · All three desktops support task profiles, single-test Python debugging and terminal coverage reports. All three also include Git Desk. Mac adds graphical debugging and dedicated GitHub studios.
+
+## Extensions on macOS, Windows and Linux
+
+Press **Cmd+Shift+X** on Mac or **Ctrl+Shift+X** on Windows and Linux. Include a snapshot of your active file or start with an empty draft. The desktop app opens a local workspace in your default browser. Install Python 3.9+ on Mac and Windows or Python 3.10+ on Linux.
+
+- **Atlas** offers seven bundled tools. Install Record Forge and try converting a JSON array to JSON Lines. Review the [Record Forge 1.1 update](tools/RecordForge-1.1.0.json) in the marketplace before you install it.
+- **Open VSX** lets you search the online catalog. **VSIX** lets you inspect a local package. Review the supported contributions. Compatible snippets, color palettes and simple language rules work in the browser workspace. Atlas skips executable VS Code extensions.
+- **Installed** lets you disable a tool, pin a version or switch to a previous installed version.
+
+Choose **Return to Atlas** and approve the editor change. You can undo it before saving. If the original changed, keep a separate copy and merge your edits. On Mac, a blank workspace opened instead of an existing draft offers **Copy draft**.
+
+[See the Extensions marketplace](Studio77.png)
+
+## Live Share on macOS, Windows and Linux
+
+Press **Cmd+Shift+Y** on Mac or **Ctrl+Shift+Y** on Windows and Linux. Both people need a WebRTC-capable browser.
+
+1. As host, review the filename and draft for secrets. Choose **Create invite** and send the code privately to your teammate.
+2. Your teammate chooses **Join**, pastes the invite and returns an answer. Paste the answer, then choose **Connect & share**. The guest joins in view mode. Choose **Allow editing** to collaborate.
+3. Chat and edit one shared draft. As host, choose **Review changes → Use shared draft**. Check the result and choose **Return to Atlas**. Saving remains a separate action.
+
+The connection is peer to peer. Optional STUN can help peers find each other across networks. Atlas has no TURN relay, so a direct connection may fail on restricted networks. Guests can keep shared text. They have no terminal or project directory access through Live Share.
+
+[See a Live Share session](LiveShare77.png)
 
 ## Git Desk on macOS, Windows and Linux
 
@@ -162,7 +186,7 @@ Only run software you trust. Compare the file’s SHA-256 with the release check
 Open **Atlas-Setup.dmg**, double-click **Atlas Setup**, then choose **Download Atlas**. Choose **Install & Open** to install to `~/Applications/Atlas.app`. For an upgrade, quit Atlas first and choose **Update & Open**. Eject the disk image after opening the app. The offline launcher includes the app. Mac builds are ad hoc signed without Apple notarization and macOS may block them. [Apple’s guidance](https://support.apple.com/en-us/102445).
 
 ```text
-831e581ff0a3b514473d40431d6d2a96fee8c9d7afb4c8a2571be30179cb8039  Atlas-Setup.dmg
+d3a73922fd5a89c44b27e8c84b86f58e4743340aa83ce52f6b151d2401eb419e  Atlas-Setup.dmg
 ```
 
 ### Windows
@@ -446,7 +470,7 @@ Use **Customize** to choose the active roles, code size, glass, color palette, f
 
 ## Download project tools
 
-[See the native Tool Gallery](ToolProviders.png) · [Download tools for Atlas](https://atlas.norynsystem.com/#tools) or inspect each package here. The Mac preview includes all six tools. Star commands in **Workflows** and filter by availability. Use **… → Review Update…** to inspect a new JSON file for the same tool or restore the previous version with **Roll Back**. Both actions clear all permissions.
+[See the native Tool Gallery](ToolProviders.png) · [Download tools for Atlas](https://atlas.norynsystem.com/#tools) or inspect each package here. The Mac Extension Engine includes all six tools. [Extensions](https://atlas.norynsystem.com/#extensions) on all three desktops also offers Record Forge. Star commands in **Workflows** and filter by availability. Use **… → Review Update…** to inspect a new JSON file for the same tool or restore the previous version with **Roll Back**. Both actions clear all permissions.
 
 - [Line Works](tools/LineWorks.json) — Sort blocks, convert indentation, find merge and task markers, view document statistics and list Markdown headings.
 - [Test Lens](tools/TestLens.json) — Filter and copy results from existing flat TAP or Jest JSON reports. It reads the active document without running test binaries.
@@ -455,7 +479,7 @@ Use **Customize** to choose the active roles, code size, glass, color palette, f
 - [Duplicate Radar](tools/DuplicateRadar.json) — Spot repeated blocks of code in the active file.
 - [Name Craft](tools/NameCraft.json) — Compare six naming styles for a selected identifier.
 
-Open a project and choose **Develop → Extension Engine 2.0**. Choose **Gallery** for a bundled copy, or **New Tool → Import JSON…** for a downloaded package. Review the script, commands and requested permissions before installing. Grant only the access you want for this project and choose **Run**. These packages use the Atlas JSON format. Atlas doesn’t support VS Code’s VSIX packages.
+Open a project and choose **Develop → Extension Engine 2.0**. Choose **Gallery** for a bundled copy, or **New Tool → Import JSON…** for a downloaded package. Review the script, commands and requested permissions before installing. Grant only the access you want for this project and choose **Run**. The Mac Extension Engine uses Atlas JSON packages. To inspect a VSIX, open [Extensions](https://atlas.norynsystem.com/#extensions) on any desktop.
 
 ### JSON formatting proposals
 
@@ -630,7 +654,7 @@ This repository hosts the download page and desktop previews. The Mac app includ
 
 ## Website development
 
-Website tag `web-v2.0.0-rc.32` accompanies the desktop previews `v2.0.0-rc.32`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
+Website tag `web-v2.0.0-rc.33` accompanies the desktop previews `v2.0.0-rc.33`. GitHub Pages serves this directory as a static site. To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` here and open `http://127.0.0.1:8000/`. Hover over each of the three glass pieces to tilt it and move the highlight. Click or tap for a brief flash. The pause button and system motion preference control the decorative animations.
 
 The emblem uses three pre-rendered WebP layers. Pointer movement tilts each piece with CSS transforms and moves a small highlight. The page uses native scrolling and intersection observers, with no WebGL renderer or continuous animation loop.
 

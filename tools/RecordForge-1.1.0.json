@@ -1,0 +1,24 @@
+{
+  "capabilities": [
+    "document",
+    "proposeEdit"
+  ],
+  "commands": [
+    {
+      "id": "lines",
+      "name": "Convert array to JSON Lines"
+    },
+    {
+      "id": "array",
+      "name": "Convert JSON Lines to array"
+    }
+  ],
+  "id": "atlas.record-forge",
+  "kind": "atlas",
+  "name": "Record Forge",
+  "publisher": "Atlas",
+  "script": "if(atlas.command===\"array\"){\n const rows=atlas.document().text.split(/\\r?\\n/).filter(line=>line.trim())\n const values=rows.map((row,i)=>{try{return JSON.parse(row)}catch{throw Error(\"Invalid JSON in record \"+(i+1))}})\n atlas.proposeEdit(JSON.stringify(values,null,2))\n atlas.finish(values.length+\" records\")\n} else {\nconst input=JSON.parse(atlas.document().text)\nif(!Array.isArray(input))throw Error(\"Start with a JSON array.\")\natlas.proposeEdit(input.map(item=>JSON.stringify(item)).join(\"\\n\"))\natlas.finish(input.length+\" records\")\n}",
+  "settings": [],
+  "summary": "Convert between a JSON array and JSON Lines. Validate each record before import.",
+  "version": "1.1.0"
+}

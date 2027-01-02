@@ -255,7 +255,7 @@ more.className='textlink'
 const none=document.createElement('p')
 none.textContent='No matching questions. Try a different search.'
 one('.questions').append(none,more)
-const initialQuestionCount=8
+const initialQuestionCount=10
 let expanded=false
 function questions(){
   const term=query.value.trim().toLowerCase()
@@ -290,13 +290,22 @@ function revealQuestion(answer) {
 }
 one('.me-privacy')?.addEventListener('click',()=>revealQuestion(one('#privacy')))
 function questionLink(){
-  if(!['#privacy','#portable-workspace','#safe-editing','#task-profiles','#desktop-features','#language-intelligence','#test-at-cursor','#git-desk'].includes(location.hash))return
+  if(!['#privacy','#portable-workspace','#safe-editing','#task-profiles','#desktop-features','#language-intelligence','#test-at-cursor','#git-desk','#extensions','#live-share'].includes(location.hash))return
   const answer=one(location.hash)
   revealQuestion(answer)
   // Long answers should start below the fixed header on smaller screens.
   answer.scrollIntoView({block:answer.offsetHeight + mast.offsetHeight > innerHeight ? 'start' : 'center'})
 }
 window.addEventListener('hashchange',questionLink)
+// Page restoration can reuse the offset of a previously expanded answer.
+window.addEventListener('pageshow',()=>requestAnimationFrame(questionLink),{once:true})
+// Reopen an answer after a filter hides it even if the URL hasn't changed.
+document.addEventListener('click', event=>{
+  const link=event.target.closest('a[href^="#"]')
+  if(link && link.hash===location.hash && !event.defaultPrevented &&
+     !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey)
+    requestAnimationFrame(questionLink)
+})
 questionLink()
 
 tour(motion)

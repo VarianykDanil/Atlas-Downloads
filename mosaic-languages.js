@@ -13,12 +13,12 @@ export function mountLanguages(root) {
     ${tile('ml-session', ['Cursors',1.28,34,34,'Selections'], ['Fold',1.28,34,34,'Folding'])}
     ${tile('ml-storm', ['LanguagePacks',1.16,26,8,'Language packs'], ['MemberCompletion',1.16,30,8,'Completion'])}
   </div>
-  <div class="mx-grid ml-grid ml-tools" id="extensions">
+  <div class="mx-grid ml-grid ml-tools" id="extension-tools">
     ${tile('ml-recommend', ['ProjectSymbols',1.17,6,12])}
     <div class="ml-copy">
-      <h2>Any extension</h2>
-      <p>Inspect a tool’s commands, script and permissions before you run it. Start with JSON Lens or write your own tool in JavaScript.</p>
-      <a href="#tools">Download Atlas project tools</a>
+      <h2>Extensions</h2>
+      <p>Start with JSON Lens, browse Open VSX or import a VSIX. Preview compatible snippets, colors and language rules before you install.</p>
+      <a href="#extensions">Explore the marketplace</a>
     </div>
     ${tile('ml-gallery', ['Gallery',1.29,0,0,'Tool Gallery'], ['Engine',1.33,0,0,'Trailhead'])}
     ${tile('ml-addons', ['Layouts'])}
