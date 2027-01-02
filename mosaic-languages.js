@@ -17,7 +17,7 @@ export function mountLanguages(root) {
     ${tile('ml-recommend', ['ProjectSymbols',1.17,6,12])}
     <div class="ml-copy">
       <h2>Extensions</h2>
-      <p>Start with JSON Lens, browse Open VSX or import a VSIX. Preview compatible snippets, colors and language rules before you install.</p>
+      <p>Browse Open VSX inside Atlas or import a VSIX. Review compatible snippets, themes, shortcuts and commands before installing.</p>
       <a href="#extensions">Explore the marketplace</a>
     </div>
     ${tile('ml-gallery', ['Gallery',1.29,0,0,'Tool Gallery'], ['Engine',1.33,0,0,'Trailhead'])}
